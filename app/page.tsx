@@ -8,6 +8,8 @@ import { services, testimonials } from "@/lib/site-data";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
+  title: "AI, Banking Risk & Transformation Consulting in Singapore",
+  description: "OMNeXa Singapore offers responsible AI strategy, banking risk and AML/KYC advisory, career and education pathways, sustainability and human-centred transformation.",
   alternates: { canonical: "/" }
 };
 

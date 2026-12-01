@@ -51,7 +51,7 @@ const nextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders
+        headers: process.env.VERCEL_ENV === "preview" ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }] : securityHeaders
       },
       {
         source: "/admin/:path*",

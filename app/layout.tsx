@@ -14,7 +14,7 @@ const siteUrl = "https://www.omnexagoc.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "OMNeXa Pte. Ltd., Singapore | Where Consciousness Meets Intelligence",
+    default: "AI, Banking Risk & Transformation Consulting Singapore | OMNeXa",
     template: "%s | OMNeXa Pte. Ltd."
   },
   description:
@@ -50,7 +50,6 @@ export const metadata: Metadata = {
     title: "OMNeXa Pte. Ltd. | Where Consciousness Meets Intelligence",
     description:
       "Human-defined and agentic AI, AI testing and assurance, quality engineering, risk and governance, education, sustainability and conscious transformation.",
-    url: siteUrl,
     siteName: "OMNeXa Pte. Ltd.",
     type: "website",
     locale: "en_SG",
@@ -70,7 +69,7 @@ export const metadata: Metadata = {
       "Human-defined and agentic AI, AI testing and assurance, quality engineering, risk and governance, education and conscious transformation.",
     images: ["/omnexa-driver-home.jpg"]
   },
-  robots: {
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : {
     index: true,
     follow: true,
     googleBot: {

@@ -10,8 +10,8 @@ import {
 import "../ecosystem-collaboration/ecosystem-collaboration.css";
 
 export const metadata: Metadata = {
-  title: "Consultancy, Training & Transformation Services",
-  description: "OMNeXa services across practical AI, AML/KYC training, risk, HMS wellbeing and sustainability. Explore focused consultancy sessions with Dhiraj Kumar. Start with a free 15-minute discovery call.",
+  title: "AI, AML/KYC, Banking Risk & ESG Advisory Services in Singapore",
+  description: "Explore OMNeXa advisory services in responsible AI, AML/KYC and sanctions, banking onboarding and payments, career guidance, sustainability and wellbeing. Singapore-based consultancy.",
   alternates: { canonical: "/services" },
   openGraph: { title: "OMNeXa Services & Consultancy", description: "Practical AI, AML/KYC training, human capability and sustainability consultancy with Dhiraj Kumar.", url: "https://www.omnexagoc.com/services", type: "website" }
 };
@@ -74,6 +74,7 @@ export default function ServicesPage() {
               <p className="eyebrow">{service.eyebrow}</p>
               <h2>{service.title}</h2>
               <p>{service.summary}</p>
+              <a href={`/services/${serviceAnchors[index]}`}>Explore this service →</a>
             </div>
             <ul>
               {service.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}

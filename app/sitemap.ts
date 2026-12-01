@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { canonicalIssues } from "@/lib/publications";
-import { products } from "@/lib/product-data";
+import { products, serviceSegments } from "@/lib/product-data";
 
 import { videos } from "@/lib/videos";
 
@@ -88,6 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {url: `${siteUrl}/videos`, lastModified: new Date("2026-11-07"), changeFrequency: "weekly", priority: 0.9},
     ...videos.map(video => ({url: `${siteUrl}/videos/${video.slug}`, lastModified: new Date("2026-11-07"), changeFrequency: "monthly" as const, priority: 0.8})),
+    ...serviceSegments.map(segment => ({ url: `${siteUrl}/services/${segment.slug}`, lastModified: new Date("2026-12-01T00:00:00Z"), changeFrequency: "monthly" as const })),
     ...issuePages,
     ...productPages
   ];
