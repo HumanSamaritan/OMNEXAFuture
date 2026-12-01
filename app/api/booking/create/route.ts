@@ -2,6 +2,7 @@ import { assertDiscoveryEligible, discoveryError, manageToken, withCalendarLock 
 import { NextResponse } from "next/server";
 import { reservationStoreConfigured, reserveBooking, releaseUnsubmittedReservation } from "@/lib/consultancy-payments";
 import { Resend } from "resend";
+import { consultancySessions } from "@/lib/consultancy";
 import {
   bookingPublicConfig,
   createGoogleCalendarBooking,
@@ -40,24 +41,40 @@ async function notifyOwner(args: {
   jobTitle: string;
   focus: string;
   start: string;
+  consultancyDiscovery: boolean;
 }) {
   if (!process.env.RESEND_API_KEY) return;
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
+    // The discovery form prefixes the discussion with the catalogue title.
+    // Match the full known title (some titles themselves contain colons).
+    const focus = args.focus.trim();
+    const topic = consultancySessions.find(service =>
+      focus === service.title || focus.startsWith(service.title + ":")
+    )?.title || "General consultancy";
+    const participant = args.name.replace(/[\r\n\u0000-\u001f\u007f]/g, " ").trim().slice(0, 70);
+    const subject = args.consultancyDiscovery
+      ? `OMNeXa Consultancy | Discovery call | ${topic} | ${participant}`
+      : `New OMNeXa booking: ${participant}`;
+    const localStart = new Intl.DateTimeFormat("en-SG", {
+      timeZone: "Asia/Singapore", weekday: "long", day: "numeric", month: "long",
+      year: "numeric", hour: "numeric", minute: "2-digit", hour12: true
+    }).format(new Date(args.start));
     await resend.emails.send({
       from: fromEmail,
       to: [ownerEmail],
       replyTo: args.email,
-      subject: `New OMNeXa booking: ${args.name}`,
+      subject,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:680px;line-height:1.6;color:#172033">
-          <h2>New OMNeXa introductory booking</h2>
+          <h2 style="margin:0 0 12px;font-size:23px;line-height:1.25;color:#153e32">${args.consultancyDiscovery ? "OMNeXa consultancy — discovery call" : "New OMNeXa introductory booking"}</h2>
+          ${args.consultancyDiscovery ? `<p style="padding:12px 16px;background:#edf5f0;border-left:3px solid #17634e"><strong>Consultancy topic:</strong> ${escapeHtml(topic)}</p>` : ""}
           <p><strong>Name:</strong> ${escapeHtml(args.name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(args.email)}</p>
           <p><strong>Company:</strong> ${escapeHtml(args.company)}</p>
           <p><strong>Role:</strong> ${escapeHtml(args.jobTitle)}</p>
-          <p><strong>Start:</strong> ${escapeHtml(args.start)}</p>
+          <p><strong>Appointment:</strong> ${escapeHtml(localStart)} (Singapore time, UTC+8)</p>
           <p><strong>Focus:</strong> ${escapeHtml(args.focus || "Not provided")}</p>
         </div>
       `
@@ -118,7 +135,8 @@ export async function POST(request: Request) {
       company: session.company,
       jobTitle: session.jobTitle,
       focus: session.focus,
-      start: slot.start
+      start: slot.start,
+      consultancyDiscovery: session.consultancyService === "discovery"
     });
 
     return NextResponse.json({

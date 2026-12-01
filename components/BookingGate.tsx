@@ -344,10 +344,10 @@ export default function BookingGate({
 
   if (step === "confirmed" && confirmation) {
     return (
-      <div className={styles.card} aria-live="polite">
+      <div className={`${styles.card} ${styles.confirmedCard}`} aria-live="polite">
         <div className={styles.successMark} aria-hidden="true">✓</div>
         <p className={styles.kicker}>Step 3 of 3 · Booking confirmed</p>
-        <h2>Your conversation is on the calendar.</h2>
+        <h2>{consultancyDiscovery ? "Your consultancy call is confirmed." : "Your conversation is on the calendar."}</h2>
         <p className={styles.copy}>
           A calendar invitation has been sent to <strong>{confirmation.email}</strong>.
         </p>
@@ -356,7 +356,9 @@ export default function BookingGate({
           <span>{duration}-minute {consultancyDiscovery ? "free discovery call" : "introductory conversation"}</span>
           <strong>{formatConfirmation(confirmation.start)}</strong>
           <small>Singapore Time · Google Meet</small>
+          {consultancyDiscovery && form.segment ? <div className={styles.confirmedTopic}><span>Consultancy topic</span><p>{form.segment}</p></div> : null}
         </div>
+        <div className={styles.confirmationActions}>
 
         {confirmation.meetLink ? (
           <a
@@ -370,6 +372,7 @@ export default function BookingGate({
         ) : null}
 
         {confirmation.manageUrl ? <a className={styles.secondaryAction} href={confirmation.manageUrl}>Manage or reschedule this appointment →</a> : null}
+        </div>
         <p className={styles.privacyNote}>
           Need to change the meeting? Reply to the calendar invitation or email{" "}
           <a href="mailto:dhiraj.kumar@omnexagoc.com">dhiraj.kumar@omnexagoc.com</a>.

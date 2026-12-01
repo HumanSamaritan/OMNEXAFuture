@@ -581,3 +581,19 @@
 .journeySteps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:24px;font-size:.76rem;color:#606b77}.journeySteps [aria-current]{color:#123552;font-weight:700}.card input[type="date"]{display:block;padding:12px;border:1px solid #c9d2d9;border-radius:8px;margin-top:8px;font:inherit;max-width:100%}
 
 .form select{width:100%;padding:12px 14px;border:1px solid #d2d9df;border-radius:10px;background:#fff;color:#172b40;font:inherit;min-height:46px}.form select:focus{outline:2px solid #27877c;outline-offset:2px}
+
+/* A focused confirmation state without inherited editorial heading constraints. */
+.card{box-sizing:border-box;min-width:0}
+.card.confirmedCard{padding:clamp(22px,3vw,34px);border-radius:12px;border-color:#d5e1db;box-shadow:0 6px 24px rgba(18,42,35,.06)}
+.card.confirmedCard h2{font-size:clamp(25px,2.4vw,34px);max-width:none;line-height:1.22;color:#152638;margin:8px 0 12px}
+.confirmedCard .successMark{width:44px;height:44px;margin-bottom:16px;background:#17634e;font-size:22px}
+.confirmedCard .copy{font-size:15px;color:#475962;overflow-wrap:anywhere;max-width:none}
+.confirmedCard .confirmationPanel{background:#f3f7f5;border:1px solid #d8e4dd;padding:20px;gap:8px;margin:22px 0 20px;border-radius:8px}
+.confirmedCard .confirmationPanel strong{font-size:19px;line-height:1.4}
+.confirmedTopic{border-top:1px solid #d8e4dd;padding-top:13px;margin-top:5px}
+.confirmedTopic p{margin:5px 0 0;color:#172b40;font-size:15px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.confirmationActions{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.confirmationActions .secondaryAction{box-sizing:border-box;text-decoration:none;line-height:1.4;padding:10px 14px;min-height:44px}
+.confirmationActions .secondaryAction:first-child{background:#17634e;border-color:#17634e;color:white}
+.confirmedCard .privacyNote{padding-top:16px;border-top:1px solid #e3eae6;line-height:1.6;font-size:13px}
+@media(max-width:600px){.confirmationActions{flex-direction:column}.confirmationActions .secondaryAction{width:100%;text-align:center}.confirmedCard .confirmationPanel{padding:16px}}

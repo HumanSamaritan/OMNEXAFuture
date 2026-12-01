@@ -20,9 +20,9 @@ export default async function ConsultancyBookingPage({ searchParams }: { searchP
   if (id !== "discovery" && !session) notFound();
   return <main className="consultancy-page">
     <section className="section-shell aligned-section consultancy-booking">
-      <a href="/consultancy">← All consultancy services</a>
+      <a className="discovery-back" href="/consultancy">← All consultancy services</a>
       <p className="eyebrow">Work directly with OMNeXa</p>
-      <h1>{session?.title || "A clear next step starts with a conversation."}</h1>
+      <h1>{session?.title || "Book a complimentary consultancy call."}</h1>
       {session ? <ConsultancyCurrency>
         <p>{session.summary}</p>
         <p><strong>{session.minutes} minutes · Fixed fee: <ConsultancyPrice cents={session.priceCents} base={session.currency} /></strong> · Online, with Dhiraj Kumar</p>
