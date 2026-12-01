@@ -8,6 +8,7 @@ import "./refinement.css";
 import "./work.css";
 import "./mobile-safety.css";
 import "./consulting.css";
+import "./editorial-polish.css";
 
 const siteUrl = "https://www.omnexagoc.com";
 

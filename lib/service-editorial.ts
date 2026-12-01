@@ -35,6 +35,10 @@ export const serviceEditorial = [
       [
         "Where does NeXaSetu fit?",
         "NeXaSetu is a developing assurance framework for aligning agent-supported work with intended outcomes. It complements career readiness by helping teams explore accountable human–AI execution; this is an ecosystem direction, not a claim of a live integration."
+      ],
+      [
+        "How does robotics education prepare children for future careers?",
+        "Age-appropriate Physical AI and robotics learning can connect creativity, computational thinking, sensing and real-world problem solving. OMNeXa explores learning experiences for children and students that emphasise safe experimentation, teamwork and responsible technology use. Programme availability and arrangements are confirmed separately."
       ]
     ],
     "outcome": "A clearer pathway from learning to demonstrable skills and suitable work."
@@ -107,6 +111,10 @@ export const serviceEditorial = [
       [
         "How do you measure impact?",
         "Agree baseline, activity measures and outcome indicators appropriate to the initiative, then review progress and limitations."
+      ],
+      [
+        "What sustainable technology opportunities does OMNeXa explore?",
+        "OMNeXa explores energy efficiency, resource-conscious building operations and locally appropriate sustainable cooling approaches. Our work can include use-case assessment, stakeholder coordination, feasibility planning and defining evidence for environmental and operational outcomes before a pilot is considered."
       ]
     ],
     "outcome": "An actionable sustainability plan with appropriate evidence and measures."
@@ -147,6 +155,10 @@ export const serviceEditorial = [
       [
         "How do you manage AI risks?",
         "Agree data boundaries, quality checks, decision rights, exception handling and human escalation according to the use case. No system is assumed to be risk-free."
+      ],
+      [
+        "How can robotics support elderly care?",
+        "Assistive robotics can potentially complement caregivers through appropriate everyday support, communication and coordination tasks. OMNeXa explores human-centred use cases, requirements, safe interaction and opportunities for collaborative research and prototype development. These are exploratory activities, not claims of a validated care robot or clinical outcomes."
       ]
     ],
     "outcome": "A prioritised AI enablement roadmap, with human accountability and readiness built in."

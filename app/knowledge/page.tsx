@@ -93,8 +93,7 @@ export default async function KnowledgePage() {
   const issues = await getConvergenceIssues();
 
   return (
-    <main>
-      <section className="section-shell aligned-section preview-section"><p className="eyebrow">Knowledge & insights</p><h2>Ideas, evidence and practical perspectives.</h2><p><a href="/convergence-brief">Read The Convergence Brief →</a> · <a href="/videos">Explore OMNeXa videos →</a> · <a href="/ai-readiness">Assess AI readiness →</a></p></section>
+    <main className="editorial-knowledge">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -103,20 +102,20 @@ export default async function KnowledgePage() {
       <section className="page-hero section-shell aligned-section">
         <p className="eyebrow">Official OMNeXa knowledge guide</p>
         <h1>What is OMNeXa?</h1>
-        <div className="hero-actions"><a className="button secondary" href="/consultancy">Consultancy, training &amp; free discovery calls →</a></div>
         <p>
           OMNeXa™ is the brand of OMNeXa Pte. Ltd., a Singapore-based transformation and innovation
           ecosystem founded by Dhiraj Kumar. This page is the canonical source for concise facts about
           the company, its positioning and its human-defined approach to AI, agentic systems and robotics.
         </p>
+        <div className="hero-actions"><a className="button primary" href="/consultancy">Explore consultancy →</a><a className="button secondary" href="/convergence-brief">Read The Convergence Brief</a><a className="button secondary" href="/videos">Explore videos</a><a className="button secondary" href="/ai-readiness">AI readiness</a></div>
       </section>
 
-      <section className="section-shell split-section aligned-section">
+      <section className="section-shell split-section aligned-section editorial-identity">
         <div>
           <p className="eyebrow">Entity identity</p>
           <h2>OMNeXa Pte. Ltd. · Singapore</h2>
         </div>
-        <div className="copy-stack">
+        <div className="copy-stack editorial-facts">
           <p><strong>Brand:</strong> OMNeXa™</p>
           <p><strong>Legal entity:</strong> OMNeXa Pte. Ltd.</p>
           <p><strong>Singapore UEN:</strong> 202628055R</p>
@@ -172,9 +171,9 @@ export default async function KnowledgePage() {
           <p className="eyebrow">Direct answers</p>
           <h2>Frequently asked questions about OMNeXa.</h2>
         </div>
-        <div className="service-preview-grid">
+        <div className="editorial-faq">
           {questions.map((item) => (
-            <article className="service-card" key={item.question}>
+            <article key={item.question}>
               <h3>{item.question}</h3>
               <p>{item.answer}</p>
             </article>

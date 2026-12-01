@@ -138,7 +138,7 @@ export default function Home() {
             </a>
           </article>
           <aside className={styles.alongside} aria-label="More from OMNeXa">
-            <article><p className="eyebrow">Learn & build</p><h3>Physical AI. Human values.</h3><p>A proposed robotics learning initiative for students, families, educators and creators.</p><a href="https://omnexa-career.omnexagoc.com/physical-ai-robots">Explore the initiative →</a></article>
+            <article><p className="eyebrow">Learn & build</p><h3>Physical AI. Human values.</h3><p>A proposed robotics learning initiative for students, families, educators and creators.</p><a href="/india/odisha/robotics">Explore the initiative →</a></article>
             <article><p className="eyebrow">Reflect & grow</p><h3>A more conscious everyday life.</h3><p>Explore Human + Machine Sadhana, NeXaVirama and NeXaKriya.</p><a href="/videos#human-machine-sadhana">Discover the video collection →</a></article>
           </aside>
         </div>

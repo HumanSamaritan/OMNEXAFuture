@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const base = "https://www.omnexagoc.com";
-const registration = "https://omnexa-career.omnexagoc.com/physical-ai-robots";
+const registration = "/contact";
 
 export const metadata: Metadata = {
   title: "Robotics & Physical AI in Odisha | Rourkela and Bhubaneswar",
@@ -42,13 +42,13 @@ export default function OdishaRoboticsPage() {
         <p>
           OMNeXa is developing a student-focused introduction to robotics and human-centred AI for
           students in Grades 6–12 and institutions in Rourkela and Bhubaneswar. Discover the initiative.
-          Parents or guardians can register interest free of charge to receive verified programme details.
+          Parents or guardians can contact OMNeXa to express interest and receive verified programme details.
         </p>
         <div className="hero-actions">
-          <a className="button primary" href={registration}>Explore programme &amp; register interest</a>
+          <a className="button primary" href={registration}>Enquire about the programme</a>
           <a className="button secondary" href="/contact">Enquire as a school or institution</a>
         </div>
-        <p>Event dates, venues and participation arrangements are subject to confirmation. Free expression-of-interest registration is for parents or guardians. It does not confirm a seat or scheduled event.</p>
+        <p>Event dates, venues and participation arrangements are subject to confirmation. Parents or guardians may express interest through our contact page. It does not confirm a seat or scheduled event.</p>
       </section>
       <section className="section-shell aligned-section">
         <div className="section-heading">
@@ -77,7 +77,7 @@ export default function OdishaRoboticsPage() {
           </div>
           <div className="copy-stack">
             <p>Physical AI connects computation with real-world sensing and action. Responsible robotics also asks who decides what a machine may do, how safety is managed and how people remain accountable.</p>
-            <p>OMNeXa's education outreach is guided by its <a href="/robotics-with-human-values">Robotics with Human Values</a> principle. Programme activities and delivery details will be confirmed through the registration channel.</p>
+            <p>OMNeXa's education outreach is guided by its <a href="/robotics-with-human-values">Robotics with Human Values</a> principle. Programme activities and delivery details will be confirmed through OMNeXa’s official contact channel.</p>
           </div>
         </div>
       </section>
@@ -96,10 +96,10 @@ export default function OdishaRoboticsPage() {
         <div className="section-heading">
           <p className="eyebrow">For students, parents and institutions</p>
           <h2>Stay informed about the Odisha initiative.</h2>
-          <p>Use the OMNeXa Career programme page for interest registration and official updates. Schools and potential partners can contact OMNeXa directly.</p>
+          <p>Contact OMNeXa to enquire about programme availability and official updates. Schools and potential partners can contact OMNeXa directly.</p>
         </div>
         <div className="hero-actions">
-          <a className="button primary" href={registration}>Visit Physical AI (Robots) registration</a>
+          <a className="button primary" href={registration}>Contact us about Physical AI (Robots)</a>
           <a className="button secondary" href="/work">Explore Our Work</a>
         </div>
       </section>
