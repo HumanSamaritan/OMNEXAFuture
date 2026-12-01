@@ -118,16 +118,16 @@ export const products: ProductEntry[] = [
     serviceSlug: "career-education-purpose-led-growth",
     status: "Live",
     externalUrl: "https://omnexa-career.omnexagoc.com",
-    oneLiner: "A live education, skills and work ecosystem for learners, professionals and organisations.",
+    oneLiner: "A live education, skills and work ecosystem connecting learners, professionals and employers through skills-based opportunity discovery and an evolving Skills Passport.",
     description:
       "NeXaCareer is live in production for individuals and organisations. The platform connects education pathways, skill assessment, opportunities and partner services, with an evolving Skills Passport that brings a person's education, skills, experience and career goals into one journey.",
     problem:
       "Education, skills and employment decisions are often treated separately, even when people experience them as one connected journey.",
     whyHere:
       "NeXaCareer connects learner journeys with the institutions, employers and service partners that help turn education and skills into opportunity. It is a production product; organisational enquiries are not applications to a NeXaCareer product pilot.",
-    capabilities: ["Explore education and admissions pathways", "Assess skills against target roles", "Discover jobs, internships and opportunities", "Build an evolving Skills Passport", "Connect with education, training and opportunity partners"],
+    capabilities: ["Explore education and admissions pathways", "Assess skills against target roles", "Discover jobs, internships and opportunities", "Build an evolving Skills Passport", "Connect with education, training and opportunity partners", "Support employer role requirements and skills-based candidate discovery with human review"],
     audiences: ["Students", "Parents", "Professionals", "Education partners", "Employers", "Organisations"],
-    seoTerms: ["education and career guidance", "future skills", "learning pathways", "career development"],
+    seoTerms: ["education and career guidance", "future skills", "learning pathways", "career development", "skills passport", "skills-based hiring", "employer talent matching"],
     visualKicker: "EDUCATION → SKILLS → WORK",
     visualTitle: "One journey around the person.",
     visualItems: ["Discover", "Assess", "Act"]

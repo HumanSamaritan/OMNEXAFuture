@@ -46,14 +46,15 @@ export const pillars = [
 
 export const services = [
   {
-    eyebrow: "Students, parents & professionals",
+    eyebrow: "Students, parents, professionals & employers",
     title: "Career, education and purpose-led growth",
-    summary: "Clarity-led guidance for people deciding what to study, where to grow, and how to position themselves for a changing workforce.",
+    summary: "Education, career and skills guidance connecting learners and employers with current industry needs, future skills and AI-enabled work.",
     bullets: [
       "Student career counselling and future-skills awareness",
       "Global higher-education pathway discussions",
       "Professional transition, mentoring and proof-of-work positioning",
-      "Motivational speaking on resilience, discipline and purpose"
+      "Motivational speaking on resilience, discipline and purpose",
+      "Employer skills alignment, evolving Skills Passport and future workforce readiness"
     ]
   },
   {
