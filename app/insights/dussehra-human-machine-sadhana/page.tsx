@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function DussehraHmsArticle() {
   const article = { "@context": "https://schema.org", "@type": "Article", headline: "This Dussehra, Conquer Your Inner Ravan. Awaken the Ram Within.", datePublished: "2026-10-21", dateModified: "2026-10-21", mainEntityOfPage: url, author: { "@type": "Organization", name: "OMNeXa Pte. Ltd.", url: "https://www.omnexagoc.com" }, publisher: { "@type": "Organization", name: "OMNeXa Pte. Ltd." }, about: ["Dussehra", "Human + Machine Sadhana", "human agency", "responsible AI"] };
-  const videoData = { "@context": "https://schema.org", "@type": "VideoObject", name: "Dussehra 2026 | Conquer Your Inner Ravan | OMNeXa Human + Machine Sadhana", description: "OMNeXa introduces the Human + Machine Sadhana journey with the lessons of Dussehra.", uploadDate: "2026-10-21", thumbnailUrl: "https://img.youtube.com/vi/faabEp-rkIQ/hqdefault.jpg", embedUrl: "https://www.youtube.com/embed/faabEp-rkIQ", contentUrl: video };
+  const videoData = { "@context": "https://schema.org", "@type": "VideoObject", name: "Dussehra 2026 | Conquer Your Inner Ravan | OMNeXa Human + Machine Sadhana", description: "OMNeXa introduces the Human + Machine Sadhana journey with the lessons of Dussehra.", uploadDate: "2026-10-21T08:57:14-07:00", thumbnailUrl: "https://img.youtube.com/vi/faabEp-rkIQ/hqdefault.jpg", embedUrl: "https://www.youtube.com/embed/faabEp-rkIQ", contentUrl: video };
   return <main>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([article, videoData]) }} />
     <article className="section-shell aligned-section" style={{maxWidth: "950px",paddingTop: "3rem",paddingBottom: "4rem"}}>

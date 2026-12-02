@@ -53,8 +53,6 @@ const profilePageSchema = {
       name: "Dhiraj Kumar — Founder & CEO of OMNeXa Pte. Ltd.",
       description:
         "Official profile of Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., Singapore.",
-      dateCreated: "2026-08-23",
-      dateModified: "2026-10-28",
       inLanguage: "en-SG",
       isPartOf: { "@id": `${siteUrl}/#website` },
       primaryImageOfPage: { "@id": `${profileUrl}#portrait` },
