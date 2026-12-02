@@ -159,7 +159,7 @@ body:has(.consulting-site){background:#fff;background-image:none;background-size
 .consulting-site main a:not(.button):hover { text-decoration-color: currentColor; }
 
 /* Cursor-tracked highlight and restrained 3D movement for cards, matrices and tables. */
-.consulting-site main :is(.tilt-card,.service-row,.service-card,.pillar-card,.principle-card,.work-card,.work-segment-card,.knowledge-link-card,.publication-card,.testimonial-grid figure,.track-record-grid article,.route-list span,.stats-strip div,.timeline > div,.format-grid article,.education-grid article,.entity-facts-grid article,.market-list span,.education-focus-grid article,.proof-grid li,.service-lead-grid article,[class*="issueCard"],table tr,.robotics-hero) {
+.consulting-site main :is(.tilt-card,.service-row,.service-card,.pillar-card,.principle-card,.work-card,.work-segment-card,.knowledge-link-card,.publication-card,.testimonial-grid figure,.track-record-grid article,.route-list span,.stats-strip div,.timeline > div,.format-grid article,.education-grid article,.entity-facts-grid article,.market-list span,.education-focus-grid article,.proof-grid li,.service-lead-grid article,[class*="issueCard"],table tr) {
   transform-style: preserve-3d;
   transition: transform 220ms cubic-bezier(.2,.75,.25,1), box-shadow 220ms ease, border-color 180ms ease;
 }
@@ -205,57 +205,6 @@ body:has(.consulting-site){background:#fff;background-image:none;background-size
 .consulting-site main table tbody tr:last-child td { border-bottom: 0; }
 .consulting-site main table tbody tr { transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
 
-/* A restrained robotics sensor motif that follows the pointer on the robotics welcome panel. */
-.robotics-page .robotics-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid #d4dce3;
-  border-top: 3px solid #b7904e;
-  border-radius: 16px;
-  background: linear-gradient(120deg, #fff 0%, #fff 62%, #f3f7f5 100%);
-  box-shadow: 0 4px 12px rgba(17,33,52,.05), 0 20px 42px rgba(17,33,52,.09);
-}
-.robotics-page .robotics-hero::after {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  right: clamp(18px, 5vw, 70px);
-  width: clamp(180px, 23vw, 290px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(23,99,78,.16);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(196,154,77,.24), transparent 38%),
-    radial-gradient(circle, transparent 0 27%, rgba(23,99,78,.13) 27.3% 27.7%, transparent 28% 47%, rgba(23,99,78,.12) 47.3% 47.7%, transparent 48%),
-    conic-gradient(from 0deg, transparent 0 78%, rgba(23,99,78,.15) 84%, transparent 91%);
-  content: "";
-  opacity: .78;
-  pointer-events: none;
-  transform: translateY(-50%);
-  animation: robot-scan 12s linear infinite;
-}
-.robotics-page .robotics-hero::before {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  right: calc(clamp(18px, 5vw, 70px) + clamp(180px, 23vw, 290px) / 2 - 5px);
-  width: 10px;
-  height: 10px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #c49a4d;
-  box-shadow: 0 0 0 5px rgba(196,154,77,.18), 0 0 22px rgba(196,154,77,.45);
-  content: "";
-  transform: translateY(-50%);
-  animation: robot-pulse 2.4s ease-in-out infinite;
-}
-.robotics-page .robotics-hero > * { position: relative; z-index: 1; }
-.robotics-page .robotics-hero h1,
-.robotics-page .robotics-hero > p:not(.eyebrow) { max-width: 68%; }
-@keyframes robot-scan { to { transform: translateY(-50%) rotate(360deg); } }
-@keyframes robot-pulse { 50% { box-shadow: 0 0 0 9px rgba(196,154,77,.10), 0 0 28px rgba(196,154,77,.35); } }
-
 /* Focus cues, visible keyboard states and restrained motion on touch and reduced-motion systems. */
 .consulting-site :is(button,a,input,select,textarea,summary):focus-visible {
   outline: 3px solid #b7904e;
@@ -264,20 +213,14 @@ body:has(.consulting-site){background:#fff;background-image:none;background-size
 @media (max-width: 720px) {
   .consulting-site .agent-build-panel { grid-template-columns: 1fr; gap: 24px; }
   .consulting-site .agent-build-steps { grid-template-columns: 1fr; }
-  .robotics-page .robotics-hero { padding: 32px 22px !important; }
-  .robotics-page .robotics-hero h1,
-  .robotics-page .robotics-hero > p:not(.eyebrow) { max-width: 100%; }
-  .robotics-page .robotics-hero::before,
-  .robotics-page .robotics-hero::after { display: none; }
+
 }
 @media (prefers-reduced-motion: reduce) {
-  .consulting-site main :is(.tilt-card,.service-row,.service-card,.pillar-card,.principle-card,.work-card,.work-segment-card,.knowledge-link-card,.publication-card,.testimonial-grid figure,.track-record-grid article,.route-list span,.stats-strip div,.timeline > div,.format-grid article,.education-grid article,.entity-facts-grid article,.market-list span,.education-focus-grid article,.proof-grid li,[class*="issueCard"],table tr,.robotics-hero) {
+  .consulting-site main :is(.tilt-card,.service-row,.service-card,.pillar-card,.principle-card,.work-card,.work-segment-card,.knowledge-link-card,.publication-card,.testimonial-grid figure,.track-record-grid article,.route-list span,.stats-strip div,.timeline > div,.format-grid article,.education-grid article,.entity-facts-grid article,.market-list span,.education-focus-grid article,.proof-grid li,[class*="issueCard"],table tr) {
     transform: none !important;
     transition: none !important;
     animation: none !important;
   }
-  .robotics-page .robotics-hero::before,
-  .robotics-page .robotics-hero::after { animation: none !important; }
 }
 
 /* Human expertise and agent-assisted execution, presented as a transparent delivery model. */

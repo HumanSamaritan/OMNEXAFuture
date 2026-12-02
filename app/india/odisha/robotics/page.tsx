@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import styles from "../../../robotics-editorial.module.css";
 
 const base = "https://www.omnexagoc.com";
 const registration = "/contact";
@@ -34,12 +35,12 @@ const structuredData = {
 
 export default function OdishaRoboticsPage() {
   return (
-    <main className="robotics-page">
+    <main className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <section className="page-hero section-shell aligned-section robotics-hero">
-        <p className="eyebrow">OMNeXa · Our Work · Partner-led robotics learning in Odisha</p>
+      <section className={`section-shell aligned-section ${styles.hero}`}>
+        <p className="eyebrow">Partner-led robotics learning</p>
         <h1>Explore robotics and Physical AI in Odisha.</h1>
-        <p>
+        <p className={styles.intro}>
           OMNeXa is developing a student-focused introduction to robotics and human-centred AI for
           students in Grades 6–12 and institutions in Rourkela and Bhubaneswar. Discover the initiative.
           Parents or guardians can contact OMNeXa to express interest and receive verified programme details.
@@ -48,30 +49,28 @@ export default function OdishaRoboticsPage() {
           <a className="button primary" href={registration}>Enquire about the programme</a>
           <a className="button secondary" href="/contact">Enquire as a school or institution</a>
         </div>
-        <p>Event dates, venues and participation arrangements are subject to confirmation. Parents or guardians may express interest through our contact page. It does not confirm a seat or scheduled event.</p>
+        <p className={styles.notice}>Event dates, venues and participation arrangements are subject to confirmation. Parents or guardians may express interest through our contact page. It does not confirm a seat or scheduled event.</p>
       </section>
-      <section className="section-shell aligned-section">
-        <div className="section-heading">
+      <section className={`section-shell aligned-section ${styles.section}`}>
+        <div className={`section-heading ${styles.heading}`}>
           <p className="eyebrow">Local learning conversations</p>
           <h2>Rourkela and Bhubaneswar</h2>
           <p>These two Odisha cities are the initial focus of OMNeXa's proposed student robotics outreach.</p>
         </div>
-        <div className="pillar-grid">
+        <div className={`pillar-grid ${styles.twoColumns}`}>
           <article className="pillar-card">
-            <span>01</span>
             <h3>Robotics learning in Rourkela</h3>
             <p>For students, parents and schools exploring how physical systems, sensors and intelligent technology connect with responsible human decisions.</p>
           </article>
           <article className="pillar-card">
-            <span>02</span>
             <h3>Robotics learning in Bhubaneswar</h3>
             <p>For education communities interested in future skills, robotics awareness and practical conversations about human-centred AI.</p>
           </article>
         </div>
       </section>
-      <section className="band">
-        <div className="section-shell aligned-section">
-          <div className="section-heading">
+      <section className={`section-shell aligned-section ${styles.section}`}>
+        <div className={styles.inset}>
+          <div className={`section-heading ${styles.heading}`}>
             <p className="eyebrow">Why Physical AI?</p>
             <h2>Build understanding, not just excitement.</h2>
           </div>
@@ -81,8 +80,8 @@ export default function OdishaRoboticsPage() {
           </div>
         </div>
       </section>
-      <section className="section-shell aligned-section">
-        <div className="section-heading">
+      <section className={`section-shell aligned-section ${styles.section}`}>
+        <div className={`section-heading ${styles.heading}`}>
           <p className="eyebrow">Official roadshow introduction</p>
           <h2>This winter, meet new friends — and robots.</h2>
           <p>Watch OMNeXa's official short video about the proposed Physical AI and Robotics Roadshow. Students in Grades 6–12 can explore robotics, creativity and human + AI collaboration. Dates and venues have not been confirmed.</p>
@@ -92,8 +91,8 @@ export default function OdishaRoboticsPage() {
           <a className="button secondary" href="https://www.facebook.com/reel/1177825658137562/" target="_blank" rel="noopener noreferrer">Watch on OMNeXa Facebook</a>
         </div>
       </section>
-      <section className="section-shell aligned-section">
-        <div className="section-heading">
+      <section className={`section-shell aligned-section ${styles.section}`}>
+        <div className={`section-heading ${styles.heading}`}>
           <p className="eyebrow">For students, parents and institutions</p>
           <h2>Stay informed about the Odisha initiative.</h2>
           <p>Contact OMNeXa to enquire about programme availability and official updates. Schools and potential partners can contact OMNeXa directly.</p>

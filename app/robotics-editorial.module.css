@@ -1,0 +1,62 @@
+.page {
+  padding-block: clamp(24px, 5vw, 60px) clamp(48px, 7vw, 88px);
+}
+
+.page .hero {
+  padding: clamp(24px, 5vw, 64px);
+  border: 1px solid #d8e2dd;
+  border-top: 3px solid #b7904e;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #fff, #f1f6f3);
+}
+
+.hero h1 {
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.hero .intro {
+  max-width: 66ch;
+  margin-block: 16px 0;
+}
+
+.page .section {
+  padding-block: clamp(32px, 5vw, 60px);
+}
+
+.page .section + .section {
+  border-top: 1px solid #e1e8e4;
+}
+
+.page .heading {
+  margin-bottom: 24px;
+}
+
+.page .twoColumns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page .notice {
+  max-width: 65ch;
+  margin-block: 20px 0;
+  padding-left: 14px;
+  border-left: 2px solid #b7904e;
+  font-size: .9rem;
+}
+
+.page .inset {
+  padding: clamp(22px, 4vw, 44px);
+  border: 1px solid #e1e8e4;
+  border-radius: 14px;
+  background: #f4f7f5;
+}
+
+.page .inset > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .page .twoColumns {
+    grid-template-columns: 1fr;
+  }
+}
