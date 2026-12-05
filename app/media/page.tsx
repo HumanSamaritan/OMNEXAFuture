@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { videos } from "@/lib/videos";
 import { canonicalIssues } from "@/lib/publications";
 
 const siteUrl = "https://www.omnexagoc.com";
 
 export const metadata: Metadata = {
-  title: "Official Media & Brand Assets",
+  title: "Media Centre | News, Events & Insights",
   description:
     "Official OMNeXa Pte. Ltd. logo, founder photograph, brand assets, publication visuals and media coverage, Singapore FinTech Festival 2026 features and speaking engagements featuring founder Dhiraj Kumar.",
   alternates: { canonical: "/media" },
   openGraph: {
-    title: "Official OMNeXa Media & Brand Assets",
+    title: "OMNeXa Media & Insights Centre",
     description:
       "Official visual assets and accurate identity guidance for OMNeXa Pte. Ltd. and founder Dhiraj Kumar.",
     url: `${siteUrl}/media`,
@@ -86,7 +87,7 @@ const speakingEvent = {
   title: "Agentic AI for You #22: Master Your Workflow. Shape Your Horizon",
   url: "https://www.allaboutdata.net/event-details/agentic-ai-for-you-22",
   announcement: "https://www.linkedin.com/feed/update/urn:li:activity:7534236336749215745/",
-  description: "Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., has been invited to speak at the All About Data event on 10 December 2026. Further speaker and session details are expected from the organiser on 7 December 2026."
+  description: "Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., has been invited to speak at the All About Data event on 10 December 2026. Further speaker and session details will be shared following the organiser’s announcement."
 };
 
 const imageObjects = [
@@ -115,7 +116,7 @@ const mediaSchema = {
   "@type": "CollectionPage",
   "@id": `${siteUrl}/media#collection`,
   url: `${siteUrl}/media`,
-  name: "Official OMNeXa Media & Brand Assets",
+  name: "OMNeXa Media & Insights Centre",
   description:
     "Official images, video coverage and identity guidance for OMNeXa Pte. Ltd. and founder Dhiraj Kumar.",
   isPartOf: { "@id": `${siteUrl}/#website` },
@@ -135,24 +136,22 @@ export default function MediaPage() {
       />
 
       <section className="page-hero section-shell aligned-section">
-        <p className="eyebrow">Official visual source</p>
-        <h1>OMNeXa media and brand assets.</h1>
+        <p className="eyebrow">OMNeXa Pte. Ltd. · Singapore</p>
+        <h1>Media &amp; Insights Centre</h1>
         <p>
-          Use these assets when referring to OMNeXa Pte. Ltd. or its founder. The captions below preserve
-          the correct company identity, name spelling and relationship between Dhiraj Kumar and OMNeXa. The OMNeXa logo is also the company’s brand mark.
+          Explore the latest media coverage, speaking engagements and official insights from OMNeXa, a Singapore company advancing human-centred AI and technology.
         </p>
       </section>
-
-      <section className="section-shell aligned-section preview-section"><h2>Follow OMNeXa’s official channels</h2><p>Find OMNeXa Pte. Ltd., Singapore, across our official social profiles. For the founder’s professional profile, visit Dhiraj Kumar on LinkedIn.</p><p><a href="https://sg.linkedin.com/company/https-www.omnexagoc.com" target="_blank" rel="noopener noreferrer">OMNeXa Pte. Ltd. on LinkedIn</a> · <a href="https://sg.linkedin.com/in/dhiraj-kumar-a9763616" target="_blank" rel="noopener noreferrer">Dhiraj Kumar on LinkedIn</a> · <a href="https://www.instagram.com/omnexagoc/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/reel/2334629940690089" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://x.com/OMNeXaGoc" target="_blank" rel="noopener noreferrer">X</a></p><h2>Official OMNeXa videos</h2><p>Watch videos on skills, career opportunities, responsible AI, Human + Machine Sadhana, NeXaVirama and NeXaKriya, with summaries and social publication links.</p><a href="/videos">Explore the OMNeXa video hub</a></section>
 
       <section className="section-shell aligned-section preview-section" id="media-coverage">
         <div className="section-heading">
           <p className="eyebrow">Media coverage and speaking engagements</p>
-          <h2>OMNeXa in the media and at industry events.</h2>
+          <h2>Latest news &amp; events</h2>
           <p>External coverage and upcoming appearances featuring Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., Singapore.</p>
         </div>
         <div className="video-media-grid">
           <article className="video-media-card">
+            <div style={{background:"#16384a",color:"#fff",padding:"2rem",minHeight:140,display:"flex",flexDirection:"column",justifyContent:"center"}}><span style={{fontSize:13,letterSpacing:1}}>MEDIA FEATURE</span><strong style={{fontSize:26}}>Singapore FinTech Festival 2026</strong><span>Medium</span></div>
             <div className="video-media-copy">
               <p className="publication-meta">External feature · Medium · <time dateTime="2026-12-04">4 December 2026</time></p>
               <h3>{mediumFeature.title}</h3>
@@ -161,6 +160,7 @@ export default function MediaPage() {
             </div>
           </article>
           <article className="video-media-card">
+            <div style={{background:"#164638",color:"#fff",padding:"2rem",minHeight:140,display:"flex",flexDirection:"column",justifyContent:"center"}}><span style={{fontSize:13,letterSpacing:1}}>UPCOMING EVENT · 10 DECEMBER</span><strong style={{fontSize:26}}>Agentic AI for You #22</strong><span>All About Data</span></div>
             <div className="video-media-copy">
               <p className="publication-meta">Upcoming speaking engagement · All About Data · <time dateTime="2026-12-10">10 December 2026</time></p>
               <h3>{speakingEvent.title}</h3>
@@ -172,26 +172,31 @@ export default function MediaPage() {
         </div>
       </section>
 
-      <section className="section-shell media-guidance aligned-section">
-        <div>
-          <p className="eyebrow">Accurate naming</p>
-          <h2>Keep the entity signals consistent.</h2>
-        </div>
-        <dl>
-          <div><dt>Legal entity</dt><dd>OMNeXa Pte. Ltd.</dd></div>
-          <div><dt>Brand</dt><dd>OMNeXa</dd></div>
-          <div><dt>Founder</dt><dd>Dhiraj Kumar</dd></div>
-          <div><dt>Location</dt><dd>Singapore</dd></div>
-          <div><dt>Tagline</dt><dd>Where Consciousness Meets Intelligence</dd></div>
-        </dl>
+      <section className="section-shell aligned-section preview-section">
+        <div className="section-heading"><p className="eyebrow">Watch &amp; explore</p><h2>OMNeXa Video Hub</h2><p>Our latest films, Shorts and conversations on human-centred AI, robotics, leadership and wellbeing.</p></div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:"1rem"}}>
+          {videos.slice(0,3).map(v=><article className="video-media-card" key={v.slug}><a href={`/videos/${v.slug}`}><img src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt={v.title} loading="lazy" style={{width:"100%",aspectRatio:"16/9",objectFit:"cover",display:"block"}}/></a><div className="video-media-copy"><h3><a href={`/videos/${v.slug}`}>{v.title}</a></h3></div></article>)}
+        </div><p><a href="/videos">Explore all videos and Shorts →</a></p>
+      </section>
+      <section className="section-shell aligned-section preview-section">
+        <h2>Connect with OMNeXa</h2><p>Follow our official channels for news, videos and announcements.</p>
+        <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
+          {[
+            ["LinkedIn","https://sg.linkedin.com/company/https-www.omnexagoc.com","in","#0a66c2"],
+            ["YouTube","https://www.youtube.com/@OMNeXa-v1","▶","#cc0000"],
+            ["Instagram","https://www.instagram.com/omnexagoc/","◎","#a12c78"],
+            ["Facebook","https://www.facebook.com/reel/2334629940690089","f","#1877f2"],
+            ["X","https://x.com/OMNeXaGoc","𝕏","#111111"]
+          ].map(([name,url,symbol,color])=><a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} style={{display:"inline-flex",alignItems:"center",gap:8,padding:"10px 14px",border:"1px solid #d5ded9",borderRadius:8,textDecoration:"none"}}><span aria-hidden="true" style={{background:color,color:"#fff",width:28,height:28,borderRadius:5,display:"grid",placeItems:"center",fontWeight:700}}>{symbol}</span>{name}</a>)}
+        </div><p><a href="https://sg.linkedin.com/in/dhiraj-kumar-a9763616" target="_blank" rel="noopener noreferrer">Founder’s LinkedIn profile</a></p>
       </section>
 
       <section className="band">
         <div className="section-shell aligned-section">
           <div className="section-heading">
-            <p className="eyebrow">Core assets</p>
-            <h2>Founder, logo and brand visuals.</h2>
-            <p>Each image is presented beside descriptive, reusable caption text.</p>
+            <p className="eyebrow">Corporate identity</p>
+            <h2>About OMNeXa</h2>
+            <p>Official founder portrait and corporate identity. Media assets are available upon request.</p>
           </div>
           <div className="media-grid">
             {brandAssets.map((asset) => (
@@ -209,7 +214,6 @@ export default function MediaPage() {
                 <figcaption>
                   <strong>{asset.name}</strong>
                   <span>{asset.caption}</span>
-                  <a href={asset.src} download={asset.downloadName}>Download asset</a>
                 </figcaption>
               </figure>
             ))}
@@ -242,7 +246,6 @@ export default function MediaPage() {
                   <strong>{issue.title}</strong>
                   <span>{issue.issue} · The Convergence Brief · OMNeXa Pte. Ltd.</span>
                   <a href={`/convergence-brief/${issue.slug}`}>Open issue page</a>
-                  <a href={imageUrl} download={`${issue.slug}-the-convergence-brief.png`}>Download editorial image</a>
                 </figcaption>
               </figure>
             );
@@ -294,8 +297,8 @@ export default function MediaPage() {
 
       <section className="section-shell split-section aligned-section">
         <div>
-          <p className="eyebrow">Usage note</p>
-          <h2>Use the assets accurately and in context.</h2>
+          <p className="eyebrow">Media relations</p>
+          <h2>Media &amp; brand enquiries</h2>
         </div>
         <div className="copy-stack">
           <p>
@@ -304,7 +307,7 @@ export default function MediaPage() {
             similar name.
           </p>
           <p>
-            For media, event or partnership enquiries, contact OMNeXa before publication if additional
+            Official brand assets and founder photographs are available upon request for authorised editorial and partnership purposes. For media, event or partnership enquiries, contact OMNeXa before publication if additional
             permissions, formats or context are required.
           </p>
           <a href="/contact">Contact OMNeXa</a>

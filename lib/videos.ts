@@ -1,4 +1,14 @@
 export const videos = [
+{"slug":"hanuman-level-ai","youtubeId":"CelkpUBwQCY","title":"Would You Trust a Hanuman-Level AI? | The Ramayana’s Warning for AI Agents #Shorts","category":"Responsible AI & Governance","uploadDate":"2026-12-05T09:31:13Z","description":"A reflection on trust, delegated authority and human oversight in AI agents.","summary":"A reflection on trust, delegated authority and human oversight in AI agents.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
+{"slug":"ai-improve-the-track","youtubeId":"lbyMVt71Jl4","title":"AI Can Improve the Track. You Still Run. | OMNeXa","category":"Responsible AI & Governance","uploadDate":"2026-12-04T13:16:44Z","description":"AI can support human performance, while people retain responsibility for action.","summary":"AI can support human performance, while people retain responsibility for action.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
+{"slug":"who-is-ai-for","youtubeId":"2KPyPItD6-Q","title":"Who Is AI For? | Building Human Capability With AI","category":"Responsible AI & Governance","uploadDate":"2026-12-04T11:49:03Z","description":"Exploring AI as a means of building human capability.","summary":"Exploring AI as a means of building human capability.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
+{"slug":"vanara-blueprint-short","youtubeId":"RMNwDBxpZWs","title":"The Vanara Blueprint | Ancient Wisdom Meets Artificial Intelligence #Shorts","category":"Robotics & Physical AI","uploadDate":"2026-12-03T10:34:53Z","description":"A short reflection connecting ancient wisdom with artificial intelligence.","summary":"A short reflection connecting ancient wisdom with artificial intelligence.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
+{"slug":"vanara-blueprint","youtubeId":"PNPGJ6iFcnk","title":"OMNeXa Vanara Blueprint | From Compassion to Conscious AI","category":"Robotics & Physical AI","uploadDate":"2026-12-03T04:28:14Z","description":"The OMNeXa Vanara Blueprint explores compassion and conscious AI.","summary":"The OMNeXa Vanara Blueprint explores compassion and conscious AI.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
+{"slug":"ai-accountability","youtubeId":"XvrikHlvSRg","title":"AI Accountability: When AI Acts, Who Answers? #Shorts","category":"Responsible AI & Governance","uploadDate":"2026-11-28T16:22:12Z","description":"Exploring accountability when AI systems act.","summary":"Exploring accountability when AI systems act.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
+{"slug":"every-generation","youtubeId":"6f3Geg3EF3Q","title":"A Future That Connects Every Generation | OMNeXa Brand Film","category":"OMNeXa Films","uploadDate":"2026-11-15T09:28:12Z","description":"An OMNeXa brand film about connecting generations.","summary":"An OMNeXa brand film about connecting generations.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
+{"slug":"intention-human-action","youtubeId":"AjzpMOsrwGs","title":"Where Intention Meets Human Action: The OMNeXa Vision","category":"OMNeXa Films","uploadDate":"2026-11-15T09:28:08Z","description":"An introduction to the OMNeXa vision.","summary":"An introduction to the OMNeXa vision.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
+{"slug":"hms-campaign","youtubeId":"9GQQ8DCBLZU","title":"Human Machine Sadhana - Advertisement Campaign","category":"Human + Machine Sadhana","uploadDate":"2026-11-15T09:28:04Z","description":"An introduction to Human + Machine Sadhana.","summary":"An introduction to Human + Machine Sadhana.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
+{"slug":"nexavirama-power-of-pause","youtubeId":"9JZxwtISPLg","title":"The Power of the Pause | Level Up Your Health with NexaVirama","category":"Human + Machine Sadhana","uploadDate":"2026-11-09T18:30:06Z","description":"Exploring the power of pausing before responding to urges.","summary":"Exploring the power of pausing before responding to urges.","productUrl":"https://www.omnexagoc.com/work","instagramUrl":null,"facebookUrl":null, "duration": undefined},
   {
     "slug": "deepavali-human-ai-collaboration",
     "youtubeId": "sIL8hvR5WLI",
@@ -66,10 +76,10 @@ export const videos = [
   },
   {
     "slug": "nexakriya-daily-commitments",
-    "youtubeId": "9JZxwtISPLg",
+    "youtubeId": "K0IBVOo76No",
     "title": "NeXaKriya by OMNeXa",
     "category": "Human + Machine Sadhana",
-    "uploadDate": "2026-11-09T10:30:06-08:00",
+    "uploadDate": "2026-11-10T18:30:07Z",
     "duration": undefined,
     "description": "Discover NeXaKriya, OMNeXa’s user-controlled commitment and calendar planning application.",
     "summary": "NeXaKriya brings commitments and planning into a user-controlled experience. Optional calendar integration depends on the permissions and mode selected by the user.",
@@ -78,7 +88,7 @@ export const videos = [
     "facebookUrl": null
   }
 ] as const;
-export const videoCategories = ["Skills, Jobs & Career Opportunities", "Human + Machine Sadhana"] as const;
+export const videoCategories = ["Responsible AI & Governance", "Robotics & Physical AI", "OMNeXa Films", "Skills, Jobs & Career Opportunities", "Human + Machine Sadhana"] as const;
 
 // Published introductions, shared by portfolio links and product pages.
 const productVideoSlugs: Record<string, string> = {

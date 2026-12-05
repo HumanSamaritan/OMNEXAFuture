@@ -81,13 +81,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map((page) => ({
       url: `${siteUrl}${page.path}`,
-      lastModified: page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : ["/consultancy", "/services", "/knowledge", "/dhiraj-kumar"].includes(page.path) ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
+      lastModified: page.path === "/media" ? new Date("2026-12-05T00:00:00Z") : page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : ["/consultancy", "/services", "/knowledge", "/dhiraj-kumar"].includes(page.path) ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       images: page.images
     })),
-    {url: `${siteUrl}/videos`, lastModified: new Date("2026-11-07"), changeFrequency: "weekly", priority: 0.9},
-    ...videos.map(video => ({url: `${siteUrl}/videos/${video.slug}`, lastModified: new Date("2026-11-07"), changeFrequency: "monthly" as const, priority: 0.8})),
+    {url: `${siteUrl}/videos`, lastModified: new Date("2026-12-05"), changeFrequency: "weekly", priority: 0.9},
+    ...videos.filter(video=>video.slug!=="nexavirama-powered-by-omnexa").map(video => ({url: `${siteUrl}/videos/${video.slug}`, lastModified: new Date(video.uploadDate), changeFrequency: "monthly" as const, priority: 0.8, videos: [{title:video.title,description:video.description,thumbnail_loc:`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`,player_loc:`https://www.youtube.com/embed/${video.youtubeId}`,publication_date:video.uploadDate}]})),
     ...serviceSegments.map(segment => ({ url: `${siteUrl}/services/${segment.slug}`, lastModified: new Date("2026-12-01T00:00:00Z"), changeFrequency: "monthly" as const })),
     ...issuePages,
     ...productPages
