@@ -7,7 +7,7 @@ const siteUrl = "https://www.omnexagoc.com";
 export const metadata: Metadata = {
   title: "Official Media & Brand Assets",
   description:
-    "Official OMNeXa Pte. Ltd. logo, founder photograph, brand assets, publication visuals and education-focused media coverage featuring founder Dhiraj Kumar.",
+    "Official OMNeXa Pte. Ltd. logo, founder photograph, brand assets, publication visuals and media coverage, Singapore FinTech Festival 2026 features and speaking engagements featuring founder Dhiraj Kumar.",
   alternates: { canonical: "/media" },
   openGraph: {
     title: "Official OMNeXa Media & Brand Assets",
@@ -76,6 +76,19 @@ const educationVideos = [
   }
 ];
 
+const mediumFeature = {
+  title: "From Global Banking Leadership to Human-Centred AI: Dhiraj Kumar and OMNeXa at Singapore FinTech Festival 2026",
+  url: "https://medium.com/@gopi_42628/from-global-banking-leadership-to-human-centred-ai-dhiraj-kumar-and-omnexa-at-singapore-fintech-4d36a80046f5",
+  description: "A Medium feature on the founder journey of Dhiraj Kumar, OMNeXa’s human-centred AI vision and its participation at Singapore FinTech Festival 2026."
+};
+
+const speakingEvent = {
+  title: "Agentic AI for You #22: Master Your Workflow. Shape Your Horizon",
+  url: "https://www.allaboutdata.net/event-details/agentic-ai-for-you-22",
+  announcement: "https://www.linkedin.com/feed/update/urn:li:activity:7534236336749215745/",
+  description: "Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., has been invited to speak at the All About Data event on 10 December 2026. Further speaker and session details are expected from the organiser on 7 December 2026."
+};
+
 const imageObjects = [
   ...brandAssets.map((asset) => ({
     "@type": "ImageObject",
@@ -108,9 +121,9 @@ const mediaSchema = {
   isPartOf: { "@id": `${siteUrl}/#website` },
   about: { "@id": `${siteUrl}/#organization` },
   primaryImageOfPage: { "@id": `${siteUrl}/#primary-image` },
-  hasPart: imageObjects,
+  hasPart: [...imageObjects, { "@type": "WebPage", "@id": mediumFeature.url, url: mediumFeature.url, name: mediumFeature.title, description: mediumFeature.description, about: { "@id": `${siteUrl}/#organization` } }, { "@type": "WebPage", "@id": speakingEvent.url, url: speakingEvent.url, name: speakingEvent.title, description: speakingEvent.description }],
   inLanguage: "en-SG",
-  dateModified: "2026-08-23"
+  dateModified: "2026-12-05"
 };
 
 export default function MediaPage() {
@@ -131,6 +144,33 @@ export default function MediaPage() {
       </section>
 
       <section className="section-shell aligned-section preview-section"><h2>Follow OMNeXa’s official channels</h2><p>Find OMNeXa Pte. Ltd., Singapore, across our official social profiles. For the founder’s professional profile, visit Dhiraj Kumar on LinkedIn.</p><p><a href="https://sg.linkedin.com/company/https-www.omnexagoc.com" target="_blank" rel="noopener noreferrer">OMNeXa Pte. Ltd. on LinkedIn</a> · <a href="https://sg.linkedin.com/in/dhiraj-kumar-a9763616" target="_blank" rel="noopener noreferrer">Dhiraj Kumar on LinkedIn</a> · <a href="https://www.instagram.com/omnexagoc/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/reel/2334629940690089" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://x.com/OMNeXaGoc" target="_blank" rel="noopener noreferrer">X</a></p><h2>Official OMNeXa videos</h2><p>Watch videos on skills, career opportunities, responsible AI, Human + Machine Sadhana, NeXaVirama and NeXaKriya, with summaries and social publication links.</p><a href="/videos">Explore the OMNeXa video hub</a></section>
+
+      <section className="section-shell aligned-section preview-section" id="media-coverage">
+        <div className="section-heading">
+          <p className="eyebrow">Media coverage and speaking engagements</p>
+          <h2>OMNeXa in the media and at industry events.</h2>
+          <p>External coverage and upcoming appearances featuring Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., Singapore.</p>
+        </div>
+        <div className="video-media-grid">
+          <article className="video-media-card">
+            <div className="video-media-copy">
+              <p className="publication-meta">External feature · Medium · <time dateTime="2026-12-04">4 December 2026</time></p>
+              <h3>{mediumFeature.title}</h3>
+              <p>{mediumFeature.description}</p>
+              <a href={mediumFeature.url} target="_blank" rel="noopener noreferrer">Read the feature on Medium</a>
+            </div>
+          </article>
+          <article className="video-media-card">
+            <div className="video-media-copy">
+              <p className="publication-meta">Upcoming speaking engagement · All About Data · <time dateTime="2026-12-10">10 December 2026</time></p>
+              <h3>{speakingEvent.title}</h3>
+              <p>{speakingEvent.description}</p>
+              <a href={speakingEvent.url} target="_blank" rel="noopener noreferrer">Event details and registration</a>
+              <a href={speakingEvent.announcement} target="_blank" rel="noopener noreferrer">View LinkedIn announcement</a>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <section className="section-shell media-guidance aligned-section">
         <div>
