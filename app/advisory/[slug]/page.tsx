@@ -79,9 +79,9 @@ const entries = [
       "Assurance readiness and remediation planning"
     ],
     "outputs": [
-      "Control gap and ownership assessment",
-      "Prioritised corrective action plan",
-      "Evidence and monitoring recommendations"
+      "Control-gap register with accountable owners",
+      "Prioritised remediation roadmap with proposed actions",
+      "Control evidence and monitoring recommendations"
     ],
     "q": "Can OMNeXa support risk and control transformation?",
     "answer": "OMNeXa can support focused assessment and project-based advisory across first-line risk and controls, with deliverables agreed to suit the organisation and relevant regulatory context.",
@@ -140,7 +140,7 @@ export default async function AdvisoryDetail({params}:Props){
  return <main className="advisory-detail"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  <section className="page-hero section-shell aligned-section"><p className="eyebrow"><a href="/advisory">Enterprise Advisory</a> / Singapore</p><h1>{e.title}</h1><p>{e.intro}</p><div className="hero-actions"><a className="button primary" href="/contact">Discuss your requirements →</a><a className="button secondary" href="/consultancy">Explore advisory engagements →</a></div></section>
  <section className="section-shell aligned-section split-section"><div><p className="eyebrow">The challenge</p><h2>From intent to effective execution.</h2></div><div className="copy-stack"><p>{e.challenge}</p><a href="/dhiraj-kumar">Explore our founder's experience →</a></div></section>
- <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>Practical advisory, defined around your needs.</h2><p>Potential areas of support and deliverables are agreed based on your organisation, jurisdiction and risk context.</p></div><div className="advisory-scope"><article className="service-card"><h3>Areas of support</h3><ul>{e.scope.map(x=><li key={x}>{x}</li>)}</ul></article><article className="service-card"><h3>Potential deliverables</h3><ul>{e.outputs.map(x=><li key={x}>{x}</li>)}</ul></article></div></section>
+ <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>What we do. What you receive.</h2><p>Scope is tailored to your organisation, jurisdiction and risk context.</p></div><div className="advisory-scope"><article className="corporate-card scope-input"><span className="scope-label">01 · ENGAGEMENT ACTIVITIES</span><h3>Areas of support</h3><p className="scope-description">What we may review, assess or design with your team.</p><ol className="scope-list">{e.scope.map((x,i)=><li key={x}><span className="scope-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span><span>{x}</span></li>)}</ol></article><article className="corporate-card scope-output"><span className="scope-label">02 · ENGAGEMENT OUTPUTS</span><h3>Potential deliverables</h3><p className="scope-description">Practical outputs agreed for your specific engagement.</p><ol className="scope-list">{e.outputs.map((x,i)=><li key={x}><span className="scope-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span><span>{x}</span></li>)}</ol></article></div></section>
  <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Questions answered</p><h2>What to expect.</h2></div><div className="faq-grid"><article><h3>{e.q}</h3><p>{e.answer}</p></article></div></section>
- <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Related expertise</p><h2>Explore complementary capabilities.</h2></div><div className="hero-actions">{e.related.map(([label,href])=><a key={href} className="button secondary" href={href}>{label} →</a>)}</div></section></main>;
+ <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Related expertise</p><h2>Explore complementary capabilities.</h2></div><div className="advisory-related">{e.related.map(([label,href])=><a key={href} className="corporate-card" href={href}><span>{label}</span><span aria-hidden="true">→</span></a>)}</div></section></main>;
 }
