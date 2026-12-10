@@ -159,7 +159,7 @@ export default function WorkPage() {
       </section>
 
       <section className="section-shell aligned-section preview-section" id="human-agent-collaboration" aria-labelledby="human-agent-title">
-        <div className="section-heading"><p className="eyebrow">Human-centred intelligence · Human + Agent Collaboration</p><h2 id="human-agent-title">Prepare people and define the work before agents act.</h2><p>Two complementary initiatives in development, guided by Humans Defining the Loop. Public access and features will be confirmed at launch.</p></div>
+        <div className="section-heading"><p className="eyebrow">Human-centred intelligence · Human + Agent Collaboration</p><h2 id="human-agent-title">Prepare people. Define the work.</h2><p>Two complementary initiatives in development, guided by Humans Defining the Loop. Public access and features will be confirmed at launch.</p></div>
         <div className="service-preview-grid">{products.filter(product => ["nexasetu","nexalead"].includes(product.slug)).map(product => <article className="service-card" key={product.slug}><span className="work-status">Coming Soon</span><h3>{product.name}</h3><p>{product.oneLiner}</p><a href={`/work/${product.slug}`}>Explore planned capabilities →</a></article>)}</div>
         <div className="hero-actions"><a className="button secondary" href="/humans-defining-the-loop">Our human-defined AI principle →</a><a className="button secondary" href="/advisory#ai-governance">Enterprise AI governance →</a></div>
       </section>
