@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/india", priority: 0.9, changeFrequency: "weekly" as const, images: [`${siteUrl}/omnexa-logo.png`] },
     { path: "/india/odisha/robotics", priority: 0.95, changeFrequency: "weekly" as const, images: [`${siteUrl}/omnexa-logo.png`] },
     { path: "/convergence-brief", priority: 0.95, changeFrequency: "weekly" as const, images: [] },
+    { path: "/advisory", priority: 0.95, changeFrequency: "monthly" as const, images: [`${siteUrl}/dhiraj-founder.png`] },
     { path: "/consultancy", priority: 0.9, changeFrequency: "monthly" as const, images: [`${siteUrl}/dhiraj-founder.png`] },
     { path: "/services", priority: 0.9, changeFrequency: "monthly" as const, images: [] },
     { path: "/ecosystem-collaboration", priority: 0.9, changeFrequency: "monthly" as const, images: [] },
@@ -72,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const productPages = products.map((product) => ({
     url: `${siteUrl}/work/${product.slug}`,
-    lastModified: siteLastModified,
+    lastModified: ["nexasetu", "nexalead"].includes(product.slug) ? new Date("2026-12-10T00:00:00Z") : siteLastModified,
     changeFrequency: "weekly" as const,
     priority: product.slug === "human-machine-sadhana" ? 0.95 : 0.85,
     images: [`${siteUrl}/omnexa-driver-home.jpg`]
@@ -81,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map((page) => ({
       url: `${siteUrl}${page.path}`,
-      lastModified: page.path === "/media" ? new Date("2026-12-05T00:00:00Z") : page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : ["/consultancy", "/services", "/knowledge", "/dhiraj-kumar"].includes(page.path) ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
+      lastModified: ["", "/work", "/advisory"].includes(page.path) ? new Date("2026-12-10T00:00:00Z") : page.path === "/media" ? new Date("2026-12-05T00:00:00Z") : page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : ["/consultancy", "/services", "/knowledge", "/dhiraj-kumar"].includes(page.path) ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       images: page.images
