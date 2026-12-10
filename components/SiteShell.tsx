@@ -21,39 +21,54 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches === false ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const selector = ".consulting-site main .tilt-card, .consulting-site main .service-row, .consulting-site main .service-card, .consulting-site main .pillar-card, .consulting-site main .principle-card, .consulting-site main .work-card, .consulting-site main .work-segment-card, .consulting-site main .knowledge-link-card, .consulting-site main .publication-card, .consulting-site main .testimonial-grid figure, .consulting-site main .track-record-grid article, .consulting-site main .route-list span, .consulting-site main .stats-strip div, .consulting-site main .timeline > div, .consulting-site main .format-grid article, .consulting-site main .education-grid article, .consulting-site main .entity-facts-grid article, .consulting-site main .market-list span, .consulting-site main .education-focus-grid article, .consulting-site main .proof-grid li, .consulting-site main .service-lead-grid article, .consulting-site main [class*='issueCard'], .consulting-site main table tr, .consulting-site main .robotics-hero, .consulting-site main .agent-build-step, .consulting-site main .product-detail-story article, .consulting-site main .product-capability-grid article, .consulting-site main .faq-grid article, .consulting-site main .sibling-product-grid > a";
+    const selector = ".consulting-site main :is(.service-card,.pillar-card,.principle-card,.work-card,.work-segment-card,.knowledge-link-card,.publication-card,.media-card,.video-media-card,.service-row,.tilt-card,.consultancy-advantage-grid>article,.about-focus-grid>article,.home-focus-grid>article,.service-lead-grid>article,.track-record-grid>article,.education-grid>article,.entity-facts-grid>article,.education-focus-grid>article,.testimonial-grid>figure,.recommendation-grid>article,.format-grid>article,.product-detail-story>article,.product-capability-grid>article,.sibling-product-grid>a,.faq-grid>article,.editorial-faq>article,.faq-list>article,.agent-build-step,.corporate-card,.proof-grid>li,.timeline>div)";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let current: HTMLElement | null = null;
+    let frame = 0;
+    const clear = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      if (!current) return;
+      delete current.dataset.pointerActive;
+      for (const key of ["--tilt-x","--tilt-y","--pointer-x","--pointer-y"]) current.style.removeProperty(key);
+      current = null;
+    };
     const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
+      if (reduced.matches || event.pointerType !== "mouse" || !(event.target instanceof Element)) { clear(); return; }
       const card = event.target.closest<HTMLElement>(selector);
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-      const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-      card.dataset.pointerActive = "true";
-      card.style.setProperty("--pointer-x", `${(x * 100).toFixed(1)}%`);
-      card.style.setProperty("--pointer-y", `${(y * 100).toFixed(1)}%`);
-      card.style.setProperty("--tilt-x", `${((x - .5) * 5).toFixed(2)}deg`);
-      card.style.setProperty("--tilt-y", `${((y - .5) * 4).toFixed(2)}deg`);
-      card.style.setProperty("--pointer-hue", String(Math.round(145 + x * 38)));
+      if (!card || card.closest("form") || card.matches(".contact-form")) { clear(); return; }
+      if (current !== card) { clear(); current = card; }
+      if (frame) cancelAnimationFrame(frame);
+      const px=event.clientX, py=event.clientY;
+      frame=requestAnimationFrame(() => {
+        if (current !== card || !card.isConnected) { clear(); return; }
+        const rect=card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x=Math.max(0,Math.min(1,(px-rect.left)/rect.width));
+        const y=Math.max(0,Math.min(1,(py-rect.top)/rect.height));
+        card.dataset.pointerActive="true";
+        card.style.setProperty("--pointer-x", `${(x*100).toFixed(1)}%`);
+        card.style.setProperty("--pointer-y", `${(y*100).toFixed(1)}%`);
+        card.style.setProperty("--tilt-x", `${((x-.5)*12).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-y", `${((y-.5)*10).toFixed(2)}deg`);
+        frame=0;
+      });
     };
-    const leave = (event: PointerEvent) => {
-      if (!(event.target instanceof Element)) return;
-      const card = event.target.closest<HTMLElement>(selector);
-      const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest(selector) : null;
-      if (!card || card === next) return;
-      card.dataset.pointerActive = "false";
-      card.style.removeProperty("--tilt-x");
-      card.style.removeProperty("--tilt-y");
-      card.style.removeProperty("--pointer-x");
-      card.style.removeProperty("--pointer-y");
-      card.style.removeProperty("--pointer-hue");
+    const leave=(event:PointerEvent)=>{
+      if (current && (!(event.relatedTarget instanceof Node) || !current.contains(event.relatedTarget))) clear();
     };
-    document.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerout", leave, { passive: true });
-    return () => {
-      document.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerout", leave);
+    document.addEventListener("pointermove",move,{passive:true});
+    document.addEventListener("pointerout",leave,{passive:true});
+    window.addEventListener("blur",clear);
+    window.addEventListener("scroll",clear,{passive:true});
+    reduced.addEventListener("change",clear);
+    return ()=>{
+      clear();
+      document.removeEventListener("pointermove",move);
+      document.removeEventListener("pointerout",leave);
+      window.removeEventListener("blur",clear);
+      window.removeEventListener("scroll",clear);
+      reduced.removeEventListener("change",clear);
     };
   }, []);
 
@@ -117,7 +132,20 @@ export default function SiteShell({ children }: { children: ReactNode }) {
               </div>
             </div>
           </details>
-          <a href="/work" aria-current={active("/work")}>Our Work</a>
+          <details className={`${styles.group} ${openGroup === "work" ? styles.groupOpen : ""} ${active("/work") ? styles.groupActive : ""}`} open={openGroup === "work"}>
+            <summary aria-expanded={openGroup === "work"} onClick={(event) => { event.preventDefault(); setOpenGroup(openGroup === "work" ? null : "work"); }} aria-current={active("/work")}>Our Work</summary>
+            <div className={styles.megaPanel} aria-label="Our Work">
+              <div className={styles.megaIntro}><span className={styles.megaEyebrow}>Products &amp; initiatives</span><h2>Human purpose, made practical.</h2><p>Explore our live products and developing initiatives across human capability, responsible technology and wellbeing.</p><a className={styles.megaExplore} href="/work">Explore our complete portfolio <span aria-hidden="true">→</span></a></div>
+              <div className={styles.megaLinks}>
+                <a href="/work/nexasetu" aria-current={active("/work/nexasetu")}><span className={styles.megaIndex}>01</span><span><strong>NeXaSetu</strong><small>Human-led scenario design and agent assurance · Coming Soon</small></span><span className={styles.megaArrow} aria-hidden="true">→</span></a>
+                <a href="/work/nexalead" aria-current={active("/work/nexalead")}><span className={styles.megaIndex}>02</span><span><strong>NeXaLead</strong><small>Human + Agent Academy · Coming Soon</small></span><span className={styles.megaArrow} aria-hidden="true">→</span></a>
+                <a href="/work/educareer" aria-current={active("/work/educareer")}><span className={styles.megaIndex}>03</span><span><strong>NeXaCareer</strong><small>Education, skills and opportunities</small></span><span className={styles.megaArrow} aria-hidden="true">→</span></a>
+                <a href="/work/human-machine-sadhana" aria-current={active("/work/human-machine-sadhana")}><span className={styles.megaIndex}>04</span><span><strong>Human Machine Sadhana</strong><small>Human-centred wellbeing</small></span><span className={styles.megaArrow} aria-hidden="true">→</span></a>
+                <a href="/work/nexakriya" aria-current={active("/work/nexakriya")}><span className={styles.megaIndex}>05</span><span><strong>NeXaKriya</strong><small>Intentional action and follow-through</small></span><span className={styles.megaArrow} aria-hidden="true">→</span></a>
+                <a href="/work/nexavirama" aria-current={active("/work/nexavirama")}><span className={styles.megaIndex}>06</span><span><strong>NeXaVirama</strong><small>Pause, reset and reflection</small></span><span className={styles.megaArrow} aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </details>
           <details className={`${styles.group} ${openGroup === "knowledge" ? styles.groupOpen : ""} ${knowledgeActive ? styles.groupActive : ""}`} open={openGroup === "knowledge"}>
             <summary aria-expanded={openGroup === "knowledge"} onClick={(event) => { event.preventDefault(); setOpenGroup(openGroup === "knowledge" ? null : "knowledge"); }} aria-current={knowledgeActive ? "page" : undefined}>Knowledge</summary>
             <div className={styles.megaPanel} aria-label="Knowledge and insights">
