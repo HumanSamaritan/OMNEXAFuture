@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const focusAreas = [
-  { index: "01", title: "AI strategy & governance", description: "Prioritise practical use cases, clarify human decision rights and plan responsible AI adoption.", href: "/ai-readiness" },
-  { index: "02", title: "Banking, risk & controls", description: "Connect banking transformation, financial-crime controls and operating-model change with clear accountability.", href: "/services#banking-transformation-risk-control" },
+  { index: "01", title: "AI strategy & governance", description: "Prioritise practical use cases, clarify human decision rights and plan responsible AI adoption.", href: "/advisory#ai-governance" },
+  { index: "02", title: "Banking, risk & controls", description: "Connect banking transformation, financial-crime controls and operating-model change with clear accountability.", href: "/advisory" },
   { index: "03", title: "Physical AI & robotics", description: "Explore robotics education, future skills and responsible physical AI, including student outreach in Rourkela and Bhubaneswar, Odisha.", href: "/india/odisha/robotics" },
   { index: "04", title: "Sustainability & ESG", description: "Turn sustainability priorities into employee engagement, practical action plans and meaningful measures of progress.", href: "/services#sustainability-esg-corporate-alignment" },
   { index: "05", title: "Human-centred transformation", description: "Design change around people, connecting education, employability, leadership and human judgement with technology.", href: "/humans-defining-the-loop" },
@@ -55,8 +55,8 @@ export default function Home() {
             Strategy and transformation advisory connecting responsible AI and robotics, banking and risk, sustainability, human capability and wellbeing. Define your opportunity, design the right controls and move forward with a practical plan.
           </p>
           <div className="hero-actions">
-            <a className="button primary" href="/consultancy">Explore consultancy →</a>
-            <a className="button secondary" href="/services">Explore services</a>
+            <a className="button primary" href="/advisory">Enterprise advisory →</a>
+            <a className="button secondary" href="/work">Explore human-centred products →</a>
           </div>
         </div>
 
@@ -67,6 +67,8 @@ export default function Home() {
           />
         </div>
       </section>
+
+      <section className="section-shell aligned-section preview-section" aria-labelledby="enterprise-entry"><div className="section-heading"><p className="eyebrow">For banks, fintechs and regulated enterprises</p><h2 id="enterprise-entry">Specialist banking risk and responsible AI advisory in Singapore.</h2><p>Financial crime controls, AML/KYC, sanctions, banking transformation and human-led AI governance, informed by more than two decades of enterprise experience.</p></div><div className="hero-actions"><a className="button primary" href="/advisory">Explore enterprise advisory →</a><a className="button secondary" href="/dhiraj-kumar">Meet our founder →</a></div></section>
 
       <section className="section-shell agent-build-story" aria-labelledby="agent-build-title">
         <div className="agent-build-panel">
