@@ -235,6 +235,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </aside>
       </section>
 
+      {["nexasetu","nexalead"].includes(product.slug) ? <section className="section-shell aligned-section"><p className="eyebrow">Human-centred intelligence · Human + Agent Collaboration</p><h2>Two complementary initiatives, one human-defined approach.</h2><p>Explore how OMNeXa connects human capability and governed AI-agent delivery.</p><div className="hero-actions"><a className="button secondary" href={product.slug === "nexasetu" ? "/work/nexalead" : "/work/nexasetu"}>Explore {product.slug === "nexasetu" ? "NeXaLead" : "NeXaSetu"} →</a><a className="button secondary" href="/advisory#ai-governance">Enterprise AI governance →</a><a className="button secondary" href="/contact">Register interest →</a></div></section> : null}
       {siblings.length > 0 ? (
         <section className="section-shell aligned-section sibling-products">
           <div className="section-heading compact-heading">
