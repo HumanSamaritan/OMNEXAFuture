@@ -9,6 +9,45 @@ import {
   trackRecord
 } from "@/lib/site-data";
 
+const founderCapabilityGroups = [
+  {
+    "title": "Banking & financial crime",
+    "description": "Connect payments, onboarding and the client lifecycle with AML/KYC, sanctions and financial crime transformation.",
+    "href": "/advisory/aml-kyc",
+    "link": "Financial crime advisory"
+  },
+  {
+    "title": "Risk, controls & regulatory governance",
+    "description": "Translate risk and compliance requirements into accountable controls, monitoring, reporting and evidence.",
+    "href": "/advisory/risk-controls",
+    "link": "Risk and controls advisory"
+  },
+  {
+    "title": "Technology & enterprise transformation",
+    "description": "Bring business, operations and technology together across operating-model change, programme delivery and global stakeholder alignment.",
+    "href": "/advisory/transformation",
+    "link": "Banking transformation"
+  },
+  {
+    "title": "Responsible AI & agent governance",
+    "description": "Define human authority, governance, privacy, cybersecurity and control requirements for responsible automation.",
+    "href": "/advisory/ai-governance",
+    "link": "AI governance advisory"
+  },
+  {
+    "title": "People & leadership development",
+    "description": "Build diverse teams, mentor professionals and develop the human capability needed to navigate changing work.",
+    "href": "/services/career-education-purpose-led-growth",
+    "link": "Career and capability"
+  },
+  {
+    "title": "Sustainability & conscious leadership",
+    "description": "Connect sustainability priorities, organisational participation and conscious leadership with practical transformation.",
+    "href": "/services/sustainability-esg-corporate-alignment",
+    "link": "Sustainability advisory"
+  }
+];
+
 const siteUrl = "https://www.omnexagoc.com";
 const profileUrl = `${siteUrl}/dhiraj-kumar`;
 const portraitUrl = `${siteUrl}/dhiraj-founder.png`;
@@ -200,10 +239,16 @@ export default function DhirajKumarPage() {
         <div className="section-shell aligned-section">
           <div className="section-heading">
             <p className="eyebrow">Core strengths</p>
-            <h2>The operating range behind OMNeXa.</h2>
+            <h2>Expertise that shapes OMNeXa.</h2>
+            <p>Six connected capability areas, grounded in experience across banking, technology and human-centred transformation.</p>
           </div>
-          <div className="competency-grid">
-            {coreCompetencies.map((competency) => <span key={competency}>{competency}</span>)}
+          <div className="founder-capability-grid">
+            {founderCapabilityGroups.map((group,index) => (
+              <article className="corporate-card founder-capability-card" key={group.title}>
+                <span className="founder-capability-number" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
+                <div className="founder-capability-copy"><h3>{group.title}</h3><p>{group.description}</p><a href={group.href}>{group.link} →</a></div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
