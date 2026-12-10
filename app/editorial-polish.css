@@ -22,3 +22,81 @@
 .consulting-site main.editorial-videos .editorial-video-faq{padding-bottom:56px}
 .consulting-site main.editorial-videos .editorial-video-faq>h2{font-size:clamp(26px,3vw,38px);line-height:1.2}
 @media(max-width:760px){.consulting-site main.editorial-knowledge .editorial-identity{grid-template-columns:1fr;padding:20px;gap:18px;margin-block:20px 32px}.consulting-site main .editorial-faq>article,.consulting-site main .faq-grid>article{padding:18px 16px}.consulting-site main .service-preview-grid:has(>article:nth-child(4):last-child),.consulting-site main .pillar-grid:has(>article:nth-child(4):last-child){grid-template-columns:1fr}}
+
+/* Corporate design system v2 — single source for public editorial layout.
+   Deliberately excludes admin and form controls; preserves product brand visuals. */
+.consulting-site main{
+ --corp-ink:#142439;--corp-text:#45566a;--corp-accent:#17634e;
+ --corp-line:#dce4e8;--corp-surface:#f5f8f7;
+ --corp-h1:clamp(2.15rem,3.5vw,3.4rem);
+ --corp-h2:clamp(1.65rem,2.45vw,2.35rem);
+ --corp-h3:clamp(1.12rem,1.25vw,1.3rem);
+ --corp-body:1rem;--corp-gap:clamp(18px,2.3vw,32px);
+}
+.consulting-site main .section-shell{width:min(1320px,calc(100% - 96px));max-width:1320px}
+.consulting-site main :is(h1,h2,h3){overflow-wrap:break-word;word-break:normal;hyphens:none;white-space:normal}
+.consulting-site main :is(.page-hero,.home-hero,.product-detail-hero,.about-hero) h1{font-size:var(--corp-h1);line-height:1.12;letter-spacing:-.032em;font-weight:720}
+.consulting-site main .section-shell :is(.section-heading>h2,.split-section>div>h2,.service-row h2,.company-founder-callout h2),
+.consulting-site main .section-shell.split-section>div>h2,
+.consulting-site main .section-shell>h2{font-size:var(--corp-h2);line-height:1.23;letter-spacing:-.025em;font-weight:700;max-width:none}
+.consulting-site main .section-shell .section-heading>h2{font-size:var(--corp-h2);line-height:1.23;max-width:100%;text-wrap:balance}
+.consulting-site main .section-shell :is(.service-card,.pillar-card,.principle-card,.work-card-copy,.home-focus-grid article,.product-detail-story article,.service-lead-grid article,.faq-grid article,.knowledge-link-card) h3{font-size:var(--corp-h3);line-height:1.35;font-weight:650;letter-spacing:-.012em;max-width:none}
+.consulting-site main .section-shell :is(.section-heading,.copy-stack,.page-hero,.service-card,.pillar-card,.principle-card,.work-card-copy,.home-focus-grid article,.product-detail-story article) p:not(.eyebrow):not(.role-period),
+.consulting-site main .page-hero>p:not(.eyebrow){font-size:var(--corp-body);line-height:1.7}
+.consulting-site main .section-shell .section-heading{width:100%;max-width:1040px;margin-bottom:var(--corp-gap)}
+.consulting-site main .section-shell .section-heading>p:not(.eyebrow){max-width:85ch}
+.consulting-site main .section-shell .eyebrow{font-size:.75rem;letter-spacing:.095em;line-height:1.45;font-weight:700;margin-bottom:12px}
+.consulting-site main .section-shell.preview-section{padding-block:clamp(36px,4.5vw,64px)}
+.consulting-site main .section-shell.split-section{grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:clamp(28px,4.4vw,64px);align-items:start;padding-block:clamp(36px,5vw,72px)}
+.consulting-site main .section-shell.split-section>*{min-width:0}
+.consulting-site main .section-shell.split-section>div>h2{margin-bottom:0;text-wrap:balance}
+.consulting-site main .section-shell .copy-stack{align-content:start;align-items:start;grid-auto-rows:max-content;gap:16px}
+.consulting-site main .section-shell .copy-stack>p{margin:0}
+.consulting-site main .section-shell .copy-stack>a{justify-self:start;margin:0}
+.consulting-site main .section-shell .hero-actions{gap:12px;margin-top:24px;align-items:center;flex-wrap:wrap}
+.consulting-site main .section-shell .hero-actions .button{min-height:48px;padding:12px 20px;font-size:.94rem;border-radius:6px;box-shadow:none;line-height:1.45}
+.consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid,.home-focus-grid,.service-lead-grid,.work-card-grid){gap:var(--corp-gap);align-items:stretch}
+.consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid):has(>article:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid):has(>article:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid)>article{min-width:0;overflow-wrap:break-word;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid)>article>h3{margin:0}
+.consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid)>article>p:not(.eyebrow){margin:0}
+.consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid)>article>a:last-child{margin-top:auto;padding-top:8px;align-self:flex-start}
+.consulting-site main .section-shell :is(.service-card,.pillar-card,.principle-card,.knowledge-link-card,.publication-card,.media-card,.home-focus-grid article,.service-lead-grid article,.product-detail-story article,.product-capability-grid article,.work-card,.work-segment-card,.format-grid article,.education-focus-grid article,.sibling-product-grid>a){
+ border-color:var(--corp-line);border-radius:8px;box-shadow:0 2px 8px #14243908;transform:none!important;transform-style:flat;transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease
+}
+.consulting-site main .section-shell :is(.service-card,.pillar-card,.principle-card,.home-focus-grid article,.service-lead-grid article,.product-detail-story article){padding:clamp(20px,2.1vw,30px)}
+.consulting-site main .section-shell :is(.service-card,.pillar-card,.principle-card,.work-card,.knowledge-link-card):hover{border-color:#9fbfb1;box-shadow:0 5px 16px #1424390c;transform:none!important}
+.consulting-site main .section-shell :is(.service-card,.pillar-card,.principle-card,.work-card,.knowledge-link-card)[data-pointer-active="true"]{background-image:none;transform:none!important}
+.consulting-site main .section-shell .work-status{font-size:.76rem;font-weight:650;line-height:1.35;align-self:flex-start}
+.consulting-site main .section-shell#human-agent-collaboration{padding-bottom:clamp(48px,5vw,76px)}
+.consulting-site main .section-shell#human-agent-collaboration .section-heading{max-width:1040px}
+.consulting-site main .section-shell#human-agent-collaboration .service-preview-grid{width:100%;max-width:none}
+.consulting-site main .section-shell#human-agent-collaboration .service-card{gap:14px}
+.consulting-site main .section-shell#human-agent-collaboration .service-card h3{font-size:1.35rem}
+.consulting-site main .section-shell[aria-labelledby="robotics-learning-title"]{padding-top:clamp(24px,3vw,44px);border-top:1px solid var(--corp-line)}
+.consulting-site main table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--corp-line);border-radius:6px;box-shadow:none;font-size:.94rem;line-height:1.55}
+.consulting-site main table th{padding:14px 18px;background:#193247;color:#fff;font-size:.9rem;font-weight:650;line-height:1.45;text-align:left}
+.consulting-site main table td{padding:15px 18px;border-bottom:1px solid var(--corp-line);color:var(--corp-text);vertical-align:top}
+.consulting-site main table tbody tr:nth-child(even){background:#f6f8fa}
+.consulting-site main table tbody tr[data-pointer-active="true"],.consulting-site main table tbody tr:hover{background:#edf5f1;transform:none!important;box-shadow:none}
+.consulting-site main table tbody tr{transform:none!important;transform-style:flat}
+.consulting-site main .section-shell :is(.faq-grid,.editorial-faq)>article{border-radius:0;box-shadow:none;transform:none!important}
+.consulting-site main .section-shell :is(.faq-grid,.editorial-faq)>article h3{font-size:var(--corp-h3);line-height:1.4}
+.consulting-site main .advisory-detail .advisory-scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--corp-gap)}
+.consulting-site main .advisory-detail .advisory-scope .service-card{margin:0}
+.consulting-site main .advisory-detail .advisory-scope ul{padding-left:20px;line-height:1.75}
+@media(min-width:901px){.consulting-site main .section-shell .home-hero-copy h1{max-width:22ch}}
+@media(max-width:900px){
+ .consulting-site main .section-shell{width:calc(100% - 56px)}
+ .consulting-site main .section-shell.split-section{grid-template-columns:minmax(0,1fr);gap:20px}
+ .consulting-site main .section-shell .section-heading{max-width:100%}
+}
+@media(max-width:640px){
+ .consulting-site main .section-shell{width:calc(100% - 36px)}
+ .consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid,.home-focus-grid,.service-lead-grid,.work-card-grid),.consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid):has(>article:nth-child(2):last-child),.consulting-site main .section-shell :is(.service-preview-grid,.pillar-grid):has(>article:nth-child(4):last-child),.consulting-site main .advisory-detail .advisory-scope{grid-template-columns:minmax(0,1fr)}
+ .consulting-site main .section-shell .hero-actions{align-items:stretch}
+ .consulting-site main .section-shell .hero-actions .button{width:100%;max-width:100%;white-space:normal}
+ .consulting-site main table th,.consulting-site main table td{padding:10px 12px;font-size:.86rem}
+ .consulting-site main .section-shell .section-heading>h2{text-wrap:wrap}
+}
