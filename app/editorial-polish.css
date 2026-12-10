@@ -151,3 +151,16 @@
 .consulting-site main .advisory-detail .advisory-scope .scope-output{--card-accent:#456b91;border-top-color:var(--card-accent)}
 .consulting-site main .advisory-detail .advisory-related{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
 .consulting-site main .advisory-detail .advisory-related>a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px;text-decoration:none;line-height:1.5}
+
+/* Founder capability cards: consistent executive typography and pointer depth. */
+.consulting-site main .founder-capability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px);align-items:stretch;overflow:visible}
+.consulting-site main .founder-capability-grid .founder-capability-card{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:14px;padding:clamp(21px,2.1vw,29px);background-color:#fff;--card-accent:#17634e}
+.consulting-site main .founder-capability-grid .founder-capability-card:nth-child(3n+1){--card-accent:#b7904e}
+.consulting-site main .founder-capability-grid .founder-capability-card:nth-child(3n){--card-accent:#456b91}
+.consulting-site main .founder-capability-number{color:#17634e;font-size:.85rem;font-weight:650;padding-top:3px}
+.consulting-site main .founder-capability-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;height:100%}
+.consulting-site main .founder-capability-grid .founder-capability-card h3{font-size:clamp(1.12rem,1.3vw,1.3rem);font-weight:650;line-height:1.35;color:#142439;margin:0 0 12px;text-wrap:pretty}
+.consulting-site main .founder-capability-grid .founder-capability-card p{font-size:1rem;font-weight:400;line-height:1.7;color:#45566a;margin:0 0 18px}
+.consulting-site main .founder-capability-grid .founder-capability-card a{font-size:.92rem;font-weight:600;line-height:1.5;margin-top:auto;color:#17634e}
+@media(max-width:1000px){.consulting-site main .founder-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.consulting-site main .founder-capability-grid{grid-template-columns:minmax(0,1fr)}}
