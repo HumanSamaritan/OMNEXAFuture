@@ -89,6 +89,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         <button className={styles.menuButton} type="button" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close menu ×" : "Menu ☰"}</button>
         <nav id="site-navigation" aria-label="Main navigation" className={`${styles.navigation} ${menuOpen ? styles.open : ""}`} onClick={(event) => { if ((event.target as HTMLElement).closest("a")) { setMenuOpen(false); setOpenGroup(null); } }}>
           <a href="/" aria-current={active("/")}>Home</a>
+          <a href="/advisory" aria-current={active("/advisory")}>Enterprise Advisory</a>
           <a href="/services" aria-current={active("/services")}>Services</a>
           <a href="/work" aria-current={active("/work")}>Our Work</a>
           <details className={`${styles.group} ${openGroup === "knowledge" ? styles.groupOpen : ""} ${knowledgeActive ? styles.groupActive : ""}`} open={openGroup === "knowledge"}>
