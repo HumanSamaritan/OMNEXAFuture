@@ -54,9 +54,9 @@ const portraitUrl = `${siteUrl}/dhiraj-founder.png`;
 const linkedinUrl = "https://www.linkedin.com/in/dhiraj-kumar-a9763616";
 
 export const metadata: Metadata = {
-  title: "Dhiraj Kumar | Founder & CEO",
+  title: "Dhiraj Kumar | AML/KYC, Sanctions & AI Governance",
   description:
-    "Official profile of Dhiraj Kumar, Founder & CEO of OMNeXa Pte. Ltd., Singapore. Technology and banking transformation, responsible AI, risk, governance, controls, sustainability and leadership.",
+    "Dhiraj Kumar, Certified Sanctions Specialist and founder of OMNeXa in Singapore, advises banks on AML/KYC, first-line controls and responsible AI.",
   alternates: { canonical: "/dhiraj-kumar" },
   openGraph: {
     title: "Dhiraj Kumar | Founder & CEO, OMNeXa Pte. Ltd.",
@@ -110,7 +110,15 @@ const profilePageSchema = {
       worksFor: { "@id": `${siteUrl}/#organization` },
       homeLocation: { "@type": "Place", name: "Singapore" },
       sameAs: [linkedinUrl, "https://topmate.io/dhiraj_kumar007"],
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        name: "Certified Sanctions Specialist (CSS)",
+        recognizedBy: { "@type": "Organization", name: "Association of Certified Sanctions Specialists" }
+      },
       knowsAbout: [
+        "Financial Action Task Force (FATF) Recommendations",
+        "First-line risk and control",
+        "Responsible AI in banking",
         "Technology transformation",
         "Banking transformation",
         "Payments and client onboarding",
@@ -199,6 +207,20 @@ export default function DhirajKumarPage() {
           />
           <figcaption>Founder & CEO · OMNeXa Pte. Ltd. · Singapore</figcaption>
         </figure>
+      </section>
+
+      <section className="section-shell aligned-section split-section">
+        <div>
+          <p className="eyebrow">Banking advisory · Singapore</p>
+          <h2>Financial crime, risk and control, and responsible AI in banking</h2>
+        </div>
+        <div className="copy-stack">
+          <p>Dhiraj Kumar is a <strong>Certified Sanctions Specialist (CSS)</strong> through the Association of Certified Sanctions Specialists. His regional first-line work at Citi included AML/KYC policy implementation, sanctions screening, control reviews and regulatory remediation.</p>
+          <p>He helps teams translate policy into decisions. For a higher-risk customer, who verifies source of wealth, who resolves a screening alert and what evidence supports the final decision?</p>
+          <p>Advisory topics include MAS Notice 626 in Singapore, AUSTRAC Tranche 2 readiness in Australia, RBI KYC and SEBI AML/CFT requirements in India, HKMA guidance in Hong Kong and the FATF Recommendations.</p>
+          <p><a href="/advisory/aml-kyc">Discuss AML/KYC and sanctions controls →</a></p>
+          <p><a href="/advisory/ai-governance">Review AI decision rights and oversight →</a></p>
+        </div>
       </section>
 
       <section className="section-shell track-record-grid" aria-label="Dhiraj Kumar leadership track record">

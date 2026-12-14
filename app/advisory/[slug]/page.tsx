@@ -1,16 +1,32 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 const site = "https://www.omnexagoc.com";
+const questions: Record<string, string[][]> = {
+  "aml-kyc": [
+    ["How can a bank review controls against MAS Notice 626?", "Start with one onboarding file. Trace who identified the beneficial owner, verified the evidence and approved exceptions. OMNeXa can map gaps to the applicable requirement, name a control owner and define the evidence needed for retesting."],
+    ["What should a sanctions screening review cover?", "Follow a possible match from the initial alert to disposition. Check which identifiers the reviewer compared, why a match was discounted or escalated and whether an independent reviewer can reconstruct the decision."],
+    ["How does AUSTRAC Tranche 2 differ from a bank review?", "For newly regulated Australian businesses, first identify which designated services they provide. Then map customer checks, reporting responsibilities and staff training to those services. Singapore banking rules do not determine Australian obligations."],
+    ["Which standards apply across markets?", "The Financial Action Task Force (FATF) Recommendations provide a risk-based framework. In India, distinguish Reserve Bank of India (RBI) KYC directions for banks from SEBI AML/CFT obligations for securities intermediaries. In Hong Kong, review the HKMA AML/CFT Guideline for authorised institutions. Confirm scope with local compliance counsel."]
+  ],
+  "ai-governance": [
+    ["Who can help a Singapore bank assess AI governance?", "Dhiraj Kumar leads OMNeXa’s banking advisory. A readiness review starts with a specific decision, the accountable business owner, the data used and the risk of an incorrect answer. The team can then prioritise gaps before launch."],
+    ["How can a financial firm review MAS AI risk management guidance?", "Compare the firm’s AI inventory, risk assessments, testing and monitoring records with the applicable MAS guidance. Record the owner, evidence and open actions for each gap. This review supports internal assessment and does not confer regulatory approval."],
+    ["What does agentic AI governance look like in KYC?", "Consider an agent that summarises a customer file. Test a case where two documents conflict. The agent should flag the discrepancy, leave the approval pending and show the reviewer both sources. Check the audit record for the reviewer’s decision and rationale."]
+  ],
+  "risk-controls": [
+    ["How do you test a first-line banking control?", "Take a sample of overdue KYC reviews. Compare the escalation deadline with the actual timestamps, identify missed handoffs and agree who will retest the fix. A useful control assessment records the exception, owner, due date and closure evidence."]
+  ]
+};
 const entries = [
   {
     "slug": "aml-kyc",
-    "title": "AML/KYC and sanctions advisory",
+    "title": "AML/KYC and sanctions advisory in Singapore",
     "meta": "AML KYC & Sanctions Advisory Singapore",
-    "intro": "Independent financial crime advisory for banks, fintechs and regulated enterprises, combining business, operations, compliance and technology perspectives.",
+    "intro": "OMNeXa helps banks and fintechs review customer due diligence, sanctions screening and first-line AML/KYC controls in Singapore.",
     "challenge": "Policies and control requirements must translate into reliable onboarding, screening, review and escalation. Fragmented ownership or evidence can create gaps between the documented framework and day-to-day execution.",
     "scope": [
-      "Customer due diligence and onboarding process review",
-      "AML/KYC and sanctions control design",
+      "Customer due diligence (CDD), enhanced due diligence (EDD), beneficial ownership and source of wealth",
+      "Sanctions and politically exposed person (PEP) screening, alert review and escalation",
       "Evidence quality, procedure alignment and remediation",
       "First-line ownership, exception escalation and assurance readiness"
     ],
@@ -34,9 +50,9 @@ const entries = [
   },
   {
     "slug": "ai-governance",
-    "title": "AI and agentic AI governance advisory",
-    "meta": "AI Governance & Agentic AI Consulting Singapore",
-    "intro": "Human-led AI governance and assurance for organisations designing, testing or adopting AI agents, with particular relevance to regulated industries.",
+    "title": "AI governance consulting for banks in Singapore",
+    "meta": "AI Governance & Agentic AI Consulting for Singapore Banks",
+    "intro": "OMNeXa advises Singapore banks and financial firms on responsible AI readiness, agentic AI governance, human oversight and control testing.",
     "challenge": "Technical capability is not the same as authority. Organisations must define what an agent may do, who owns the outcome, what evidence is required and when a human must intervene.",
     "scope": [
       "AI use-case assessment and decision rights",
@@ -87,7 +103,7 @@ const entries = [
     "answer": "OMNeXa can support focused assessment and project-based advisory across first-line risk and controls, with deliverables agreed to suit the organisation and relevant regulatory context.",
     "related": [
       [
-        "AML/KYC and sanctions advisory",
+        "AML/KYC and sanctions advisory in Singapore",
         "/advisory/aml-kyc"
       ],
       [
@@ -136,11 +152,17 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 export default async function AdvisoryDetail({params}:Props){
  const {slug}=await params;const e=entries.find(x=>x.slug===slug);if(!e)notFound();
  const url=`${site}/advisory/${e.slug}`;
- const schema={"@context":"https://schema.org","@graph":[{"@type":"Service","@id":url+"#service",name:e.title,description:e.intro,url,provider:{"@id":site+"/#organization"},areaServed:{"@type":"Country",name:"Singapore"}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"OMNeXa",item:site},{"@type":"ListItem",position:2,name:"Enterprise Advisory",item:site+"/advisory"},{"@type":"ListItem",position:3,name:e.title,item:url}]}]};
+ const answers = [[e.q,e.answer], ...(questions[slug] ?? [])];
+ const schema={"@context":"https://schema.org","@graph":[{
+   "@type":"FAQPage", "@id":url+"#questions",
+   mainEntity:answers.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))
+ },{"@type":"Service","@id":url+"#service",name:e.title,description:e.intro,url,provider:{"@id":site+"/#organization"},areaServed:{"@type":"Country",name:"Singapore"}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"OMNeXa",item:site},{"@type":"ListItem",position:2,name:"Enterprise Advisory",item:site+"/advisory"},{"@type":"ListItem",position:3,name:e.title,item:url}]}]};
  return <main className="advisory-detail"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  <section className="page-hero section-shell aligned-section"><p className="eyebrow"><a href="/advisory">Enterprise Advisory</a> / Singapore</p><h1>{e.title}</h1><p>{e.intro}</p><div className="hero-actions"><a className="button primary" href="/contact">Discuss your requirements →</a><a className="button secondary" href="/consultancy">Explore advisory engagements →</a></div></section>
  <section className="section-shell aligned-section split-section"><div><p className="eyebrow">The challenge</p><h2>From intent to effective execution.</h2></div><div className="copy-stack"><p>{e.challenge}</p><a href="/dhiraj-kumar">Explore our founder's experience →</a></div></section>
  <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>What we do. What you receive.</h2><p>Scope is tailored to your organisation, jurisdiction and risk context.</p></div><div className="advisory-scope"><article className="corporate-card scope-input"><span className="scope-label">01 · ENGAGEMENT ACTIVITIES</span><h3>Areas of support</h3><p className="scope-description">What we may review, assess or design with your team.</p><ol className="scope-list">{e.scope.map((x,i)=><li key={x}><span className="scope-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span><span>{x}</span></li>)}</ol></article><article className="corporate-card scope-output"><span className="scope-label">02 · ENGAGEMENT OUTPUTS</span><h3>Potential deliverables</h3><p className="scope-description">Practical outputs agreed for your specific engagement.</p><ol className="scope-list">{e.outputs.map((x,i)=><li key={x}><span className="scope-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span><span>{x}</span></li>)}</ol></article></div></section>
- <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Questions answered</p><h2>What to expect.</h2></div><div className="faq-grid"><article><h3>{e.q}</h3><p>{e.answer}</p></article></div></section>
+ <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Questions answered</p><h2>What to expect.</h2></div><div className="faq-grid">{answers.map(([question,answer])=><article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div></section>
+ {slug==="aml-kyc" && <p className="section-shell">Regulatory references · <a href="https://www.mas.gov.sg/regulation/notices/notice-626">MAS Notice 626 for banks</a> · <a href="https://www.austrac.gov.au/sites/default/files/2025-07/AMLCTF_obligations_factsheet_for_tranche_2_REs.pdf">AUSTRAC Tranche 2 factsheet (PDF)</a></p>}
+ {slug==="ai-governance" && <p className="section-shell"><a href="https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions">MAS Guidelines on Artificial Intelligence Risk Management for Financial Institutions</a></p>}
  <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Related expertise</p><h2>Explore complementary capabilities.</h2></div><div className="advisory-related">{e.related.map(([label,href])=><a key={href} className="corporate-card" href={href}><span>{label}</span><span aria-hidden="true">→</span></a>)}</div></section></main>;
 }

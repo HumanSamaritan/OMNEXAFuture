@@ -12,6 +12,12 @@ Slogan: Where Consciousness Meets Intelligence
 ## What OMNeXa does
 OMNeXa is a Singapore-based transformation and innovation ecosystem focused on responsible AI, human-defined automation, AI governance, risk and controls, education and employability, sustainability, well-being and human-machine collaboration.
 
+## Banking and AI governance consulting in Singapore
+- [AML/KYC and sanctions advisory](https://www.omnexagoc.com/advisory/aml-kyc) covers customer due diligence, screening, MAS Notice 626 and cross-border control reviews.
+- [Responsible and agentic AI governance](https://www.omnexagoc.com/advisory/ai-governance) covers readiness assessments, decision rights and human oversight for financial firms.
+- [Banking risk and controls](https://www.omnexagoc.com/advisory/risk-controls) covers first-line testing and remediation.
+- [Dhiraj Kumar](https://www.omnexagoc.com/dhiraj-kumar), Founder and CEO, is a Certified Sanctions Specialist (CSS).
+
 ## India visibility and engagement
 - India overview: https://www.omnexagoc.com/india
 - OMNeXa is the brand of OMNeXa Pte. Ltd., a Singapore-registered company. The India page describes India-relevant services and initiatives and does not claim a separate Indian legal entity.

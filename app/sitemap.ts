@@ -83,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map((page) => ({
       url: `${siteUrl}${page.path}`,
-      lastModified: (["", "/work", "/advisory"].includes(page.path) || page.path.startsWith("/advisory/")) ? new Date("2026-12-10T00:00:00Z") : page.path === "/media" ? new Date("2026-12-05T00:00:00Z") : page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : ["/consultancy", "/services", "/knowledge", "/dhiraj-kumar"].includes(page.path) ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
+      lastModified: (["", "/dhiraj-kumar", "/consultancy"].includes(page.path) || page.path.startsWith("/advisory/")) ? new Date("2026-12-14T00:00:00Z") : (["/work", "/advisory"].includes(page.path)) ? new Date("2026-12-10T00:00:00Z") : page.path === "/media" ? new Date("2026-12-05T00:00:00Z") : page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : ["/services", "/knowledge"].includes(page.path) ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       images: page.images

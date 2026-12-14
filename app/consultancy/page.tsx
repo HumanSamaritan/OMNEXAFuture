@@ -69,7 +69,7 @@ export default function ConsultancyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <section className="page-hero section-shell aligned-section">
         <p className="eyebrow">OMNeXa consultancy · Focused advice, useful outputs</p>
-        <h1>Turn a complex challenge into a clear next move.</h1>
+        <h1>Banking, risk and responsible AI consulting in Singapore</h1>
         <p className="consultancy-lead">Work directly with Dhiraj Kumar on a focused question in practical AI, product strategy, responsible AI, banking risk and controls, AML/KYC, careers, sustainability or human capability.</p>
         <p>Bring your operating context. Leave with a defined session output, a clearer decision and a practical next step—grounded in banking, financial-crime and transformation experience, with a builder's perspective on AI-enabled products.</p>
         <div className="hero-actions">
@@ -80,6 +80,11 @@ export default function ConsultancyPage() {
         <p className="consultancy-note"><strong>Start with a complimentary 15-minute discovery call.</strong> There is no obligation to book a paid session. If you decide to proceed, we confirm the selected scope and fixed USD fee before arranging payment. Team engagements and custom implementation can be scoped separately. Contact: <a href={`mailto:${consultancyContact}`}>{consultancyContact}</a></p>
       </section>
 
+      <nav className="section-shell hero-actions" aria-label="Specialist advisory">
+        <a className="button secondary" href="/advisory/aml-kyc">AML/KYC and sanctions</a>
+        <a className="button secondary" href="/advisory/ai-governance">AI governance for banks</a>
+        <a className="button secondary" href="/advisory/risk-controls">Risk and controls</a>
+      </nav>
       <section className="section-shell aligned-section consultancy-advantage" aria-labelledby="consultancy-advantage-title">
         <div className="section-heading"><p className="eyebrow">Why OMNeXa</p><h2 id="consultancy-advantage-title">Experience that moves from the control room to the build room.</h2><p>Advice shaped by real operating constraints and by the work of turning ideas into usable digital products.</p></div>
         <div className="consultancy-advantage-grid">
