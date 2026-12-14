@@ -93,14 +93,15 @@ export default function ConsultancyPage() {
             <article className="service-card consultancy-card" id={session.id} key={session.id}>
               <h3>{outcomes[session.id]?.[0] ?? session.title}</h3>
               <p className="consultancy-card-preview">{outcomes[session.id]?.[1] ?? session.summary}</p>
-              <div className="session-fee">{session.minutes} minutes · <ConsultancyPrice cents={session.priceCents} base={session.currency} /></div>
-              <details className="consultancy-card-details">
-                <summary>View service details</summary>
+              <div className="session-fee">
+                <span className="session-time"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>{session.minutes} min</span>
+                <ConsultancyPrice cents={session.priceCents} base={session.currency} /></div>
+              <details className="consultancy-card-details" {...{name: "service-options"}}>
+                <summary><span className="when-closed">View service details</span><span className="when-open">Hide service details</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
                 <div className="consultancy-card-detail-body">
-                  <strong>{session.title}</strong>
-                  <p><strong>For:</strong> {session.audience}.</p>
-                  <p>{session.summary}</p>
-                  <h4>What you will leave with</h4>
+                  <h4>Who it’s for</h4><p>{session.audience}</p>
+                  <h4>What we’ll cover</h4><p>{session.summary}</p>
+                  <h4>What you’ll take away</h4>
                   <ul>{session.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
                   <p className="consultancy-scope">{session.scope}</p>
                 </div>

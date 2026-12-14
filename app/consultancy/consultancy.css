@@ -74,7 +74,7 @@
 .consulting-site main.consultancy-page #session-heading{font-size:clamp(28px,3vw,42px);line-height:1.16;margin:0;letter-spacing:-.03em}
 .consultancy-page .consult-options .consultancy-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));align-items:start}
 @media(min-width:1100px){.consultancy-page .consult-options .consultancy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.consultancy-page .consult-options .consultancy-card{padding:22px;display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;border-top:3px solid #17634e;background:white}
+.consultancy-page .consult-options .consultancy-card{padding:22px;display:flex;flex-direction:column;min-width:0;min-height:0;height:auto!important;align-self:start!important;border-top:3px solid #17634e;background:white}
 .consultancy-page .consult-options .consultancy-card h3{font-size:21px;line-height:1.25;margin:0}
 .consultancy-page .session-fee{font-size:15px;color:#145b48;font-weight:700;line-height:1.5;margin-top:auto}
 .consultancy-page .consult-options .consultancy-card-details{margin:2px 0 12px}
@@ -85,3 +85,40 @@
 .consult-more a,.consult-more summary{color:#145b48;font-weight:600;cursor:pointer}
 .consult-more a{text-decoration:underline;text-underline-offset:4px}
 .consultancy-page section[aria-labelledby="consultancy-faq"],.consultancy-page .consultancy-end{padding-block:24px}
+
+/* Keep each session independent of its grid row, including when details open. */
+.consulting-site main.consultancy-page .consult-options .consultancy-card{
+  padding:clamp(20px,2vw,28px);gap:0;box-shadow:0 4px 16px #1329400a;
+  transform:none!important;background:#fff!important;overflow-wrap:anywhere
+}
+.consultancy-page .consult-options .consultancy-card:has(details[open]){
+  border-color:#247562;box-shadow:0 8px 24px #145b4814
+}
+.consultancy-page .consult-options .consultancy-card-preview{
+  font-size:16px;line-height:1.55;margin:10px 0 18px;color:#42566a
+}
+@media(min-width:760px){
+  .consultancy-page .consult-options .consultancy-card-preview{min-height:4.65em}
+}
+.consultancy-page .consult-options .session-fee{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:12px 0;border-block:1px solid #e0e8e7;font-size:17px;font-variant-numeric:tabular-nums
+}
+.session-fee .session-time{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#43576c}
+.session-fee small{display:block;font-weight:400;color:#506379}
+.consultancy-page .consult-options .consultancy-card-details{margin:0 0 10px}
+.consultancy-page .consult-options .consultancy-card-details summary{
+  display:flex;justify-content:space-between;padding:15px 0;font-size:15px;line-height:1.4;color:#145b48;list-style:none
+}
+.consultancy-card-details summary::-webkit-details-marker{display:none}
+.consultancy-card-details:not([open]) .when-open,.consultancy-card-details[open] .when-closed{display:none}
+.consultancy-card-details[open] summary svg{transform:rotate(180deg)}
+.consultancy-card-details summary:focus-visible{outline:2px solid #17634e;outline-offset:3px}
+.consultancy-page .consult-options .consultancy-card-detail-body{padding:0 0 8px}
+.consultancy-page .consult-options .consultancy-card-detail-body h4{margin:12px 0 4px;color:#142b42;font-size:16px}
+.consultancy-page .consult-options .consultancy-card-detail-body h4:first-child{margin-top:0}
+.consultancy-page .consult-options .consultancy-card-detail-body :is(p,ul){font-size:15px;line-height:1.55;margin:4px 0 12px;color:#405368}
+.consultancy-page .consult-options .consultancy-card-detail-body li{margin-bottom:5px}
+.consultancy-page .consult-options .consultancy-card-detail-body .consultancy-scope{padding:12px 14px;font-size:14px;background:#f3f6f8;border-radius:8px}
+.consultancy-page .consult-options .consultancy-card a.button{width:100%;justify-content:center;background:#edf6f2;color:#125341;border-color:#c4ded4}
+.consultancy-page .consult-options .consultancy-card a.button:is(:hover,:focus-visible){background:#145b48;color:white}
