@@ -177,3 +177,27 @@
 .consulting-site main.advisory-overview #specialists .service-card :is(p,h3){margin:0}
 .consulting-site main.advisory-overview #specialists .service-card a{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600}
 .consulting-site main.advisory-overview #specialists{padding-top:24px}
+
+/* Let each label take its own row so wrapping never offsets the body column. */
+.consulting-site main .section-shell.split-section{
+  padding-block:clamp(28px,3.2vw,48px);
+  row-gap:16px;
+  align-items:start;
+}
+.consulting-site main .section-shell.split-section>div:first-child>.eyebrow{margin:0 0 10px}
+.consulting-site main .section-shell.split-section>div:first-child>h2{margin:0;line-height:1.24;text-wrap:balance}
+.consulting-site main .section-shell.split-section>:is(.copy-stack,.check-list){margin-block:0;min-width:0}
+.consulting-site main .section-shell.split-section>.copy-stack>p:first-child{margin-top:0}
+@media(min-width:1001px){
+  .consulting-site main .section-shell.split-section:has(>div:first-child>.eyebrow+h2){
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);
+    grid-template-rows:auto auto;row-gap:10px;
+  }
+  .consulting-site main .section-shell.split-section>div:first-child:has(>.eyebrow+h2){display:contents}
+  .consulting-site main .section-shell.split-section>div:first-child>.eyebrow{grid-area:1/1/2/-1;margin:0}
+  .consulting-site main .section-shell.split-section>div:first-child>h2{grid-area:2/1/3/2}
+  .consulting-site main .section-shell.split-section>:is(.copy-stack,.check-list){grid-area:2/2/3/3;align-self:start}
+}
+@media(max-width:1000px){
+  .consulting-site main .section-shell.split-section{grid-template-columns:minmax(0,1fr);row-gap:14px}
+}
