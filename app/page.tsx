@@ -8,8 +8,8 @@ import { services, testimonials } from "@/lib/site-data";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "AML/KYC Advisory & AI Governance Consulting Singapore",
-  description: "OMNeXa Singapore offers responsible AI strategy, banking risk and AML/KYC advisory, career and education pathways, sustainability and human-centred transformation.",
+  title: "OMNeXa Singapore | AML/KYC Advisory & AI Governance",
+  description: "Dhiraj Kumar founded OMNeXa Pte. Ltd. in Singapore. We advise banks and fintechs on AML/KYC, sanctions, risk controls and responsible AI.",
   alternates: { canonical: "/" }
 };
 
@@ -163,9 +163,9 @@ export default function Home() {
         </figure>
         <div>
           <p className="eyebrow">Leadership & experience</p>
-          <h2>Dhiraj Kumar connects banking depth, technology leadership and governance-first AI.</h2>
-          <p>Experience across banking technology, payments, financial crime, risk, controls and global transformation.</p>
-          <a href="/dhiraj-kumar">Founder profile</a>
+          <h2>Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd.</h2>
+          <p>Dhiraj founded OMNeXa in Singapore after more than 20 years in technology and banking. Drawing on his risk and control leadership at Citibank and experience with Credit Suisse and UBS, he helps banks and fintechs improve customer due diligence, sanctions screening and human oversight of AI.</p>
+          <a href="/dhiraj-kumar">Meet Dhiraj Kumar</a>
         </div>
       </section>
 
