@@ -176,5 +176,4 @@
 .consulting-site main.advisory-overview #specialists .service-card{border-top:3px solid #17634e;border-radius:14px;display:flex;flex-direction:column;gap:14px}
 .consulting-site main.advisory-overview #specialists .service-card :is(p,h3){margin:0}
 .consulting-site main.advisory-overview #specialists .service-card a{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600}
-.consulting-site main.advisory-overview #specialists .service-card:last-child{background:#eff7f4}
 .consulting-site main.advisory-overview #specialists{padding-top:24px}

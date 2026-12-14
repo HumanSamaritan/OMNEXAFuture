@@ -63,50 +63,41 @@ const schema = {
   ]
 };
 
+const outcomes: Record<string, [string, string]> = {
+  "aml-kyc-training": ["Review an AML/KYC case", "Walk through a fictional NeXaAML case and take away an evidence and escalation checklist."],
+  "responsible-ai-oversight": ["Check an AI use case for risk", "Map the main risks and identify where a person needs to review or approve a decision."],
+  "practical-ai-workflow": ["Build an AI workflow", "Turn one recurring task into a workflow with a tested prompt and verification checklist."],
+  "ai-prototype-roadmap": ["Plan an AI prototype", "Leave with a one-page product brief, build priorities and assumptions to test."],
+  "ai-career-readiness": ["Plan your next career move", "Choose a portfolio project and build a 30-day learning plan around your target role."],
+  "sustainability-action": ["Start a sustainability project", "Design one experiment and choose measures to review after 30 days."],
+  "wellbeing-hms": ["Explore a wellbeing habit", "Identify a trigger, practise a pause and plan a seven-day reflection exercise."]
+};
+const order = Object.keys(outcomes);
+const sessions = [...consultancySessions].sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
+
 export default function ConsultancyPage() {
   return (
     <main className="consultancy-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <section className="page-hero section-shell aligned-section">
-        <p className="eyebrow">OMNeXa consultancy · Focused advice, useful outputs</p>
-        <h1>Banking, risk and responsible AI consulting in Singapore</h1>
-        <p className="consultancy-lead">Work directly with Dhiraj Kumar on a focused question in practical AI, product strategy, responsible AI, banking risk and controls, AML/KYC, careers, sustainability or human capability.</p>
-        <p>For ongoing support, explore <a href="/advisory#fractional">fractional BFSI leadership</a>. Agree the number of days, deliverables, training and fees separately from a one-off session.</p>
-        <div className="hero-actions">
-          <a className="button primary" href={discoveryBookingUrl}>Book a free 15-minute discovery call</a>
-          <a className="button secondary" href="#session-heading">Explore all seven services</a>
-          <a className="button secondary" href={`mailto:${consultancyContact}`}>Discuss a team engagement</a>
+      <section className="section-shell consult-intro">
+        <div>
+          <h1>Banking, risk and responsible AI consulting in Singapore</h1>
+          <p>Book a 30 or 60-minute online session with Dhiraj Kumar. Unsure which fits? Start with a free call.</p>
         </div>
-        <p className="consultancy-note"><strong>Start with a complimentary 15-minute discovery call.</strong> There is no obligation to book a paid session. If you decide to proceed, we confirm the selected scope and fixed USD fee before arranging payment. Team engagements and custom implementation can be scoped separately. Contact: <a href={`mailto:${consultancyContact}`}>{consultancyContact}</a></p>
+        <a className="button primary" href={discoveryBookingUrl}>Book a free 15-minute call →</a>
       </section>
-
-      <nav className="section-shell hero-actions" aria-label="Specialist advisory">
-        <a className="button secondary" href="/advisory/aml-kyc">AML/KYC and sanctions</a>
-        <a className="button secondary" href="/advisory/ai-governance">AI governance for banks</a>
-        <a className="button secondary" href="/advisory/risk-controls">Risk and controls</a>
-      </nav>
-      <section className="section-shell aligned-section consultancy-advantage" aria-labelledby="consultancy-advantage-title">
-        <div className="section-heading"><p className="eyebrow">Why OMNeXa</p><h2 id="consultancy-advantage-title">Experience that moves from the control room to the build room.</h2><p>Advice shaped by real operating constraints and by the work of turning ideas into usable digital products.</p></div>
-        <div className="consultancy-advantage-grid">
-          <article><p className="eyebrow">1 · Operational depth</p><h3>Start with how work really happens.</h3><p>Connect your question to the people, processes, risks and decision rights that shape the outcome.</p></article>
-          <article><p className="eyebrow">2 · Builder's perspective</p><h3>Make the next step tangible.</h3><p>Translate an idea into a workflow, review checklist, product brief or roadmap matched to the session you choose.</p></article>
-          <article><p className="eyebrow">3 · Grounded judgement</p><h3>Keep evidence and people in view.</h3><p>Separate what is known from what needs testing. AI can support the work; human judgement stays accountable.</p></article>
-        </div>
-      </section>
-
-      <section className="section-shell aligned-section" aria-labelledby="session-heading">
-        <div className="section-heading"><p className="eyebrow">Seven focused sessions · 30 or 60 minutes</p><h2 id="session-heading">Choose the outcome you need.</h2><p>Every listing shows its audience, scope and intended outputs. Compare fixed USD fees, with an estimated currency conversion if useful. Start with the free discovery call; custom projects and team engagements can be scoped separately.</p></div>
+      <section className="section-shell consult-options" aria-labelledby="session-heading">
+        <h2 id="session-heading">Choose the outcome you need</h2>
         <ConsultancyCurrency><div className="consultancy-grid">
-          {consultancySessions.map((session) => (
+          {sessions.map((session) => (
             <article className="service-card consultancy-card" id={session.id} key={session.id}>
-              <p className="eyebrow">{session.minutes}-minute online session · <ConsultancyPrice cents={session.priceCents} base={session.currency} /></p>
-              <h3>{session.title}</h3>
-              <p className="consultancy-card-preview">{session.id === "aml-kyc-training"
-                ? "Explore practical AML/KYC training and a guided NeXaAML demonstration."
-                : session.summary.split(". ")[0] + (session.summary.includes(". ") ? "." : "")}</p>
+              <h3>{outcomes[session.id]?.[0] ?? session.title}</h3>
+              <p className="consultancy-card-preview">{outcomes[session.id]?.[1] ?? session.summary}</p>
+              <div className="session-fee">{session.minutes} minutes · <ConsultancyPrice cents={session.priceCents} base={session.currency} /></div>
               <details className="consultancy-card-details">
                 <summary>View service details</summary>
                 <div className="consultancy-card-detail-body">
+                  <strong>{session.title}</strong>
                   <p><strong>For:</strong> {session.audience}.</p>
                   <p>{session.summary}</p>
                   <h4>What you will leave with</h4>
@@ -114,24 +105,30 @@ export default function ConsultancyPage() {
                   <p className="consultancy-scope">{session.scope}</p>
                 </div>
               </details>
-              <a className="button secondary" href={discoveryBookingUrl}>Start with a free discovery call →</a>
+              <a className="button secondary" href={discoveryBookingUrl}>Book a free 15-minute call →</a>
             </article>
           ))}
         </div></ConsultancyCurrency>
       </section>
 
-      <section className="band">
-        <div className="section-shell aligned-section">
-          <div className="section-heading"><p className="eyebrow">The HMS philosophy</p><h2>Pause. Notice patterns. Choose. Practise. Review.</h2></div>
-          <p>A pause creates room to examine an automatic response. Pattern identification helps reveal triggers, barriers and conditions for learning. A small, deliberate practice then gives you something concrete to review. We use this development loop to explore attention, reflection, decision-making and follow-through.</p>
-          <p>In Human + Machine Sadhana, technology can help surface observations; the human retains context, judgement and choice. Sustainability extends that awareness from self and family to work, society and planet, connecting reflection with specific actions and evidence.</p>
-          <p>Our products are being developed and tested. These sessions share practical methods and lessons; they do not promise validated clinical, environmental or commercial outcomes.</p>
-          <div className="hero-actions"><a className="button secondary" href="/work/human-machine-sadhana">Explore HMS</a><a className="button secondary" href="/humans-defining-the-loop">Humans Defining the Loop</a><a className="button secondary" href="/work">See OMNeXa work</a></div>
-        </div>
+      <section className="section-shell consult-more">
+        <h2>Need support for a team?</h2>
+        <p>We agree fees and scope separately for workshops, implementation and <a href="/advisory#fractional">fractional leadership</a>. <a href={`mailto:${consultancyContact}`}>Discuss your requirements →</a></p>
+        <nav aria-label="Specialist advisory">
+          <a href="/advisory/aml-kyc">AML/KYC and sanctions</a>
+          <a href="/advisory/ai-governance">AI governance for banks</a>
+          <a href="/advisory/risk-controls">Risk and controls</a>
+        </nav>
+        <details>
+          <summary>How the sessions work</summary>
+          <p>The free call carries no obligation. We confirm the scope and fixed USD fee before payment. Bring a fictional or anonymised example. You retain responsibility for decisions and approvals.</p>
+          <p>For wellbeing and sustainability, we use reflection and small experiments. Products are in development. Clinical, environmental and commercial outcomes are not guaranteed.</p>
+          <a href="/work/human-machine-sadhana">Explore HMS</a> · <a href="/humans-defining-the-loop">Human oversight</a>
+        </details>
       </section>
 
       <section className="section-shell aligned-section" aria-labelledby="consultancy-faq">
-        <div className="section-heading"><p className="eyebrow">Before you book</p><h2 id="consultancy-faq">Consultancy questions, answered.</h2></div>
+        <h2 id="consultancy-faq">Before you book</h2>
         <div className="faq-list">{consultancyFaqs.map((faq, index) => <details className="faq-item" key={faq.question}>
           <summary><span className="faq-index">{index + 1}</span><span className="faq-question">{faq.question}</span><span className="faq-toggle" aria-hidden="true" /></summary>
           <div className="faq-answer"><p>{faq.answer}</p></div>
@@ -139,8 +136,6 @@ export default function ConsultancyPage() {
       </section>
 
       <section className="section-shell aligned-section consultancy-end">
-        <h2>Let's discuss your challenge before getting started.</h2>
-        <p>Book a complimentary introduction to confirm the appropriate fixed-fee session and next steps. For team training, workshops or custom implementation beyond the listed services, contact OMNeXa for a separate proposal.</p>
         <div className="hero-actions"><a className="button primary" href={discoveryBookingUrl}>Book a free 15-minute introduction</a><a className="button secondary" href={companyLinkedIn} target="_blank" rel="noopener noreferrer">Follow OMNeXa on LinkedIn ↗</a></div>
       </section>
     </main>
