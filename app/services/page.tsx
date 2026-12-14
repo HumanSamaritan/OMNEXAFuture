@@ -142,7 +142,8 @@ export default function ServicesPage() {
         <div className="section-shell aligned-section">
           <div className="section-heading">
             <p className="eyebrow">Engagement model</p>
-            <h2>Start focused, prove value, then scale.</h2>
+            <h2>Choose how much support your team needs.</h2>
+            <p><a href="/advisory#fractional">Compare fractional BFSI advisory options</a> for operational improvement, AML/KYC and responsible AI. Combine senior oversight with targeted training from skills partners.</p>
           </div>
           <div className="format-grid">
             {engagementFormats.map((format, index) => (

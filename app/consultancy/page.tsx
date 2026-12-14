@@ -71,7 +71,7 @@ export default function ConsultancyPage() {
         <p className="eyebrow">OMNeXa consultancy · Focused advice, useful outputs</p>
         <h1>Banking, risk and responsible AI consulting in Singapore</h1>
         <p className="consultancy-lead">Work directly with Dhiraj Kumar on a focused question in practical AI, product strategy, responsible AI, banking risk and controls, AML/KYC, careers, sustainability or human capability.</p>
-        <p>Bring your operating context. Leave with a defined session output, a clearer decision and a practical next step—grounded in banking, financial-crime and transformation experience, with a builder's perspective on AI-enabled products.</p>
+        <p>For ongoing support, explore <a href="/advisory#fractional">fractional BFSI leadership</a>. Agree the number of days, deliverables, training and fees separately from a one-off session.</p>
         <div className="hero-actions">
           <a className="button primary" href={discoveryBookingUrl}>Book a free 15-minute discovery call</a>
           <a className="button secondary" href="#session-heading">Explore all seven services</a>

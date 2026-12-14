@@ -216,6 +216,7 @@ export default function DhirajKumarPage() {
         </div>
         <div className="copy-stack">
           <p>Dhiraj Kumar is a <strong>Certified Sanctions Specialist (CSS)</strong> through the Association of Certified Sanctions Specialists. His regional first-line work at Citi included AML/KYC policy implementation, sanctions screening, control reviews and regulatory remediation.</p>
+          <p>As a fractional adviser, Dhiraj can lead a defined banking initiative alongside your team, coach managers and coordinate specialist training through skills partners. <a href="/advisory#fractional">Explore fractional BFSI leadership →</a></p>
           <p>He helps teams translate policy into decisions. For a higher-risk customer, who verifies source of wealth, who resolves a screening alert and what evidence supports the final decision?</p>
           <p>Advisory topics include MAS Notice 626 in Singapore, AUSTRAC Tranche 2 readiness in Australia, RBI KYC and SEBI AML/CFT requirements in India, HKMA guidance in Hong Kong and the FATF Recommendations.</p>
           <p><a href="/advisory/aml-kyc">Discuss AML/KYC and sanctions controls →</a></p>

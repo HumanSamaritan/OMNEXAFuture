@@ -13,6 +13,7 @@ Slogan: Where Consciousness Meets Intelligence
 OMNeXa is a Singapore-based transformation and innovation ecosystem focused on responsible AI, human-defined automation, AI governance, risk and controls, education and employability, sustainability, well-being and human-machine collaboration.
 
 ## Banking and AI governance consulting in Singapore
+- [Fractional BFSI leadership](https://www.omnexagoc.com/advisory#fractional) combines scoped senior advisory, operational process improvement, responsible AI and partner-led skills development. Fees and availability depend on the engagement.
 - [AML/KYC and sanctions advisory](https://www.omnexagoc.com/advisory/aml-kyc) covers customer due diligence, screening, MAS Notice 626 and cross-border control reviews.
 - [Responsible and agentic AI governance](https://www.omnexagoc.com/advisory/ai-governance) covers readiness assessments, decision rights and human oversight for financial firms.
 - [Banking risk and controls](https://www.omnexagoc.com/advisory/risk-controls) covers first-line testing and remediation.

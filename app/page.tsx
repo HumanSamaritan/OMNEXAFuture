@@ -68,7 +68,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-shell aligned-section preview-section" aria-labelledby="enterprise-entry"><div className="section-heading"><p className="eyebrow">For banks, fintechs and regulated enterprises</p><h2 id="enterprise-entry">Specialist banking risk and responsible AI advisory in Singapore.</h2><p>Financial crime controls, AML/KYC, sanctions, banking transformation and human-led AI governance, informed by more than two decades of enterprise experience.</p></div><div className="hero-actions"><a className="button primary" href="/advisory">Explore enterprise advisory →</a><a className="button secondary" href="/dhiraj-kumar">Meet our founder →</a></div></section>
+      <section className="section-shell aligned-section preview-section" aria-labelledby="enterprise-entry"><div className="section-heading"><p className="eyebrow">For banks, fintechs and regulated enterprises</p><h2 id="enterprise-entry">Specialist banking risk and responsible AI advisory in Singapore.</h2><p>Engage a fractional leader for AML/KYC, sanctions, everyday banking operations or responsible AI. Set a budget for the work you need and equip your team to carry it forward with training from skills partners.</p></div><div className="hero-actions"><a className="button primary" href="/advisory#fractional">Explore fractional advisory →</a><a className="button secondary" href="/dhiraj-kumar">Meet our founder →</a></div></section>
 
       <section className="section-shell agent-build-story" aria-labelledby="agent-build-title">
         <div className="agent-build-panel">

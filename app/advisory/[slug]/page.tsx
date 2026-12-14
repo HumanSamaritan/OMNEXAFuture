@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 const site = "https://www.omnexagoc.com";
+const fractionalExamples: Record<string, [string, string]> = {
+  "aml-kyc": ["Can a fractional AML/KYC lead help clear a review backlog?", "A lead can group overdue cases by risk, coach reviewers on evidence gaps and agree escalation rules with compliance. Track overdue high-risk files and rework together. Hand over the review checklist and quality sampling plan to the operations manager."],
+  "ai-governance": ["What can a fractional AI governance lead deliver?", "For an AI assistant reviewing customer files, a lead can define permitted actions, test conflicting evidence and train staff to intervene. Track missed escalations alongside time saved. The bank retains approval authority and receives the test cases for future releases."],
+  "risk-controls": ["Can a fractional risk lead improve routine operations without introducing AI?", "Yes. For a reconciliation process, the lead can assign exception owners, define escalation deadlines and coach supervisors on evidence checks. Track aged breaks and repeat errors, then hand the control register and testing schedule to the process owner."],
+  "transformation": ["How can fractional leadership help control transformation costs?", "A lead can map onboarding handoffs, remove repeated data entry and pilot a revised process with one team. Compare processing time, errors and cost per completed case before expanding. Skills partners can help train internal supervisors to run the rollout."]
+};
 const questions: Record<string, string[][]> = {
   "aml-kyc": [
     ["How can a bank review controls against MAS Notice 626?", "Start with one onboarding file. Trace who identified the beneficial owner, verified the evidence and approved exceptions. OMNeXa can map gaps to the applicable requirement, name a control owner and define the evidence needed for retesting."],
@@ -152,7 +158,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 export default async function AdvisoryDetail({params}:Props){
  const {slug}=await params;const e=entries.find(x=>x.slug===slug);if(!e)notFound();
  const url=`${site}/advisory/${e.slug}`;
- const answers = [[e.q,e.answer], ...(questions[slug] ?? [])];
+ const answers = [[e.q,e.answer], fractionalExamples[slug], ...(questions[slug] ?? [])];
  const schema={"@context":"https://schema.org","@graph":[{
    "@type":"FAQPage", "@id":url+"#questions",
    mainEntity:answers.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))
@@ -160,7 +166,7 @@ export default async function AdvisoryDetail({params}:Props){
  return <main className="advisory-detail"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  <section className="page-hero section-shell aligned-section"><p className="eyebrow"><a href="/advisory">Enterprise Advisory</a> / Singapore</p><h1>{e.title}</h1><p>{e.intro}</p><div className="hero-actions"><a className="button primary" href="/contact">Discuss your requirements →</a><a className="button secondary" href="/consultancy">Explore advisory engagements →</a></div></section>
  <section className="section-shell aligned-section split-section"><div><p className="eyebrow">The challenge</p><h2>From intent to effective execution.</h2></div><div className="copy-stack"><p>{e.challenge}</p><a href="/dhiraj-kumar">Explore our founder's experience →</a></div></section>
- <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>What we do. What you receive.</h2><p>Scope is tailored to your organisation, jurisdiction and risk context.</p></div><div className="advisory-scope">
+ <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>What we do. What you receive.</h2><p>Choose a focused project or <a href="/advisory#fractional">fractional BFSI leadership</a>. Agree the time commitment, fees and staff training needs upfront, including support from skills partners where useful.</p></div><div className="advisory-scope">
    <article className="corporate-card scope-input">
      <h3>Areas of support</h3>
      <p className="scope-description">What we may review, assess or design with your team.</p>

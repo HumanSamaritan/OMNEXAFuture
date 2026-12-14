@@ -92,6 +92,7 @@ export const consultancySessions = [
 ];
 
 export const consultancyFaqs = [
+  { question: "Can I engage a fractional banking adviser instead of a full project team?", answer: "Yes, subject to availability. Bring one workflow, the decision you need to make and your budget to the discovery call. OMNeXa can scope senior oversight, operational improvements and coaching with skills partners around your existing team." },
   {
     question: "How do I book OMNeXa consultancy with Dhiraj Kumar?",
     answer: "Review the consultancy services and their fixed USD fees, then book a complimentary 15-minute exploratory call. We confirm which service fits your needs and explain the next steps. If you decide to proceed, we provide official payment instructions separately; a paid appointment is arranged after payment has been verified."
