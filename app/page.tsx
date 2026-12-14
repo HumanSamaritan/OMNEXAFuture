@@ -14,12 +14,12 @@ export const metadata: Metadata = {
 };
 
 const focusAreas = [
-  { index: "01", title: "AI governance consulting", description: "Assess responsible AI readiness, define what agents may do and test human oversight in banking workflows.", href: "/advisory/ai-governance" },
-  { index: "02", title: "AML/KYC and banking risk", description: "Review customer due diligence, sanctions screening and first-line controls with a Singapore-based adviser.", href: "/advisory/aml-kyc" },
-  { index: "03", title: "Physical AI & robotics", description: "Explore robotics education, future skills and responsible physical AI, including student outreach in Rourkela and Bhubaneswar, Odisha.", href: "/india/odisha/robotics" },
-  { index: "04", title: "Sustainability & ESG", description: "Turn sustainability priorities into employee engagement, practical action plans and meaningful measures of progress.", href: "/services#sustainability-esg-corporate-alignment" },
-  { index: "05", title: "Human-centred transformation", description: "Design change around people, connecting education, employability, leadership and human judgement with technology.", href: "/humans-defining-the-loop" },
-  { index: "06", title: "Wellbeing & conscious leadership", description: "Support reflection, resilience and everyday wellbeing through conscious leadership and human-centred learning initiatives.", href: "/services#well-being-conscious-leadership" }
+  { index: "1", title: "AI governance consulting", description: "Assess responsible AI readiness, define what agents may do and test human oversight in banking workflows.", href: "/advisory/ai-governance" },
+  { index: "2", title: "AML/KYC and banking risk", description: "Review customer due diligence, sanctions screening and first-line controls with a Singapore-based adviser.", href: "/advisory/aml-kyc" },
+  { index: "3", title: "Physical AI & robotics", description: "Explore robotics education, future skills and responsible physical AI, including student outreach in Rourkela and Bhubaneswar, Odisha.", href: "/india/odisha/robotics" },
+  { index: "4", title: "Sustainability & ESG", description: "Turn sustainability priorities into employee engagement, practical action plans and meaningful measures of progress.", href: "/services#sustainability-esg-corporate-alignment" },
+  { index: "5", title: "Human-centred transformation", description: "Design change around people, connecting education, employability, leadership and human judgement with technology.", href: "/humans-defining-the-loop" },
+  { index: "6", title: "Wellbeing & conscious leadership", description: "Support reflection, resilience and everyday wellbeing through conscious leadership and human-centred learning initiatives.", href: "/services#well-being-conscious-leadership" }
 ];
 
 const homePageSchema = {
@@ -87,16 +87,16 @@ export default function Home() {
           </div>
           <div className="agent-build-steps" aria-label="Our human and agent build approach">
             <article className="agent-build-step">
-              <span>01 · HUMAN INTENT</span><h3>Define the challenge.</h3><p>Set the purpose, people affected and boundaries.</p>
+              <span>1 · HUMAN INTENT</span><h3>Define the challenge.</h3><p>Set the purpose, people affected and boundaries.</p>
             </article>
             <article className="agent-build-step">
-              <span>02 · AGENT SUPPORT</span><h3>Accelerate the build.</h3><p>Explore options, shape content and develop working interfaces.</p>
+              <span>2 · AGENT SUPPORT</span><h3>Accelerate the build.</h3><p>Explore options, shape content and develop working interfaces.</p>
             </article>
             <article className="agent-build-step">
-              <span>03 · HUMAN REVIEW</span><h3>Challenge the output.</h3><p>Review evidence, experience, privacy and controls.</p>
+              <span>3 · HUMAN REVIEW</span><h3>Challenge the output.</h3><p>Review evidence, experience, privacy and controls.</p>
             </article>
             <article className="agent-build-step">
-              <span>04 · PREVIEW FIRST</span><h3>Release with intent.</h3><p>Review the working preview before a production release.</p>
+              <span>4 · PREVIEW FIRST</span><h3>Release with intent.</h3><p>Review the working preview before a production release.</p>
             </article>
           </div>
         </div>
@@ -148,7 +148,7 @@ export default function Home() {
 
       <section className="section-shell aligned-section preview-section">
         <div className="section-heading"><p className="eyebrow">How we work</p><h2>Clarity first. A defined next step.</h2><p>Every engagement starts with the problem, the people affected and the boundaries that matter. Scope and deliverables are agreed before work begins.</p></div>
-        <div className="service-preview-grid"><article className="service-card"><p className="eyebrow">01 · Discover</p><h3>Understand the challenge.</h3><p>Discuss your context, goals, constraints and decision needs.</p></article><article className="service-card"><p className="eyebrow">02 · Define</p><h3>Agree the right scope.</h3><p>Set priorities, responsibilities and practical outputs for the engagement.</p></article><article className="service-card"><p className="eyebrow">03 · Move forward</p><h3>Make the next decision.</h3><p>Use a focused assessment, advisory session or learning plan to guide action.</p></article></div>
+        <div className="service-preview-grid"><article className="service-card"><p className="eyebrow">1 · Discover</p><h3>Understand the challenge.</h3><p>Discuss your context, goals, constraints and decision needs.</p></article><article className="service-card"><p className="eyebrow">2 · Define</p><h3>Agree the right scope.</h3><p>Set priorities, responsibilities and practical outputs for the engagement.</p></article><article className="service-card"><p className="eyebrow">3 · Move forward</p><h3>Make the next decision.</h3><p>Use a focused assessment, advisory session or learning plan to guide action.</p></article></div>
       </section>
 
       <section className="section-shell company-founder-callout aligned-section">
@@ -177,25 +177,25 @@ export default function Home() {
           </div>
           <div className="pillar-grid">
             <article className="pillar-card">
-              <span>01</span>
+              <span>1</span>
               <h3>What is OMNeXa?</h3>
               <p>Company identity, focus and practical purpose.</p>
               <a href="/knowledge">Knowledge guide</a>
             </article>
             <article className="pillar-card">
-              <span>02</span>
+              <span>2</span>
               <h3>Humans Defining the Loop</h3>
               <p>Keep purpose, boundaries and accountability human-defined.</p>
               <a href="/humans-defining-the-loop">Explore the principle</a>
             </article>
             <article className="pillar-card">
-              <span>03</span>
+              <span>3</span>
               <h3>Robotics with Human Values</h3>
               <p>Anchor intelligence to dignity, safety and responsibility.</p>
               <a href="/robotics-with-human-values">Explore the principle</a>
             </article>
             <article className="pillar-card">
-              <span>04</span>
+              <span>4</span>
               <h3>The Convergence Brief</h3>
               <p>AI, work, governance and human-machine convergence.</p>
               <a href="/convergence-brief">Explore the publication</a>

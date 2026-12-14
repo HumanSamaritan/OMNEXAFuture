@@ -188,19 +188,19 @@ export default async function KnowledgePage() {
         </div>
         <div className="pillar-grid">
           <article className="pillar-card">
-            <span>01</span>
+            <span>1</span>
             <h3>Humans Defining the Loop</h3>
             <p>Purpose, boundaries, decision rights, escalation and accountability before autonomy.</p>
             <a href="/humans-defining-the-loop">Read the concept</a>
           </article>
           <article className="pillar-card">
-            <span>02</span>
+            <span>2</span>
             <h3>Robotics with Human Values</h3>
             <p>Designing robotic systems around human purpose, dignity, safety and responsible interaction.</p>
             <a href="/robotics-with-human-values">Read the concept</a>
           </article>
           <article className="pillar-card">
-            <span>03</span>
+            <span>3</span>
             <h3>The Convergence Brief</h3>
             <p>OMNeXa's thought-leadership series on agentic AI, testing, quality, governance and human-machine convergence.</p>
             <a href="/convergence-brief">Explore the publication</a>

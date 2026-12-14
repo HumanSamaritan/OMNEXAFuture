@@ -88,9 +88,9 @@ export default function ConsultancyPage() {
       <section className="section-shell aligned-section consultancy-advantage" aria-labelledby="consultancy-advantage-title">
         <div className="section-heading"><p className="eyebrow">Why OMNeXa</p><h2 id="consultancy-advantage-title">Experience that moves from the control room to the build room.</h2><p>Advice shaped by real operating constraints and by the work of turning ideas into usable digital products.</p></div>
         <div className="consultancy-advantage-grid">
-          <article><p className="eyebrow">01 · Operational depth</p><h3>Start with how work really happens.</h3><p>Connect your question to the people, processes, risks and decision rights that shape the outcome.</p></article>
-          <article><p className="eyebrow">02 · Builder's perspective</p><h3>Make the next step tangible.</h3><p>Translate an idea into a workflow, review checklist, product brief or roadmap matched to the session you choose.</p></article>
-          <article><p className="eyebrow">03 · Grounded judgement</p><h3>Keep evidence and people in view.</h3><p>Separate what is known from what needs testing. AI can support the work; human judgement stays accountable.</p></article>
+          <article><p className="eyebrow">1 · Operational depth</p><h3>Start with how work really happens.</h3><p>Connect your question to the people, processes, risks and decision rights that shape the outcome.</p></article>
+          <article><p className="eyebrow">2 · Builder's perspective</p><h3>Make the next step tangible.</h3><p>Translate an idea into a workflow, review checklist, product brief or roadmap matched to the session you choose.</p></article>
+          <article><p className="eyebrow">3 · Grounded judgement</p><h3>Keep evidence and people in view.</h3><p>Separate what is known from what needs testing. AI can support the work; human judgement stays accountable.</p></article>
         </div>
       </section>
 
@@ -133,7 +133,7 @@ export default function ConsultancyPage() {
       <section className="section-shell aligned-section" aria-labelledby="consultancy-faq">
         <div className="section-heading"><p className="eyebrow">Before you book</p><h2 id="consultancy-faq">Consultancy questions, answered.</h2></div>
         <div className="faq-list">{consultancyFaqs.map((faq, index) => <details className="faq-item" key={faq.question}>
-          <summary><span className="faq-index">{String(index + 1).padStart(2, "0")}</span><span className="faq-question">{faq.question}</span><span className="faq-toggle" aria-hidden="true" /></summary>
+          <summary><span className="faq-index">{index + 1}</span><span className="faq-question">{faq.question}</span><span className="faq-toggle" aria-hidden="true" /></summary>
           <div className="faq-answer"><p>{faq.answer}</p></div>
         </details>)}</div>
       </section>

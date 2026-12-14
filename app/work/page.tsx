@@ -200,7 +200,7 @@ export default function WorkPage() {
             return (
               <article className={`work-segment-card segment-${segment.slug}`} key={segment.slug}>
                 <div className="work-segment-heading">
-                  <span className="work-segment-index" aria-hidden="true">{String(segmentIndex + 1).padStart(2, "0")}</span>
+                  <span className="work-segment-index" aria-hidden="true">{segmentIndex + 1}</span>
                   <div>
                     <h3>{segment.shortTitle}</h3>
                     <a className="work-area-link" href={segment.href}>Explore service area →</a>
@@ -247,7 +247,7 @@ export default function WorkPage() {
                 <a className="work-card-visual" href={`/work/${product.slug}`} aria-label={`Read about ${product.name}`}>
                   <div className="work-visual-topline">
                     <span>{product.visualKicker}</span>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <span>{index + 1}</span>
                   </div>
                   <strong>{product.visualTitle}</strong>
                   <div className="work-visual-pills">

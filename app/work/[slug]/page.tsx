@@ -198,7 +198,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <div className="product-capability-grid">
             {product.capabilities.map((capability, index) => (
               <article key={capability}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{index + 1}</span>
                 <p>{capability}</p>
               </article>
             ))}

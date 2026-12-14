@@ -160,7 +160,18 @@ export default async function AdvisoryDetail({params}:Props){
  return <main className="advisory-detail"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  <section className="page-hero section-shell aligned-section"><p className="eyebrow"><a href="/advisory">Enterprise Advisory</a> / Singapore</p><h1>{e.title}</h1><p>{e.intro}</p><div className="hero-actions"><a className="button primary" href="/contact">Discuss your requirements →</a><a className="button secondary" href="/consultancy">Explore advisory engagements →</a></div></section>
  <section className="section-shell aligned-section split-section"><div><p className="eyebrow">The challenge</p><h2>From intent to effective execution.</h2></div><div className="copy-stack"><p>{e.challenge}</p><a href="/dhiraj-kumar">Explore our founder's experience →</a></div></section>
- <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>What we do. What you receive.</h2><p>Scope is tailored to your organisation, jurisdiction and risk context.</p></div><div className="advisory-scope"><article className="corporate-card scope-input"><span className="scope-label">01 · ENGAGEMENT ACTIVITIES</span><h3>Areas of support</h3><p className="scope-description">What we may review, assess or design with your team.</p><ol className="scope-list">{e.scope.map((x,i)=><li key={x}><span className="scope-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span><span>{x}</span></li>)}</ol></article><article className="corporate-card scope-output"><span className="scope-label">02 · ENGAGEMENT OUTPUTS</span><h3>Potential deliverables</h3><p className="scope-description">Practical outputs agreed for your specific engagement.</p><ol className="scope-list">{e.outputs.map((x,i)=><li key={x}><span className="scope-number" aria-hidden="true">{String(i+1).padStart(2,"0")}</span><span>{x}</span></li>)}</ol></article></div></section>
+ <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>What we do. What you receive.</h2><p>Scope is tailored to your organisation, jurisdiction and risk context.</p></div><div className="advisory-scope">
+   <article className="corporate-card scope-input">
+     <h3>Areas of support</h3>
+     <p className="scope-description">What we may review, assess or design with your team.</p>
+     <ul className="scope-list">{e.scope.map(item => <li key={item}>{item}</li>)}</ul>
+   </article>
+   <article className="corporate-card scope-output">
+     <h3>Potential deliverables</h3>
+     <p className="scope-description">Practical outputs agreed for your engagement.</p>
+     <ul className="scope-list">{e.outputs.map(item => <li key={item}>{item}</li>)}</ul>
+   </article>
+ </div></section>
  <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Questions answered</p><h2>What to expect.</h2></div><div className="faq-grid">{answers.map(([question,answer])=><article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div></section>
  {slug==="aml-kyc" && <p className="section-shell">Regulatory references · <a href="https://www.mas.gov.sg/regulation/notices/notice-626">MAS Notice 626 for banks</a> · <a href="https://www.austrac.gov.au/sites/default/files/2025-07/AMLCTF_obligations_factsheet_for_tranche_2_REs.pdf">AUSTRAC Tranche 2 factsheet (PDF)</a></p>}
  {slug==="ai-governance" && <p className="section-shell"><a href="https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions">MAS Guidelines on Artificial Intelligence Risk Management for Financial Institutions</a></p>}

@@ -128,7 +128,7 @@ export default function EcosystemCollaborationPage() {
           <div className="format-grid ecosystem-step-grid">
             {collaborationSteps.map((step, index) => (
               <article className="tilt-card" key={step.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{index + 1}</span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </article>

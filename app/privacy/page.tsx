@@ -46,17 +46,17 @@ export default function PrivacyPage() {
           </div>
           <div className="pillar-grid">
             <article className="pillar-card">
-              <span>01</span>
+              <span>1</span>
               <h3>Respond</h3>
               <p>To reply to enquiries, arrange meetings and follow up on the discussion requested.</p>
             </article>
             <article className="pillar-card">
-              <span>02</span>
+              <span>2</span>
               <h3>Protect</h3>
               <p>To prevent spam, abuse and automated misuse of forms and booking functions.</p>
             </article>
             <article className="pillar-card">
-              <span>03</span>
+              <span>3</span>
               <h3>Improve</h3>
               <p>To understand aggregate website performance and improve the visitor experience.</p>
             </article>

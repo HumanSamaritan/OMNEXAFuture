@@ -69,7 +69,7 @@ export default function ServicesPage() {
       <section className="section-shell service-stack-page aligned-section">
         {services.map((service, index) => (
           <article className="service-row tilt-card" id={serviceAnchors[index]} key={service.title}>
-            <div className="service-number">{String(index + 1).padStart(2, "0")}</div>
+            <div className="service-number">{index + 1}</div>
             <div>
               <p className="eyebrow">{service.eyebrow}</p>
               <h2>{service.title}</h2>

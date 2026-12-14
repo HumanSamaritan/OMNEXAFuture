@@ -530,7 +530,7 @@ export default function BookingGate({
     <div className={styles.card} aria-labelledby="booking-gate-title">
 
 
-      <div className={styles.journeySteps} aria-label="Booking progress"><span aria-current="step">01 · Your details</span><span>02 · Choose a time</span><span>03 · Confirmation</span></div>
+      <div className={styles.journeySteps} aria-label="Booking progress"><span aria-current="step">1 · Your details</span><span>2 · Choose a time</span><span>3 · Confirmation</span></div>
       <p className={styles.kicker}>{duration}-minute {consultancyDiscovery ? "free discovery call" : "conversation"}</p>
       <h2 id="booking-gate-title">{consultancyDiscovery ? "Start with a free introduction." : "Book a conversation."}</h2>
       <p className={styles.copy}>

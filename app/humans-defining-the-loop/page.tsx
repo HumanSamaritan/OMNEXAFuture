@@ -73,11 +73,11 @@ export default function HumansDefiningTheLoopPage() {
             <h2>What leadership should define before autonomy scales.</h2>
           </div>
           <div className="pillar-grid">
-            <article className="pillar-card"><span>01</span><h3>Purpose</h3><p>What outcome is the system intended to create, and for whom?</p></article>
-            <article className="pillar-card"><span>02</span><h3>Boundaries</h3><p>Which decisions may be automated, and which remain outside the system's authority?</p></article>
-            <article className="pillar-card"><span>03</span><h3>Decision rights</h3><p>When may AI recommend, execute, pause or request human approval?</p></article>
-            <article className="pillar-card"><span>04</span><h3>Accountability</h3><p>Who owns the outcome when machine recommendations influence a real-world decision?</p></article>
-            <article className="pillar-card"><span>05</span><h3>Escalation and learning</h3><p>How are uncertainty, exceptions, errors and feedback routed back into the operating model?</p></article>
+            <article className="pillar-card"><span>1</span><h3>Purpose</h3><p>What outcome is the system intended to create, and for whom?</p></article>
+            <article className="pillar-card"><span>2</span><h3>Boundaries</h3><p>Which decisions may be automated, and which remain outside the system's authority?</p></article>
+            <article className="pillar-card"><span>3</span><h3>Decision rights</h3><p>When may AI recommend, execute, pause or request human approval?</p></article>
+            <article className="pillar-card"><span>4</span><h3>Accountability</h3><p>Who owns the outcome when machine recommendations influence a real-world decision?</p></article>
+            <article className="pillar-card"><span>5</span><h3>Escalation and learning</h3><p>How are uncertainty, exceptions, errors and feedback routed back into the operating model?</p></article>
           </div>
         </div>
       </section>

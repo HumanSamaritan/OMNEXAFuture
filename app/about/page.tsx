@@ -177,19 +177,19 @@ export default function AboutPage() {
         </div>
         <div className="pillar-grid">
           <article className="pillar-card">
-            <span>01</span>
+            <span>1</span>
             <h3>Dhiraj Kumar</h3>
             <p>Founder profile, leadership background, experience and areas of expertise.</p>
             <a href="/dhiraj-kumar">Open founder profile</a>
           </article>
           <article className="pillar-card">
-            <span>02</span>
+            <span>2</span>
             <h3>OMNeXa knowledge guide</h3>
             <p>Canonical answers about the company, its principles and its human-defined approach to AI.</p>
             <a href="/knowledge">Open knowledge guide</a>
           </article>
           <article className="pillar-card">
-            <span>03</span>
+            <span>3</span>
             <h3>The Convergence Brief</h3>
             <p>OMNeXa’s thought-leadership series on AI, work, governance and human capability.</p>
             <a href="/convergence-brief">Explore the publication</a>

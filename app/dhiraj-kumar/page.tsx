@@ -267,7 +267,7 @@ export default function DhirajKumarPage() {
           <div className="founder-capability-grid">
             {founderCapabilityGroups.map((group,index) => (
               <article className="corporate-card founder-capability-card" key={group.title}>
-                <span className="founder-capability-number" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
+                <span className="founder-capability-number" aria-hidden="true">{index+1}</span>
                 <div className="founder-capability-copy"><h3>{group.title}</h3><p>{group.description}</p><a href={group.href}>{group.link} →</a></div>
               </article>
             ))}
