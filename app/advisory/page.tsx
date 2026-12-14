@@ -7,10 +7,10 @@ export const metadata: Metadata = {
  openGraph: { title: "Fractional BFSI Leadership | OMNeXa Singapore", description: "Senior advisory for banking operations, AML/KYC and responsible AI, with skills transfer to your team.", url, type: "website" }
 };
 const offerings = [
- {id:"aml-kyc",title:"AML/KYC and sanctions advisory",description:"Assess onboarding and financial crime controls, customer due diligence, screening, evidence quality, operating procedures and remediation priorities."},
- {id:"ai-governance",title:"Responsible AI and agentic AI governance",description:"Define use-case boundaries, human decision rights, evidence, testing, escalation and accountability before deploying AI agents."},
- {id:"risk-controls",title:"Banking risk and regulatory controls",description:"Support first-line control design, risk assessment, control monitoring, assurance readiness and operating-model improvements."},
- {id:"transformation",title:"Banking technology and operating-model transformation",description:"Connect business requirements, compliance, operations and technology to deliver practical transformation and measurable outcomes."}
+ {id:"aml-kyc",title:"AML/KYC and sanctions advisory",description:"Assess onboarding and financial crime controls, customer due diligence, screening, evidence quality, and remediation. Focus coaching on recurring errors to reduce rework."},
+ {id:"ai-governance",title:"Responsible AI and agentic AI governance",description:"Define use-case boundaries, human decision rights, evidence, testing, escalation and accountability. Reuse test cases across releases to contain assurance costs."},
+ {id:"risk-controls",title:"Banking risk and regulatory controls",description:"Support first-line control design, risk assessment, control monitoring, and assurance readiness. Train supervisors to run ongoing checks in-house."},
+ {id:"transformation",title:"Banking technology and operating-model transformation",description:"Pilot a process change with fractional leadership. Compare cost per case and error rates before funding a wider rollout."}
 ];
 const questions = [
  {q:"When is fractional consulting a cost-effective alternative to a Big Four engagement?",a:"It can suit a firm with an experienced delivery team and a specific leadership gap. Compare proposals for the same scope, including senior adviser time, internal staffing, training, implementation and follow-up. A larger team may be a better fit for simultaneous delivery across several markets."},

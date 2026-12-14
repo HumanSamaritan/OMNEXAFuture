@@ -39,7 +39,8 @@ const entries = [
     "outputs": [
       "Prioritised control and process gaps",
       "Practical improvement roadmap",
-      "Defined ownership and evidence expectations"
+      "Defined ownership and evidence expectations",
+      "Reviewer training plan to reduce repeat file checks and rework"
     ],
     "q": "Who can engage OMNeXa for AML/KYC advisory?",
     "answer": "Banks, fintechs and regulated enterprises may discuss a focused assessment, project-based support or fractional advisory. Scope depends on the organisation, jurisdiction and requirements.",
@@ -69,7 +70,8 @@ const entries = [
     "outputs": [
       "Defined governance and control requirements",
       "Prioritised assurance and validation scenarios",
-      "A practical roadmap for accountable AI adoption"
+      "A practical roadmap for accountable AI adoption",
+      "Reusable test cases and staff guidance for future AI releases"
     ],
     "q": "How does OMNeXa help govern AI agents?",
     "answer": "OMNeXa applies its Humans Defining the Loop principle and OVIA approach to clarify purpose, permitted actions, human accountability and evidence. Engagements are scoped to the organisation's use cases and risk context.",
@@ -103,7 +105,8 @@ const entries = [
     "outputs": [
       "Control-gap register with accountable owners",
       "Prioritised remediation roadmap with proposed actions",
-      "Control evidence and monitoring recommendations"
+      "Control evidence and monitoring recommendations",
+      "A supervisor checklist for routine testing without ongoing external support"
     ],
     "q": "Can OMNeXa support risk and control transformation?",
     "answer": "OMNeXa can support focused assessment and project-based advisory across first-line risk and controls, with deliverables agreed to suit the organisation and relevant regulatory context.",
@@ -133,7 +136,8 @@ const entries = [
     "outputs": [
       "Defined transformation priorities and scope",
       "Stakeholder and delivery alignment",
-      "Control and validation considerations for implementation"
+      "Control and validation considerations for implementation",
+      "A pilot cost comparison and handover plan for internal rollout"
     ],
     "q": "What type of banking transformation support is available?",
     "answer": "OMNeXa can discuss focused advisory, operating-model design and project-based transformation support. Specific delivery responsibilities and outcomes are agreed before engagement.",
@@ -166,7 +170,7 @@ export default async function AdvisoryDetail({params}:Props){
  return <main className="advisory-detail"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  <section className="page-hero section-shell aligned-section"><p className="eyebrow"><a href="/advisory">Enterprise Advisory</a> / Singapore</p><h1>{e.title}</h1><p>{e.intro}</p><div className="hero-actions"><a className="button primary" href="/contact">Discuss your requirements →</a><a className="button secondary" href="/consultancy">Explore advisory engagements →</a></div></section>
  <section className="section-shell aligned-section split-section"><div><p className="eyebrow">The challenge</p><h2>From intent to effective execution.</h2></div><div className="copy-stack"><p>{e.challenge}</p><a href="/dhiraj-kumar">Explore our founder's experience →</a></div></section>
- <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>What we do. What you receive.</h2><p>Choose a focused project or <a href="/advisory#fractional">fractional BFSI leadership</a>. Agree the time commitment, fees and staff training needs upfront, including support from skills partners where useful.</p></div><div className="advisory-scope">
+ <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>What we do. What you receive.</h2><p>Keep costs in check with <a href="/advisory#fractional">fractional BFSI leadership</a>. Engage a senior adviser for the days you need, use your existing team for delivery and bring in skills partners for targeted training.</p></div><div className="advisory-scope">
    <article className="corporate-card scope-input">
      <h3>Areas of support</h3>
      <p className="scope-description">What we may review, assess or design with your team.</p>
