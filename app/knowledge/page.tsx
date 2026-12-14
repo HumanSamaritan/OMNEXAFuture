@@ -121,7 +121,7 @@ export default async function KnowledgePage() {
           <p><strong>Legal entity:</strong> OMNeXa Pte. Ltd.</p>
           <p><strong>Singapore UEN:</strong> 202628055R</p>
           <p><strong>Incorporated:</strong> 22 June 2026</p>
-          <p><strong>Founder & CEO:</strong> <a href="/dhiraj-kumar">Dhiraj Kumar</a></p>
+          <p><strong>Founder & CEO:</strong> Dhiraj Kumar</p>
           <p><strong>Positioning:</strong> Where Consciousness Meets Intelligence</p>
           <p>
             <strong>Core themes:</strong> Responsible and agentic AI, AI testing and assurance,

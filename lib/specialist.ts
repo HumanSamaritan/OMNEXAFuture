@@ -23,7 +23,7 @@ export const specialist = [
     q: "How can we measure review quality?",
     answer: "Track reopened cases, missing evidence and disagreement between reviewers alongside processing time. These measures help distinguish faster handling from better decisions.",
     cost: "Train supervisors to run recurring calibration sessions using a reusable set of synthetic cases.",
-    related: [["Founder’s sanctions credentials","/dhiraj-kumar"],["First-line controls","/advisory/risk-controls"]]
+    related: [["AML/KYC and sanctions","/advisory/aml-kyc"],["First-line controls","/advisory/risk-controls"]]
   },
   {
     slug: "fractional-compliance-leadership",
@@ -36,7 +36,7 @@ export const specialist = [
     q: "Can a fractional adviser replace a statutory compliance officer?",
     answer: "This offer covers advisory and project leadership. It does not include a statutory appointment, delegated regulatory sign-off or transfer of the firm’s accountability.",
     cost: "Compare adviser days, internal staffing, training and follow-up on the same scope. For parallel projects a dedicated team may be more economical.",
-    related: [["Compare engagement models","/advisory#fractional"],["Dhiraj Kumar’s background","/dhiraj-kumar"]]
+    related: [["Compare engagement models","/advisory#fractional"],["Banking process improvement","/advisory/banking-operational-efficiency"]]
   },
   {
     slug: "agentic-ai-governance",

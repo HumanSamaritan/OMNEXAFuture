@@ -137,7 +137,7 @@ export default async function ConvergenceIssuePage({ params }: Props) {
           {issue.subtitle ? <p><strong>{issue.subtitle}</strong></p> : null}
           <p>{issue.summary}</p>
           <p className="issue-byline">
-            By <a href="/dhiraj-kumar">Dhiraj Kumar</a> · Founder & CEO, OMNeXa Pte. Ltd.
+            By Dhiraj Kumar · Founder & CEO, OMNeXa Pte. Ltd.
             {issue.publishedAt ? ` · ${new Date(`${issue.publishedAt}T00:00:00Z`).toLocaleDateString("en-SG", {
               day: "numeric",
               month: "long",

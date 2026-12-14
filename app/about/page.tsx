@@ -131,7 +131,7 @@ export default function AboutPage() {
         <article><span>Legal name</span><strong>OMNeXa Pte. Ltd.</strong></article>
         <article><span>Singapore UEN</span><strong>202628055R</strong></article>
         <article><span>Incorporated</span><strong>22 June 2026</strong></article>
-        <article><span>Founder & CEO</span><strong><a href="/dhiraj-kumar">Dhiraj Kumar</a></strong></article>
+        <article><span>Founder & CEO</span><strong>Dhiraj Kumar</strong></article>
       </section>
 
       <section className="section-shell split-section aligned-section">
@@ -178,9 +178,9 @@ export default function AboutPage() {
         <div className="pillar-grid">
           <article className="pillar-card">
             <span>1</span>
-            <h3>Dhiraj Kumar</h3>
-            <p>Founder profile, leadership background, experience and areas of expertise.</p>
-            <a href="/dhiraj-kumar">Open founder profile</a>
+            <h3>Enterprise advisory</h3>
+            <p>Explore banking operations, financial crime controls and responsible AI services.</p>
+            <a href="/advisory">Explore advisory</a>
           </article>
           <article className="pillar-card">
             <span>2</span>

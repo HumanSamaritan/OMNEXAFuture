@@ -141,7 +141,7 @@ export default function ConsultancyPage() {
       <section className="section-shell aligned-section consultancy-end">
         <h2>Let's discuss your challenge before getting started.</h2>
         <p>Book a complimentary introduction to confirm the appropriate fixed-fee session and next steps. For team training, workshops or custom implementation beyond the listed services, contact OMNeXa for a separate proposal.</p>
-        <div className="hero-actions"><a className="button primary" href={discoveryBookingUrl}>Book a free 15-minute introduction</a><a className="button secondary" href={companyLinkedIn} target="_blank" rel="noopener noreferrer">Follow OMNeXa on LinkedIn ↗</a><a className="button secondary" href="/dhiraj-kumar">Meet Dhiraj Kumar</a></div>
+        <div className="hero-actions"><a className="button primary" href={discoveryBookingUrl}>Book a free 15-minute introduction</a><a className="button secondary" href={companyLinkedIn} target="_blank" rel="noopener noreferrer">Follow OMNeXa on LinkedIn ↗</a></div>
       </section>
     </main>
   );

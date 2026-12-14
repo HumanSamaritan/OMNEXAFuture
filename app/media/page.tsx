@@ -188,7 +188,7 @@ export default function MediaPage() {
             ["Facebook","https://www.facebook.com/reel/2334629940690089","f","#1877f2"],
             ["X","https://x.com/OMNeXaGoc","𝕏","#111111"]
           ].map(([name,url,symbol,color])=><a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} style={{display:"inline-flex",alignItems:"center",gap:8,padding:"10px 14px",border:"1px solid #d5ded9",borderRadius:8,textDecoration:"none"}}><span aria-hidden="true" style={{background:color,color:"#fff",width:28,height:28,borderRadius:5,display:"grid",placeItems:"center",fontWeight:700}}>{symbol}</span>{name}</a>)}
-        </div><p><a href="https://sg.linkedin.com/in/dhiraj-kumar-a9763616" target="_blank" rel="noopener noreferrer">Founder’s LinkedIn profile</a></p>
+        </div>
       </section>
 
       <section className="band">

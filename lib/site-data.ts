@@ -4,7 +4,6 @@ export const navItems = [
   { label: "Our Work", href: "/work" },
   { label: "AI Readiness", href: "/ai-readiness" },
   { label: "About OMNeXa", href: "/about" },
-  { label: "Founder", href: "/dhiraj-kumar" },
   { label: "Contact", href: "/contact" },
   { label: "Knowledge", href: "/knowledge" },
   { label: "Videos", href: "/videos" }

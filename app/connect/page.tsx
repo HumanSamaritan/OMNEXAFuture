@@ -39,7 +39,6 @@ export default function ConnectPage() {
             <div>
               <p className="eyebrow">Meet Dhiraj Kumar</p>
               <p className={styles.role}>Founder &amp; CEO · OMNeXa Pte. Ltd.</p>
-              <a className={styles.profileLink} href="/dhiraj-kumar">View founder profile →</a>
             </div>
           </div>
 

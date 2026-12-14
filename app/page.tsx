@@ -68,7 +68,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-shell aligned-section preview-section" aria-labelledby="enterprise-entry"><div className="section-heading"><p className="eyebrow">For banks, fintechs and regulated enterprises</p><h2 id="enterprise-entry">Specialist banking risk and responsible AI advisory in Singapore.</h2><p>Engage a fractional leader for AML/KYC, sanctions, everyday banking operations or responsible AI. Set a budget for the work you need and equip your team to carry it forward with training from skills partners.</p></div><div className="hero-actions"><a className="button primary" href="/advisory#fractional">Explore fractional advisory →</a><a className="button secondary" href="/dhiraj-kumar">Meet our founder →</a></div></section>
+      <section className="section-shell aligned-section preview-section" aria-labelledby="enterprise-entry"><div className="section-heading"><p className="eyebrow">For banks, fintechs and regulated enterprises</p><h2 id="enterprise-entry">Specialist banking risk and responsible AI advisory in Singapore.</h2><p>Engage a fractional leader for AML/KYC, sanctions, everyday banking operations or responsible AI. Set a budget for the work you need and equip your team to carry it forward with training from skills partners.</p></div><div className="hero-actions"><a className="button primary" href="/advisory#fractional">Explore fractional advisory →</a></div></section>
 
       <section className="section-shell agent-build-story" aria-labelledby="agent-build-title">
         <div className="agent-build-panel">
@@ -165,7 +165,6 @@ export default function Home() {
           <p className="eyebrow">Leadership & experience</p>
           <h2>Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd.</h2>
           <p>Dhiraj founded OMNeXa in Singapore after more than 20 years in technology and banking. Drawing on his risk and control leadership at Citibank and experience with Credit Suisse and UBS, he helps banks and fintechs improve customer due diligence, sanctions screening and human oversight of AI.</p>
-          <a href="/dhiraj-kumar">Meet Dhiraj Kumar</a>
         </div>
       </section>
 

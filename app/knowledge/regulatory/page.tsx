@@ -18,16 +18,16 @@ const guides = [
 
 export default function Centre(){
  return <main className={styles.centre}>
-   <header><p className={styles.label}><a href="/knowledge">Knowledge</a> / Financial crime</p>
+   <header>
     <h1>Regulatory Knowledge Centre</h1>
-    <p>Start with the institution and activity you are reviewing. Each guide pairs an official source with a practical question for your team.</p>
-    <small>OMNeXa Pte. Ltd. · Source links compiled 15 December 2026 · <a href="/dhiraj-kumar">Founder profile</a></small>
-    <aside>Educational material only. The questions are OMNeXa examples. Check current amendments, effective dates and applicability with qualified local advisers before acting.</aside>
+    <p>Explore six regulatory sources and questions for your next financial crime review.</p>
+
+    <aside>For education only. These questions are OMNeXa examples. Check current amendments, effective dates and applicability with qualified local advisers before acting.</aside>
    </header>
    <div className={styles.grid}>{guides.map(([region,title,body,question,url,slug])=>
-     <article key={title}><p className={styles.label}>{region}</p><h2>{title}</h2><p>{body}</p>
-     <strong>{question}</strong><footer><a href={url}>Official source{url.endsWith(".pdf")?" (PDF)":""} ↗</a><a href={"/advisory/"+slug}>Related advisory →</a></footer></article>)}</div>
-   <h2>Specialist advisory</h2>
+     <article key={title} className="corporate-card"><p className={styles.label}>{region}</p><h2>{title}</h2><p>{body}</p>
+     <strong>{question}</strong><div className={styles.actions}><a href={url}>Official source{url.endsWith(".pdf")?" (PDF)":""} ↗</a><a href={"/advisory/"+slug}>Related advisory →</a></div></article>)}</div>
+   <small>Source links compiled 15 December 2026</small><h2>Specialist advisory</h2>
    <div className={styles.links}>{specialist.map(s=><a key={s.slug} href={"/advisory/"+s.slug}>{s.title} →</a>)}</div>
    <a className="button primary" href="/contact">Discuss a workflow</a>
  </main>
