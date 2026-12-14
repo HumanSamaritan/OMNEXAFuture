@@ -1,3 +1,4 @@
+import { specialist } from "@/lib/specialist";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 const site = "https://www.omnexagoc.com";
@@ -24,6 +25,7 @@ const questions: Record<string, string[][]> = {
   ]
 };
 const entries = [
+  ...specialist,
   {
     "slug": "aml-kyc",
     "title": "AML/KYC and sanctions advisory in Singapore",
@@ -162,14 +164,15 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 export default async function AdvisoryDetail({params}:Props){
  const {slug}=await params;const e=entries.find(x=>x.slug===slug);if(!e)notFound();
  const url=`${site}/advisory/${e.slug}`;
- const answers = [[e.q,e.answer], fractionalExamples[slug], ...(questions[slug] ?? [])];
+ const detail = specialist.find(item=>item.slug===slug);
+ const answers = [[e.q,e.answer], ...(detail ? [["How can we control engagement costs?",detail.cost]] : [fractionalExamples[slug]]), ...(questions[slug] ?? [])];
  const schema={"@context":"https://schema.org","@graph":[{
    "@type":"FAQPage", "@id":url+"#questions",
    mainEntity:answers.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))
  },{"@type":"Service","@id":url+"#service",name:e.title,description:e.intro,url,provider:{"@id":site+"/#organization"},areaServed:{"@type":"Country",name:"Singapore"}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"OMNeXa",item:site},{"@type":"ListItem",position:2,name:"Enterprise Advisory",item:site+"/advisory"},{"@type":"ListItem",position:3,name:e.title,item:url}]}]};
  return <main className="advisory-detail"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  <section className="page-hero section-shell aligned-section"><p className="eyebrow"><a href="/advisory">Enterprise Advisory</a> / Singapore</p><h1>{e.title}</h1><p>{e.intro}</p><div className="hero-actions"><a className="button primary" href="/contact">Discuss your requirements →</a><a className="button secondary" href="/consultancy">Explore advisory engagements →</a></div></section>
- <section className="section-shell aligned-section split-section"><div><p className="eyebrow">The challenge</p><h2>From intent to effective execution.</h2></div><div className="copy-stack"><p>{e.challenge}</p><a href="/dhiraj-kumar">Explore our founder's experience →</a></div></section>
+ <section className="section-shell aligned-section split-section"><div><p className="eyebrow">{"focus" in e ? "Illustrative scenario · Fictional data" : "The challenge"}</p><h2>{detail?.focus ?? "From intent to effective execution."}</h2></div><div className="copy-stack"><p>{e.challenge}</p><a href="/dhiraj-kumar">Explore our founder's experience →</a></div></section>
  <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Engagement scope</p><h2>What we do. What you receive.</h2><p>Keep costs in check with <a href="/advisory#fractional">fractional BFSI leadership</a>. Engage a senior adviser for the days you need, use your existing team for delivery and bring in skills partners for targeted training.</p></div><div className="advisory-scope">
    <article className="corporate-card scope-input">
      <h3>Areas of support</h3>
@@ -185,5 +188,5 @@ export default async function AdvisoryDetail({params}:Props){
  <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Questions answered</p><h2>What to expect.</h2></div><div className="faq-grid">{answers.map(([question,answer])=><article key={question}><h3>{question}</h3><p>{answer}</p></article>)}</div></section>
  {slug==="aml-kyc" && <p className="section-shell">Regulatory references · <a href="https://www.mas.gov.sg/regulation/notices/notice-626">MAS Notice 626 for banks</a> · <a href="https://www.austrac.gov.au/sites/default/files/2025-07/AMLCTF_obligations_factsheet_for_tranche_2_REs.pdf">AUSTRAC Tranche 2 factsheet (PDF)</a></p>}
  {slug==="ai-governance" && <p className="section-shell"><a href="https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions">MAS Guidelines on Artificial Intelligence Risk Management for Financial Institutions</a></p>}
- <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Related expertise</p><h2>Explore complementary capabilities.</h2></div><div className="advisory-related">{e.related.map(([label,href])=><a key={href} className="corporate-card" href={href}><span>{label}</span><span aria-hidden="true">→</span></a>)}</div></section></main>;
+ <section className="section-shell aligned-section preview-section"><div className="section-heading"><p className="eyebrow">Related expertise</p><h2>Explore complementary capabilities.</h2><p><a href="/knowledge/regulatory">Regulatory Knowledge Centre →</a> · <a href="/advisory#specialists">All specialist services →</a></p></div><div className="advisory-related">{e.related.map(([label,href])=><a key={href} className="corporate-card" href={href}><span>{label}</span><span aria-hidden="true">→</span></a>)}</div></section></main>;
 }

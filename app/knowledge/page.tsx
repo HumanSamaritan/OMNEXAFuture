@@ -108,6 +108,7 @@ export default async function KnowledgePage() {
           the company, its positioning and its human-defined approach to AI, agentic systems and robotics.
         </p>
         <div className="hero-actions"><a className="button primary" href="/consultancy">Explore consultancy →</a><a className="button secondary" href="/convergence-brief">Read The Convergence Brief</a><a className="button secondary" href="/videos">Explore videos</a><a className="button secondary" href="/ai-readiness">AI readiness</a></div>
+      <p><a className="button secondary" href="/knowledge/regulatory">Regulatory Knowledge Centre →</a></p>
       </section>
 
       <section className="section-shell split-section aligned-section editorial-identity">

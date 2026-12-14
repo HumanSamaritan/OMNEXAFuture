@@ -1,3 +1,4 @@
+import { specialist } from "@/lib/specialist";
 import type { MetadataRoute } from "next";
 import { canonicalIssues } from "@/lib/publications";
 import { products, serviceSegments } from "@/lib/product-data";
@@ -7,7 +8,9 @@ import { videos } from "@/lib/videos";
 const siteUrl = "https://www.omnexagoc.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const additions = ["/knowledge/regulatory", ...specialist.map(item=>"/advisory/"+item.slug)];
   const pages = [
+    ...additions.map(path=>({path,priority:0.85,changeFrequency:"monthly" as const,images:[]})),
     {
       path: "",
       priority: 1.0,
@@ -83,7 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map((page) => ({
       url: `${siteUrl}${page.path}`,
-      lastModified: (["", "/dhiraj-kumar", "/consultancy", "/services", "/advisory"].includes(page.path) || page.path.startsWith("/advisory/")) ? new Date("2026-12-14T00:00:00Z") : (page.path === "/work") ? new Date("2026-12-10T00:00:00Z") : page.path === "/media" ? new Date("2026-12-05T00:00:00Z") : page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : page.path === "/knowledge" ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
+      lastModified: [...additions,"/knowledge","/advisory"].includes(page.path) ? new Date("2026-12-15T00:00:00+08:00") : (["", "/dhiraj-kumar", "/consultancy", "/services", "/advisory"].includes(page.path) || page.path.startsWith("/advisory/")) ? new Date("2026-12-14T00:00:00Z") : (page.path === "/work") ? new Date("2026-12-10T00:00:00Z") : page.path === "/media" ? new Date("2026-12-05T00:00:00Z") : page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : page.path === "/knowledge" ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       images: page.images

@@ -1,3 +1,4 @@
+import { specialist } from "@/lib/specialist";
 import type { Metadata } from "next";
 const url = "https://www.omnexagoc.com/advisory";
 export const metadata: Metadata = {
@@ -26,6 +27,13 @@ export default function AdvisoryPage(){
  return <main>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
  <section className="page-hero section-shell aligned-section"><p className="eyebrow">Enterprise Advisory · Singapore</p><h1>AML/KYC, banking risk and responsible AI governance.</h1><p>Independent, human-led advisory for banks, fintechs and regulated enterprises. Connect business, compliance, operations and technology to strengthen controls and deliver transformation responsibly.</p><div className="hero-actions"><a className="button primary" href="/contact">Discuss your requirements →</a><a className="button secondary" href="/consultancy">Explore advisory engagements →</a></div></section>
+ <section id="specialists" className="section-shell aligned-section preview-section" style={{scrollMarginTop:120}}>
+   <div className="section-heading"><p className="eyebrow">Choose a specific assignment</p><h2>Specialist advisory</h2></div>
+   <div className="service-preview-grid">
+    {specialist.map(item=><article className="service-card" key={item.slug}><h3>{item.title}</h3><p>{item.intro}</p><a href={"/advisory/"+item.slug}>Review the scope →</a></article>)}
+    <article className="service-card"><h3>Regulatory Knowledge Centre</h3><p>Explore official sources and review questions for Singapore, Australia, India, Hong Kong and the FATF Recommendations.</p><a href="/knowledge/regulatory">Browse the guides →</a></article>
+   </div>
+ </section>
  <section id="fractional" className="section-shell aligned-section split-section" style={{scrollMarginTop:120}}>
    <div>
      <p className="eyebrow">Fractional leadership for BFSI</p>
