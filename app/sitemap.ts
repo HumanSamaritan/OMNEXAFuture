@@ -92,7 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: page.images
     })),
     {url: `${siteUrl}/videos`, lastModified: new Date(videos[0].uploadDate), changeFrequency: "weekly", priority: 0.9},
-    ...videos.filter(video=>video.slug!=="nexavirama-powered-by-omnexa").map(video => ({url: `${siteUrl}/videos/${video.slug}`, lastModified: new Date(video.uploadDate), changeFrequency: "monthly" as const, priority: 0.8, videos: [{title:video.title,description:video.description,thumbnail_loc:`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`,player_loc:`https://www.youtube.com/embed/${video.youtubeId}`,publication_date:video.uploadDate}]})),
+    ...videos.filter(video=>video.slug!=="nexavirama-powered-by-omnexa").map(video => ({url: `${siteUrl}/videos/${video.slug}`, lastModified: new Date(video.uploadDate), changeFrequency: "monthly" as const, priority: 0.8, videos: [{title:video.title,description:video.description,thumbnail_loc:`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`,player_loc:`https://www.youtube-nocookie.com/embed/${video.youtubeId}?playsinline=1&controls=1&fs=1&rel=0`,publication_date:video.uploadDate}]})),
     ...serviceSegments.map(segment => ({ url: `${siteUrl}/services/${segment.slug}`, lastModified: new Date("2026-12-01T00:00:00Z"), changeFrequency: "monthly" as const })),
     ...issuePages,
     ...productPages
