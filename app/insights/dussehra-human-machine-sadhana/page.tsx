@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const url = "https://www.omnexagoc.com/insights/dussehra-human-machine-sadhana";
-const video = "https://www.youtube.com/watch?v=faabEp-rkIQ";
+const watchPage = "/videos/conquer-your-inner-ravan";
 
 export const metadata: Metadata = {
   title: "Dussehra 2026: Conquer Your Inner Ravan | Human + Machine Sadhana",
@@ -12,17 +12,16 @@ export const metadata: Metadata = {
 
 export default function DussehraHmsArticle() {
   const article = { "@context": "https://schema.org", "@type": "Article", headline: "This Dussehra, Conquer Your Inner Ravan. Awaken the Ram Within.", datePublished: "2026-10-21", dateModified: "2026-10-21", mainEntityOfPage: url, author: { "@type": "Organization", name: "OMNeXa Pte. Ltd.", url: "https://www.omnexagoc.com" }, publisher: { "@type": "Organization", name: "OMNeXa Pte. Ltd." }, about: ["Dussehra", "Human + Machine Sadhana", "human agency", "responsible AI"] };
-  const videoData = { "@context": "https://schema.org", "@type": "VideoObject", name: "Dussehra 2026 | Conquer Your Inner Ravan | OMNeXa Human + Machine Sadhana", description: "OMNeXa introduces the Human + Machine Sadhana journey with the lessons of Dussehra.", uploadDate: "2026-10-21T08:57:14-07:00", thumbnailUrl: "https://img.youtube.com/vi/faabEp-rkIQ/hqdefault.jpg", embedUrl: "https://www.youtube.com/embed/faabEp-rkIQ", contentUrl: video };
   return <main>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([article, videoData]) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
     <article className="section-shell aligned-section" style={{maxWidth: "950px",paddingTop: "3rem",paddingBottom: "4rem"}}>
       <p className="eyebrow">OMNeXa perspective · Dussehra 2026 · Human + Machine Sadhana</p>
       <h1>This Dussehra, Conquer Your Inner Ravan. Awaken the Ram Within.</h1>
       <p className="hero-copy">What if the greatest victory we seek begins within ourselves?</p>
-      <div style={{position:"relative",width:"100%",aspectRatio:"16 / 9",overflow:"hidden",borderRadius: "18px",background:"#071725",margin:"2rem 0"}}>
-        <iframe title="OMNeXa Dussehra Human + Machine Sadhana film" src="https://www.youtube-nocookie.com/embed/faabEp-rkIQ" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen style={{width:"100%",height:"100%",border:0}} />
-      </div>
-      <p><a href={video} target="_blank" rel="noopener noreferrer">Watch the Dussehra film on YouTube ↗</a></p>
+      <a href={watchPage} style={{display:"block",maxWidth:720,margin:"2rem 0 1rem"}} aria-label="Watch the Dussehra Human + Machine Sadhana film">
+        <img src="https://i.ytimg.com/vi/faabEp-rkIQ/hqdefault.jpg" alt="OMNeXa Dussehra Human + Machine Sadhana film" width={720} height={405} style={{width:"100%",height:"auto",borderRadius:18}}/>
+      </a>
+      <p><a href={watchPage}>Watch the Dussehra film on its dedicated OMNeXa video page →</a></p>
       <p><strong>Stress. Distraction. Fear. Self-doubt. Burnout. Anger. Anxiety. Comparison. Overload. Isolation.</strong></p>
       <p>Ten challenges we encounter in our everyday lives.</p>
       <p>The Ramayana reminds us that Lord Ram&apos;s victory was guided not only by courage and wisdom, but also by the strength of his allies—Hanuman and the Vanara Sena, united by purpose and collective effort.</p>
