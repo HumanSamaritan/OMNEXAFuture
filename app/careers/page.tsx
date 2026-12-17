@@ -44,10 +44,10 @@ export default async function Careers(){
   <header><img src="/omnexa-logo.png" width="116" alt="OMNeXa"/>
    <p>OMNeXa Pte. Ltd. · Singapore</p>
    <h1>Join our team</h1>
-   <span>All roles are on-site in Singapore. Choose a role to review the requirements and apply through NeXaCareer.</span>
+   <span>Choose a role to review the requirements and apply through NeXaCareer.</span>
   </header>
   {available.map(({id,title,detail})=><article key={id}>
-    <div><h2>{title}</h2><span>{detail}</span></div>
+    <div><h2>{title}</h2><span>{detail}{['remote','onsite','hybrid'].map(mode=>html.includes('data-workplace="'+id+':'+mode+'"')?' · '+(mode==='onsite'?'On-site':mode==='remote'?'Remote':'Hybrid'):'').join('')}</span></div>
     <a href={board+'/direct/'+id} aria-label={'View and apply for '+title}>View &amp; apply →</a>
   </article>)}
   {!available.length&&<p>Check the latest openings on <a href={board+'?source=direct'}>NeXaCareer →</a></p>}
