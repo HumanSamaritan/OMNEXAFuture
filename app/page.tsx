@@ -48,7 +48,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema) }}
       />
       <section className="section-shell home-hero">
-        <div className="home-hero-copy">
+        <div className="home-hero-copy"><a href="/careers" style={{display:"inline-flex",padding:"10px 18px",borderRadius:24,background:"#ffcd76",color:"#102844",fontWeight:750,marginBottom:16}}>We’re hiring · View openings →</a>
           <p className="eyebrow">Official OMNeXa · OMNeXa Pte. Ltd. · Singapore</p>
           <h1>AI and robotics. Guided by human purpose.</h1>
           <p className="hero-copy">
