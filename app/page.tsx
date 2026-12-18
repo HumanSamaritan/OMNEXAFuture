@@ -70,6 +70,23 @@ export default function Home() {
 
       <section className="section-shell aligned-section preview-section" aria-labelledby="enterprise-entry"><div className="section-heading"><p className="eyebrow">For banks, fintechs and regulated enterprises</p><h2 id="enterprise-entry">Specialist banking risk and responsible AI advisory in Singapore.</h2><p>Engage a fractional leader for AML/KYC, sanctions, everyday banking operations or responsible AI. Set a budget for the work you need and equip your team to carry it forward with training from skills partners.</p></div><div className="hero-actions"><a className="button primary" href="/advisory#fractional">Explore fractional advisory →</a></div></section>
 
+      <section className="section-shell aligned-section home-first-section">
+        <div className="section-heading">
+          <p className="eyebrow">Our consulting pillars</p>
+          <h2>Integrated expertise for human-centred transformation.</h2>
+          <p>Connecting AI and robotics, banking and risk, sustainability, human capability and wellbeing to help organisations move from strategy to implementation.</p>
+        </div>
+        <div className="home-focus-grid">
+          {focusAreas.map((area) => (
+            <article key={area.index}>
+              <span className="focus-index">{area.index}</span>
+              <h3>{area.title}</h3>
+              <p>{area.description}</p><a href={area.href}>Explore this focus →</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section-shell agent-build-story" aria-labelledby="agent-build-title">
         <div className="agent-build-panel">
           <div className="agent-build-copy">
@@ -103,23 +120,6 @@ export default function Home() {
       </section>
 
 
-
-      <section className="section-shell aligned-section home-first-section">
-        <div className="section-heading">
-          <p className="eyebrow">Our consulting pillars</p>
-          <h2>Integrated expertise for human-centred transformation.</h2>
-          <p>Connecting AI and robotics, banking and risk, sustainability, human capability and wellbeing to help organisations move from strategy to implementation.</p>
-        </div>
-        <div className="home-focus-grid">
-          {focusAreas.map((area) => (
-            <article key={area.index}>
-              <span className="focus-index">{area.index}</span>
-              <h3>{area.title}</h3>
-              <p>{area.description}</p><a href={area.href}>Explore this focus →</a>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section className={`section-shell aligned-section ${styles.latest}`} aria-labelledby="latest-title">
         <div className={styles.sectionTop}>
