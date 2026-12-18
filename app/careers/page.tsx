@@ -52,8 +52,8 @@ export default async function Careers(){
   </article>)}
   {!available.length&&<p>Check the latest openings on <a href={board+'?source=direct'}>NeXaCareer →</a></p>}
   <aside className={styles.profileCallout}>
-   <div><h2>Looking for other openings?</h2><p>Create a NeXaCareer account to upload your résumé, complete your candidate profile and receive relevant weekly opportunity updates.</p></div>
-   <a href="https://omnexa-career.omnexagoc.com/candidates">Create your candidate profile →</a>
+   <div><h2>Looking for other openings?</h2><p>Create a NeXaCareer profile and upload your résumé to receive weekly, curated opportunities sourced worldwide from the web and OMNeXa’s partner ecosystem.</p></div>
+   <a href="https://omnexa-career.omnexagoc.com/candidates">Create your NeXaCareer profile →</a>
   </aside>
   <p>After submitting, look for your application reference. Saving a résumé alone does not submit an application.</p>
  </main>
