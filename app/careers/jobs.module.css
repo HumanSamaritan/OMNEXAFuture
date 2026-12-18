@@ -9,3 +9,9 @@
 .careers article a{background:#112d49;color:white;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:700}
 .careers article a:hover,.careers article a:focus-visible{background:#ffd183;color:#102844}
 @media(max-width:600px){.careers article a{width:100%;text-align:center}}
+.profileCallout{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:30px;padding:clamp(20px,4vw,32px);border:1px solid #c9d9e7;border-radius:16px;background:#f2f7fb}
+.profileCallout h2{margin:0 0 8px;font-size:clamp(20px,3vw,26px)}
+.profileCallout p{max-width:620px;margin:0;color:#465e72;line-height:1.6}
+.profileCallout a{display:inline-block;background:#112d49;color:#fff;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+.profileCallout a:hover,.profileCallout a:focus-visible{background:#ffd183;color:#102844}
+@media(max-width:600px){.profileCallout a{width:100%;text-align:center}}
