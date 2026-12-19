@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 const url = "https://www.omnexagoc.com/advisory";
 export const metadata: Metadata = {
  title: "Fractional BFSI Consulting Singapore | AML/KYC & AI Governance",
- description: "Compare fractional BFSI consulting with a Big Four engagement. Explore Singapore advisory for AML/KYC, operational controls, responsible AI and staff training.",
+ description: "Singapore advisory for banks and fintechs across AML/KYC, operational controls and AI governance, including focused reviews of AI-assisted onboarding workflows.",
  alternates: { canonical: "/advisory" },
- openGraph: { title: "Fractional BFSI Leadership | OMNeXa Singapore", description: "Senior advisory for banking operations, AML/KYC and responsible AI, with skills transfer to your team.", url, type: "website" }
+ openGraph: { title: "Fractional BFSI Leadership | OMNeXa Singapore", description: "Senior advisory for banking operations, AML/KYC and responsible AI, including reviews of AI-assisted onboarding workflows.", url, type: "website" }
 };
 const offerings = [
  {id:"aml-kyc",title:"AML/KYC and sanctions advisory",description:"Assess onboarding and financial crime controls, customer due diligence, screening, evidence quality, and remediation. Focus coaching on recurring errors to reduce rework."},
@@ -26,7 +26,23 @@ export default function AdvisoryPage(){
    ...offerings.map(s=>({"@type":"Service","@id":url+"#"+s.id,name:s.title,description:s.description,provider:{"@id":"https://www.omnexagoc.com/#organization"},areaServed:{"@type":"Country",name:"Singapore"},url:url+"/"+s.id}))]};
  return <main className="advisory-overview">
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
- <section className="page-hero section-shell aligned-section"><h1>Banking risk, AML/KYC and responsible AI</h1><p>We help banks and fintechs review controls, improve day-to-day operations and decide where AI needs human oversight.</p><div className="hero-actions"><a className="button primary" href="/contact">Discuss your requirements →</a><a className="button secondary" href="/consultancy">View consulting sessions →</a></div></section>
+ <section className="page-hero section-shell aligned-section"><h1>Banking risk, AML/KYC and responsible AI</h1><p>We help banks and fintechs review controls, improve day-to-day operations and decide where AI needs human oversight.</p><div className="hero-actions"><a className="button primary" href="/contact">Discuss your requirements →</a><a className="button secondary" href="#ai-kyc-workflow-review">Explore the KYC workflow review →</a></div></section>
+ <section id="ai-kyc-workflow-review" className="section-shell aligned-section split-section" style={{scrollMarginTop:120}}>
+   <div>
+     <h2>AI-assisted KYC workflow review</h2>
+     <p>For banks and fintechs planning or piloting AI in onboarding. Start with one workflow, such as an assistant that flags missing evidence before a reviewer makes a decision.</p>
+   </div>
+   <div className="copy-stack">
+     <p>We agree the scope with your team. A review can produce:</p>
+     <ul>
+       <li>Human approval points and named decision owners</li>
+       <li>Escalation rules for exceptions and uncertain outputs</li>
+       <li>Evidence requirements for reconstructing decisions</li>
+       <li>Pre-launch test scenarios for missing evidence and incorrect outputs</li>
+     </ul>
+     <a className="button primary" href="/contact">Discuss a KYC workflow review →</a>
+   </div>
+ </section>
  <section id="specialists" className="section-shell aligned-section preview-section" style={{scrollMarginTop:120}}>
    <div className="section-heading"><h2>Specialist advisory</h2></div>
    <div className="service-preview-grid">
