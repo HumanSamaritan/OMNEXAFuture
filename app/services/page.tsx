@@ -66,6 +66,18 @@ export default function ServicesPage() {
         ))}
       </section>
 
+      <section id="young-minds" className="section-shell aligned-section preview-section" aria-labelledby="young-minds-title">
+        <p className="eyebrow">Education · OMNeXa Young Minds</p>
+        <h2 id="young-minds-title">Don't just learn AI. Learn to lead AI.</h2>
+        <p>School-age learners develop independent thinking, coding skills and responsible innovation through two complementary programmes for Classes 4–8.</p>
+        <div className="service-preview-grid">
+          <article className="service-card"><h3>Human-Centered AI &amp; app development</h3><p>24 one-hour sessions across six modules: AI literacy, generative AI, fairness and privacy, human oversight, design thinking, visual coding and a final app project.</p></article>
+          <article className="service-card"><h3>Physical AI &amp; Robotics</h3><p>Planned 24-session Arduino Innovation Lab with FTS Robotics, covering electronics, sensors, automation, coding and safe practical model projects.</p></article>
+        </div>
+        <p>Think with purpose. Create with intelligence. Act with responsibility. No prior coding experience is required for the AI foundation. Fees, dates and partner delivery are subject to confirmation.</p>
+        <div className="work-hero-actions"><a className="button primary" href={process.env.VERCEL_ENV === "production" ? "https://omnexa-career.omnexagoc.com/education/young-minds" : "https://omnexa-career.preview.omnexagoc.com/education/young-minds"}>Explore curriculum &amp; learning pathways →</a><a className="button secondary" href="mailto:support@omnexagoc.com?subject=OMNeXa%20Young%20Minds%20school%20enquiry">School or parent enquiry →</a></div>
+      </section>
+
       <section className="section-shell service-stack-page aligned-section">
         {services.map((service, index) => (
           <article className="service-row tilt-card" id={serviceAnchors[index]} key={service.title}>
