@@ -25,6 +25,7 @@ export type BookingIdentity = {
   jobTitle: string;
   phone: string;
   focus: string;
+  bookingTopic?: "robotics-workshop";
 };
 
 export type SessionPayload = BookingIdentity & {

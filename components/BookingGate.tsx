@@ -1,6 +1,7 @@
 "use client";
 
 import HumanVerification from "./HumanVerification";
+import { ROBOTICS_WORKSHOP_FOCUS, ROBOTICS_WORKSHOP_TOPIC } from "@/lib/booking-topics";
 import { consultancySessions } from "@/lib/consultancy";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import styles from "./BookingGate.module.css";
@@ -146,15 +147,17 @@ function formatConfirmation(iso: string): string {
 
 export default function BookingGate({
   recaptchaSiteKey,
-  consultancyDiscovery = false
+  consultancyDiscovery = false,
+  roboticsWorkshop = false
 }: {
   recaptchaSiteKey: string;
   consultancyDiscovery?: boolean;
+  roboticsWorkshop?: boolean;
 }) {
   const duration = consultancyDiscovery ? 15 : 30;
   const dates = useMemo(() => upcomingDates(10), []);
   const [step, setStep] = useState<Step>("details");
-  const [form, setForm] = useState<FormState>(initialForm);
+  const [form, setForm] = useState<FormState>(() => ({ ...initialForm, focus: roboticsWorkshop ? ROBOTICS_WORKSHOP_FOCUS : "" }));
   const [captchaToken, setCaptchaToken] = useState("");
   const [verificationReset, setVerificationReset] = useState(0);
   const [sessionToken, setSessionToken] = useState("");
@@ -258,7 +261,7 @@ export default function BookingGate({
       const response = await fetch("/api/booking/session", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...form, focus: consultancyDiscovery ? `${form.segment}: ${form.focus}` : form.focus, captchaToken, ...(consultancyDiscovery ? { consultancyService: "discovery" } : {}) })
+        body: JSON.stringify({ ...form, focus: consultancyDiscovery ? `${form.segment}: ${form.focus}` : form.focus, captchaToken, ...(consultancyDiscovery ? { consultancyService: "discovery" } : {}), ...(roboticsWorkshop ? { bookingTopic: ROBOTICS_WORKSHOP_TOPIC } : {}) })
       });
       const data = (await response.json()) as {
         error?: string;
@@ -353,7 +356,7 @@ export default function BookingGate({
         </p>
 
         <div className={styles.confirmationPanel}>
-          <span>{duration}-minute {consultancyDiscovery ? "free discovery call" : "introductory conversation"}</span>
+          <span>{duration}-minute {consultancyDiscovery ? "free discovery call" : roboticsWorkshop ? "Robotics & AI workshop planning call" : "introductory conversation"}</span>
           <strong>{formatConfirmation(confirmation.start)}</strong>
           <small>Singapore Time · Google Meet</small>
         </div>
@@ -563,24 +566,24 @@ export default function BookingGate({
             />
           </label>
           <label>
-            Company / organisation {consultancyDiscovery ? "(optional)" : ""}
+            Company / organisation {consultancyDiscovery || roboticsWorkshop ? "(optional)" : ""}
             <input
               value={form.company}
               onChange={(event) => updateField("company", event.target.value)}
               autoComplete="organization"
               maxLength={160}
-              required={!consultancyDiscovery}
+              required={!consultancyDiscovery && !roboticsWorkshop}
             />
           </label>
           {!consultancyDiscovery ? <>
           <label>
-            Role / job title {consultancyDiscovery ? "(optional)" : ""}
+            Role / job title {roboticsWorkshop ? "(optional)" : ""}
             <input
               value={form.jobTitle}
               onChange={(event) => updateField("jobTitle", event.target.value)}
               autoComplete="organization-title"
               maxLength={120}
-              required={!consultancyDiscovery}
+              required={!consultancyDiscovery && !roboticsWorkshop}
             />
           </label>
           </> : null}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import BookingGate from "@/components/BookingGate";
+import { ROBOTICS_WORKSHOP_TOPIC } from "@/lib/booking-topics";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -17,7 +18,8 @@ const conversationThemes = [
   { number: "04", label: "Education & future skills" }
 ];
 
-export default function ConnectPage() {
+export default async function ConnectPage({ searchParams }: { searchParams: Promise<{ topic?: string | string[] }> }) {
+  const roboticsWorkshop = (await searchParams).topic === ROBOTICS_WORKSHOP_TOPIC;
   const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
 
   return (
@@ -63,7 +65,7 @@ export default function ConnectPage() {
         </div>
 
         <aside className={styles.bookingColumn} aria-label="Book an introductory conversation">
-          <BookingGate recaptchaSiteKey={recaptchaSiteKey} />
+          <BookingGate recaptchaSiteKey={recaptchaSiteKey} roboticsWorkshop={roboticsWorkshop} />
         </aside>
       </section>
     </main>

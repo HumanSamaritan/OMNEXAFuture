@@ -1,5 +1,6 @@
 import { assertDiscoveryEligible, discoveryError, manageToken, withCalendarLock } from "@/lib/discovery";
 import { NextResponse } from "next/server";
+import { ROBOTICS_WORKSHOP_TOPIC, ROBOTICS_WORKSHOP_TITLE } from "@/lib/booking-topics";
 import { reservationStoreConfigured, reserveBooking, releaseUnsubmittedReservation } from "@/lib/consultancy-payments";
 import { Resend } from "resend";
 import {
@@ -40,6 +41,7 @@ async function notifyOwner(args: {
   jobTitle: string;
   focus: string;
   start: string;
+  roboticsWorkshop?: boolean;
 }) {
   if (!process.env.RESEND_API_KEY) return;
 
@@ -49,10 +51,10 @@ async function notifyOwner(args: {
       from: fromEmail,
       to: [ownerEmail],
       replyTo: args.email,
-      subject: `New OMNeXa booking: ${args.name}`,
+      subject: args.roboticsWorkshop ? `${ROBOTICS_WORKSHOP_TITLE} — ${args.name}` : `New OMNeXa booking: ${args.name}`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:680px;line-height:1.6;color:#172033">
-          <h2>New OMNeXa introductory booking</h2>
+          <h2>${args.roboticsWorkshop ? "New Robotics &amp; AI workshop planning booking" : "New OMNeXa introductory booking"}</h2>
           <p><strong>Name:</strong> ${escapeHtml(args.name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(args.email)}</p>
           <p><strong>Company:</strong> ${escapeHtml(args.company)}</p>
@@ -108,7 +110,7 @@ export async function POST(request: Request) {
       const slot = await validateRequestedSlot(start, duration);
       if (!slot) throw new Error("SLOT_TAKEN");
       if (reservationStoreConfigured()) await reserveBooking(`free:${session.nonce}`, slot, session.email);
-      const booking = await createGoogleCalendarBooking(session, slot, session.consultancyService === "discovery" ? "OMNeXa free 15-minute discovery call" : undefined);
+      const booking = await createGoogleCalendarBooking(session, slot, session.consultancyService === "discovery" ? "OMNeXa free 15-minute discovery call" : session.bookingTopic === ROBOTICS_WORKSHOP_TOPIC ? ROBOTICS_WORKSHOP_TITLE : undefined);
       return { slot, booking };
     });
     const { slot, booking } = result;
@@ -118,7 +120,8 @@ export async function POST(request: Request) {
       company: session.company,
       jobTitle: session.jobTitle,
       focus: session.focus,
-      start: slot.start
+      start: slot.start,
+      roboticsWorkshop: session.bookingTopic === ROBOTICS_WORKSHOP_TOPIC
     });
 
     return NextResponse.json({

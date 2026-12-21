@@ -1,5 +1,6 @@
 import { assertDiscoveryEligible, normalisePhone, discoveryError } from "@/lib/discovery";
 import { NextResponse } from "next/server";
+import { ROBOTICS_WORKSHOP_TOPIC, ROBOTICS_WORKSHOP_FOCUS } from "@/lib/booking-topics";
 import {
   bookingPublicConfig,
   createBookingSession,
@@ -70,12 +71,19 @@ export async function POST(request: Request) {
       identity.jobTitle ||= "Discovery call participant";
       if (identity.focus.length < 10) return NextResponse.json({ error: "Please share your service segment and main question." }, { status: 400 });
     }
+    const roboticsWorkshop = !consultancyService && body.bookingTopic === ROBOTICS_WORKSHOP_TOPIC;
+    if (roboticsWorkshop) {
+      identity.bookingTopic = ROBOTICS_WORKSHOP_TOPIC;
+      identity.company ||= "Individual";
+      identity.jobTitle ||= "Workshop enquiry";
+      identity.focus ||= ROBOTICS_WORKSHOP_FOCUS;
+    }
     const validationError = validateBookingIdentity(identity);
     if (validationError) {
       return NextResponse.json({ error: validationError }, { status: 400 });
     }
 
-    if (!consultancyService && requireWorkEmail() && isPersonalEmail(identity.email)) {
+    if (!consultancyService && !roboticsWorkshop && requireWorkEmail() && isPersonalEmail(identity.email)) {
       return NextResponse.json(
         { error: "Please use your work email address for partnership and business bookings." },
         { status: 400 }
