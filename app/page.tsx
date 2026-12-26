@@ -40,7 +40,8 @@ const homePageSchema = {
 export default function Home() {
   const today = new Date();
   const seasonal = today >= new Date("2026-11-01T00:00:00+05:30") && today < new Date("2026-11-21T00:00:00+05:30");
-  const featured = seasonal ? { slug: "deepavali-human-ai-collaboration", id: "sIL8hvR5WLI", title: "Deepavali — Human + AI Collaboration", length: "11 seconds" } : { slug: "everyday-life-challenges", id: "IOF-natDy8g", title: "Human + Machine Sadhana — Everyday Life Challenges", length: "40 seconds" };
+  const christmas = today >= new Date("2026-12-25T00:00:00+08:00") && today < new Date("2027-01-03T00:00:00+08:00");
+  const featured = christmas ? { slug: "christmas-2026-the-one-gift-ai-cannot-give", id: "PdQXmWO7eQA", title: "The One Gift AI Cannot Give | Merry Christmas 2026 from OMNeXa", length: "42 seconds" } : seasonal ? { slug: "deepavali-human-ai-collaboration", id: "sIL8hvR5WLI", title: "Deepavali — Human + AI Collaboration", length: "11 seconds" } : { slug: "everyday-life-challenges", id: "IOF-natDy8g", title: "Human + Machine Sadhana — Everyday Life Challenges", length: "40 seconds" };
   return (
     <main>
       <script
@@ -129,9 +130,9 @@ export default function Home() {
         <div className={styles.updatesGrid}>
           <article className={styles.feature}>
             <div className={styles.featureCopy}>
-              <p className="eyebrow">{seasonal ? "Deepavali 2026 · Featured story" : "Human + AI · Featured story"}</p>
-              <h3>{seasonal ? "Light up new possibilities." : "Human purpose. Intelligent possibilities."}</h3>
-              <p>Human judgement and responsible AI can work together to open new pathways in learning, skills and work. Discover the OMNeXa approach to collaboration.</p>
+              <p className="eyebrow">{christmas ? "Christmas 2026 · Featured Short" : seasonal ? "Deepavali 2026 · Featured story" : "Human + AI · Featured story"}</p>
+              <h3>{christmas ? "The one gift AI cannot give." : seasonal ? "Light up new possibilities." : "Human purpose. Intelligent possibilities."}</h3>
+              <p>{christmas ? "A Christmas message from OMNeXa celebrating human presence, compassion and connection." : "Human judgement and responsible AI can work together to open new pathways in learning, skills and work. Discover the OMNeXa approach to collaboration."}</p>
               <a className="button primary" href={`/videos/${featured.slug}`}>Watch the film →</a>
             </div>
             <a className={styles.filmLink} href={`/videos/${featured.slug}`} aria-label={`Watch ${featured.title}`}>
