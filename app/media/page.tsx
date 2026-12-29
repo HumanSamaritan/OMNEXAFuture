@@ -93,7 +93,7 @@ const speakingEvent = {
   title: "Agentic AI for You #22: Master Your Workflow. Shape Your Horizon",
   url: "https://www.allaboutdata.net/event-details/agentic-ai-for-you-22",
   announcement: "https://www.linkedin.com/feed/update/urn:li:activity:7534236336749215745/",
-  description: "Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., participated as a featured speaker at the All About Data event on 10 December 2026. The organiser shared a note of appreciation on 21 December and confirmed the article’s publication on 29 December."
+  description: "All About Data featured Dhiraj Kumar’s perspectives following his participation as a featured speaker at its year-end ‘Agentic AI for You #22: Master Your Workflow. Shape Your Horizon’ workshop on 10 December 2026. The organiser shared a note of appreciation on 21 December and confirmed the article’s publication on 29 December."
 };
 
 const imageObjects = [
@@ -156,6 +156,17 @@ export default function MediaPage() {
           <p>External coverage and appearances featuring Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., Singapore.</p>
         </div>
         <div className="video-media-grid">
+          <article className="video-media-card" id="all-about-data">
+            <div style={{background:"#164638",color:"#fff",padding:"2rem",minHeight:140,display:"flex",flexDirection:"column",justifyContent:"center"}}><span style={{fontSize:13,letterSpacing:1}}>EXTERNAL FEATURE · 29 DECEMBER 2026</span><strong style={{fontSize:26}}>AI in Enterprise — Spotlight Stories</strong><span>All About Data</span></div>
+            <div className="video-media-copy">
+              <p className="publication-meta">External feature · All About Data · <time dateTime="2026-12-29">29 December 2026</time></p>
+              <h3>{allAboutDataFeature.title}</h3>
+              <p>{speakingEvent.description}</p>
+              <a className="button primary" href={allAboutDataFeature.url} target="_blank" rel="noopener noreferrer">Read the All About Data feature →</a>
+              <a href={speakingEvent.url} target="_blank" rel="noopener noreferrer">Workshop details</a>
+              <a href={speakingEvent.announcement} target="_blank" rel="noopener noreferrer">View LinkedIn announcement</a>
+            </div>
+          </article>
           <article className="video-media-card">
             <div style={{background:"#16384a",color:"#fff",padding:"2rem",minHeight:140,display:"flex",flexDirection:"column",justifyContent:"center"}}><span style={{fontSize:13,letterSpacing:1}}>MEDIA FEATURE</span><strong style={{fontSize:26}}>Singapore FinTech Festival 2026</strong><span>Medium</span></div>
             <div className="video-media-copy">
@@ -163,18 +174,6 @@ export default function MediaPage() {
               <h3>{mediumFeature.title}</h3>
               <p>{mediumFeature.description}</p>
               <a href={mediumFeature.url} target="_blank" rel="noopener noreferrer">Read the feature on Medium</a>
-            </div>
-          </article>
-          <article className="video-media-card">
-            <div style={{background:"#164638",color:"#fff",padding:"2rem",minHeight:140,display:"flex",flexDirection:"column",justifyContent:"center"}}><span style={{fontSize:13,letterSpacing:1}}>EXTERNAL FEATURE · 29 DECEMBER 2026</span><strong style={{fontSize:26}}>AI in Enterprise — Spotlight Stories</strong><span>All About Data</span></div>
-            <div className="video-media-copy">
-              <p className="publication-meta">External feature · All About Data · <time dateTime="2026-12-29">29 December 2026</time></p>
-              <h3>{allAboutDataFeature.title}</h3>
-              <p>{speakingEvent.title}</p>
-              <p>{speakingEvent.description}</p>
-              <a className="button primary" href={allAboutDataFeature.url} target="_blank" rel="noopener noreferrer">Read the All About Data feature →</a>
-              <a href={speakingEvent.url} target="_blank" rel="noopener noreferrer">Workshop details</a>
-              <a href={speakingEvent.announcement} target="_blank" rel="noopener noreferrer">View LinkedIn announcement</a>
             </div>
           </article>
         </div>
