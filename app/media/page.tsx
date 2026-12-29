@@ -8,7 +8,7 @@ const siteUrl = "https://www.omnexagoc.com";
 export const metadata: Metadata = {
   title: "Media Centre | News, Events & Insights",
   description:
-    "Official OMNeXa Pte. Ltd. logo, founder photograph, brand assets, publication visuals and media coverage, Singapore FinTech Festival 2026 features and speaking engagements featuring founder Dhiraj Kumar.",
+    "Official OMNeXa Pte. Ltd. logo, founder photograph, brand assets, publication visuals and media coverage, Singapore FinTech Festival 2026 coverage, All About Data’s AI in Enterprise feature and speaking engagements featuring founder Dhiraj Kumar.",
   alternates: { canonical: "/media" },
   openGraph: {
     title: "OMNeXa Media & Insights Centre",
@@ -83,11 +83,17 @@ const mediumFeature = {
   description: "A Medium feature on the founder journey of Dhiraj Kumar, OMNeXa’s human-centred AI vision and its participation at Singapore FinTech Festival 2026."
 };
 
+const allAboutDataFeature = {
+  title: "Dhiraj Kumar on AI in enterprise transformation",
+  url: "https://www.allaboutdata.net/post/dhiraj-kumar-ai-in-enterprise-spotlight-stories",
+  description: "All About Data featured Dhiraj Kumar’s perspectives following his contribution as a featured speaker at its 10 December 2026 year-end workshop. The organiser confirmed publication on 29 December 2026."
+};
+
 const speakingEvent = {
   title: "Agentic AI for You #22: Master Your Workflow. Shape Your Horizon",
   url: "https://www.allaboutdata.net/event-details/agentic-ai-for-you-22",
   announcement: "https://www.linkedin.com/feed/update/urn:li:activity:7534236336749215745/",
-  description: "Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., has been invited to speak at the All About Data event on 10 December 2026. Further speaker and session details will be shared following the organiser’s announcement."
+  description: "Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., participated as a featured speaker at the All About Data event on 10 December 2026. The organiser shared a note of appreciation on 21 December and confirmed the article’s publication on 29 December."
 };
 
 const imageObjects = [
@@ -122,9 +128,9 @@ const mediaSchema = {
   isPartOf: { "@id": `${siteUrl}/#website` },
   about: { "@id": `${siteUrl}/#organization` },
   primaryImageOfPage: { "@id": `${siteUrl}/#primary-image` },
-  hasPart: [...imageObjects, { "@type": "WebPage", "@id": mediumFeature.url, url: mediumFeature.url, name: mediumFeature.title, description: mediumFeature.description, about: { "@id": `${siteUrl}/#organization` } }, { "@type": "WebPage", "@id": speakingEvent.url, url: speakingEvent.url, name: speakingEvent.title, description: speakingEvent.description }],
+  hasPart: [...imageObjects, { "@type": "WebPage", "@id": allAboutDataFeature.url, url: allAboutDataFeature.url, name: allAboutDataFeature.title, description: allAboutDataFeature.description }, { "@type": "WebPage", "@id": mediumFeature.url, url: mediumFeature.url, name: mediumFeature.title, description: mediumFeature.description, about: { "@id": `${siteUrl}/#organization` } }, { "@type": "WebPage", "@id": speakingEvent.url, url: speakingEvent.url, name: speakingEvent.title, description: speakingEvent.description }],
   inLanguage: "en-SG",
-  dateModified: "2026-12-05"
+  dateModified: "2026-12-29"
 };
 
 export default function MediaPage() {
@@ -147,7 +153,7 @@ export default function MediaPage() {
         <div className="section-heading">
           <p className="eyebrow">Media coverage and speaking engagements</p>
           <h2>Latest news &amp; events</h2>
-          <p>External coverage and upcoming appearances featuring Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., Singapore.</p>
+          <p>External coverage and appearances featuring Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., Singapore.</p>
         </div>
         <div className="video-media-grid">
           <article className="video-media-card">
@@ -160,12 +166,14 @@ export default function MediaPage() {
             </div>
           </article>
           <article className="video-media-card">
-            <div style={{background:"#164638",color:"#fff",padding:"2rem",minHeight:140,display:"flex",flexDirection:"column",justifyContent:"center"}}><span style={{fontSize:13,letterSpacing:1}}>UPCOMING EVENT · 10 DECEMBER</span><strong style={{fontSize:26}}>Agentic AI for You #22</strong><span>All About Data</span></div>
+            <div style={{background:"#164638",color:"#fff",padding:"2rem",minHeight:140,display:"flex",flexDirection:"column",justifyContent:"center"}}><span style={{fontSize:13,letterSpacing:1}}>EXTERNAL FEATURE · 29 DECEMBER 2026</span><strong style={{fontSize:26}}>AI in Enterprise — Spotlight Stories</strong><span>All About Data</span></div>
             <div className="video-media-copy">
-              <p className="publication-meta">Upcoming speaking engagement · All About Data · <time dateTime="2026-12-10">10 December 2026</time></p>
-              <h3>{speakingEvent.title}</h3>
+              <p className="publication-meta">External feature · All About Data · <time dateTime="2026-12-29">29 December 2026</time></p>
+              <h3>{allAboutDataFeature.title}</h3>
+              <p>{speakingEvent.title}</p>
               <p>{speakingEvent.description}</p>
-              <a href={speakingEvent.url} target="_blank" rel="noopener noreferrer">Event details and registration</a>
+              <a className="button primary" href={allAboutDataFeature.url} target="_blank" rel="noopener noreferrer">Read the All About Data feature →</a>
+              <a href={speakingEvent.url} target="_blank" rel="noopener noreferrer">Workshop details</a>
               <a href={speakingEvent.announcement} target="_blank" rel="noopener noreferrer">View LinkedIn announcement</a>
             </div>
           </article>
