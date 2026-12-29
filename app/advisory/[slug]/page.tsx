@@ -3,6 +3,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 const site = "https://www.omnexagoc.com";
 const fractionalExamples: Record<string, [string, string]> = {
+  "aml-kyc": ["Can a fractional AML/KYC lead help clear a review backlog?", "A lead can group overdue cases by risk, coach reviewers on evidence gaps and agree escalation rules with compliance. Track overdue high-risk files and rework together. Hand over the review checklist and quality sampling plan to the operations manager."],
+  "ai-governance": ["What can a fractional AI governance lead deliver?", "For an AI assistant reviewing customer files, a lead can define permitted actions, test conflicting evidence and train staff to intervene. Track missed escalations alongside time saved. The bank retains approval authority and receives the test cases for future releases."],
+  "risk-controls": ["Can a fractional risk lead improve routine operations without introducing AI?", "Yes. For a reconciliation process, the lead can assign exception owners, define escalation deadlines and coach supervisors on evidence checks. Track aged breaks and repeat errors, then hand the control register and testing schedule to the process owner."],
+  "transformation": ["How can fractional leadership help control transformation costs?", "A lead can map onboarding handoffs, remove repeated data entry and pilot a revised process with one team. Compare processing time, errors and cost per completed case before expanding. Skills partners can help train internal supervisors to run the rollout."]
+};
+const questions: Record<string, string[][]> = {
   "aml-kyc": [
     [
       "How can a bank review controls against MAS Notice 626?",
@@ -38,9 +44,34 @@ const fractionalExamples: Record<string, [string, string]> = {
     ]
   ],
   "ai-governance": [
-    ["Who can help a Singapore bank assess AI governance?", "Dhiraj Kumar leads OMNeXa’s banking advisory. A readiness review starts with a specific decision, the accountable business owner, the data used and the risk of an incorrect answer. The team can then prioritise gaps before launch."],
-    ["How can a financial firm review MAS AI risk management guidance?", "Compare the firm’s AI inventory, risk assessments, testing and monitoring records with the applicable MAS guidance. Record the owner, evidence and open actions for each gap. This review supports internal assessment and does not confer regulatory approval."],
-    ["What does agentic AI governance look like in KYC?", "Consider an agent that summarises a customer file. Test a case where two documents conflict. The agent should flag the discrepancy, leave the approval pending and show the reviewer both sources. Check the audit record for the reviewer’s decision and rationale."]
+    [
+      "Who can help a Singapore bank assess AI governance?",
+      "Dhiraj Kumar leads OMNeXa’s banking advisory. A readiness review starts with a specific decision, the accountable business owner, the data used and the risk of an incorrect answer. The team can then prioritise gaps before launch."
+    ],
+    [
+      "When do the MAS Guidelines on Artificial Intelligence Risk Management (AIRG) take effect?",
+      "MAS published the Guidelines on 7 October 2026, with effect from 7 October 2027. Financial institutions should assess the supervisory expectations against their own AI risk profile and use cases. OMNeXa can support an evidence-based readiness review; the institution retains responsibility for compliance."
+    ],
+    [
+      "What evidence should a financial firm collect for an AI governance readiness review?",
+      "Start with an AI use-case inventory, accountable owners, risk assessments, approvals, test results, monitoring and incident-response records. Map each gap to an owner, action and retest date. The scope should reflect the institution’s AI risks and applicable guidance."
+    ],
+    [
+      "How can a bank apply MAS FEAT principles to AI-assisted customer decisions?",
+      "Fairness, Ethics, Accountability and Transparency (FEAT) can inform the design of tests for uneven outcomes, explainability, decision ownership and review routes. For example, document how a human reviewer can challenge an AI recommendation and check that the final decision can be reconstructed."
+    ],
+    [
+      "How do ISO/IEC 42001 and the NIST AI Risk Management Framework support AI governance?",
+      "ISO/IEC 42001:2023 specifies requirements for an AI management system. NIST AI RMF 1.0 provides the Govern, Map, Measure and Manage functions for managing AI risk. A financial institution can use relevant elements alongside applicable local requirements; neither replaces MAS guidance."
+    ],
+    [
+      "What does an OMNeXa responsible AI readiness assessment deliver?",
+      "Agree a workflow and scope, map decisions and accountable owners, review supporting evidence, and test plausible failures and human intervention. Potential outputs include a gap register, control requirements, prioritised test scenarios and an action roadmap. This is advisory support, not certification or regulatory approval."
+    ],
+    [
+      "What does agentic AI governance look like in KYC?",
+      "Consider an agent that summarises a customer file. Test a case where two documents conflict. The agent should flag the discrepancy, leave the approval pending and show the reviewer both sources. Check the audit record for the reviewer’s decision and rationale."
+    ]
   ],
   "risk-controls": [
     [
