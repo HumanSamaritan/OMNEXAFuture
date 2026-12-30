@@ -163,6 +163,7 @@ export default function MediaPage() {
               <h3>{allAboutDataFeature.title}</h3>
               <p>{speakingEvent.description}</p>
               <a className="button primary" href={allAboutDataFeature.url} target="_blank" rel="noopener noreferrer">Read the All About Data feature →</a>
+              <a className="button secondary" href="/media/Dhiraj_note_of_appreciation.pdf" target="_blank" rel="noopener noreferrer">View original appreciation note (PDF) →</a>
               <a href={speakingEvent.url} target="_blank" rel="noopener noreferrer">Workshop details</a>
               <a href={speakingEvent.announcement} target="_blank" rel="noopener noreferrer">View LinkedIn announcement</a>
             </div>
