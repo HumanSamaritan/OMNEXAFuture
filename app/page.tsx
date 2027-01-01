@@ -4,12 +4,13 @@ import styles from "./home-updates.module.css";
 import VideoPoster from "@/components/VideoPoster";
 import ImageLightbox from "@/components/ImageLightbox";
 import { services, testimonials } from "@/lib/site-data";
+import { newYearVideo } from "@/lib/videos";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "OMNeXa Singapore | AML/KYC Advisory & AI Governance",
-  description: "Dhiraj Kumar founded OMNeXa Pte. Ltd. in Singapore. We advise banks and fintechs on AML/KYC, sanctions, risk controls and responsible AI.",
+  description: "OMNeXa Pte. Ltd., Singapore, founded by Dhiraj Kumar, advises on AML/KYC, sanctions, banking risk, responsible AI and human-centred transformation.",
   alternates: { canonical: "/" }
 };
 
@@ -34,14 +35,15 @@ const homePageSchema = {
   about: { "@id": "https://www.omnexagoc.com/#organization" },
   primaryImageOfPage: { "@id": "https://www.omnexagoc.com/#primary-image" },
   inLanguage: "en-SG",
-  dateModified: "2026-11-07"
+  dateModified: "2027-01-01"
 };
 
 export default function Home() {
   const today = new Date();
   const seasonal = today >= new Date("2026-11-01T00:00:00+05:30") && today < new Date("2026-11-21T00:00:00+05:30");
   const christmas = today >= new Date("2026-12-25T00:00:00+08:00") && today < new Date("2027-01-03T00:00:00+08:00");
-  const featured = christmas ? { slug: "christmas-2026-the-one-gift-ai-cannot-give", id: "PdQXmWO7eQA", title: "The One Gift AI Cannot Give | Merry Christmas 2026 from OMNeXa", length: "42 seconds" } : seasonal ? { slug: "deepavali-human-ai-collaboration", id: "sIL8hvR5WLI", title: "Deepavali — Human + AI Collaboration", length: "11 seconds" } : { slug: "everyday-life-challenges", id: "IOF-natDy8g", title: "Human + Machine Sadhana — Everyday Life Challenges", length: "40 seconds" };
+  const newYear = today >= new Date("2027-01-01T18:20:00+08:00") && today < new Date("2027-02-01T00:00:00+08:00");
+  const featured = newYear ? { slug: newYearVideo.slug, id: newYearVideo.youtubeId, title: newYearVideo.title, length: "38 seconds" } : christmas ? { slug: "christmas-2026-the-one-gift-ai-cannot-give", id: "PdQXmWO7eQA", title: "The One Gift AI Cannot Give | Merry Christmas 2026 from OMNeXa", length: "42 seconds" } : seasonal ? { slug: "deepavali-human-ai-collaboration", id: "sIL8hvR5WLI", title: "Deepavali — Human + AI Collaboration", length: "11 seconds" } : { slug: "everyday-life-challenges", id: "IOF-natDy8g", title: "Human + Machine Sadhana — Everyday Life Challenges", length: "40 seconds" };
   return (
     <main>
       <script
@@ -130,9 +132,9 @@ export default function Home() {
         <div className={styles.updatesGrid}>
           <article className={styles.feature}>
             <div className={styles.featureCopy}>
-              <p className="eyebrow">{christmas ? "Christmas 2026 · Featured Short" : seasonal ? "Deepavali 2026 · Featured story" : "Human + AI · Featured story"}</p>
-              <h3>{christmas ? "The one gift AI cannot give." : seasonal ? "Light up new possibilities." : "Human purpose. Intelligent possibilities."}</h3>
-              <p>{christmas ? "A Christmas message from OMNeXa celebrating human presence, compassion and connection." : "Human judgement and responsible AI can work together to open new pathways in learning, skills and work. Discover the OMNeXa approach to collaboration."}</p>
+              <p className="eyebrow">{newYear ? "New Year 2027 · Featured Short" : christmas ? "Christmas 2026 · Featured Short" : seasonal ? "Deepavali 2026 · Featured story" : "Human + AI · Featured story"}</p>
+              <h3>{newYear ? "You updated your phone. Did you update yourself?" : christmas ? "The one gift AI cannot give." : seasonal ? "Light up new possibilities." : "Human purpose. Intelligent possibilities."}</h3>
+              <p>{newYear ? "Let technology evolve. Let humanity guide it. OMNeXa’s New Year message calls for curiosity, patience, responsible innovation and investment in human capability." : christmas ? "A Christmas message from OMNeXa celebrating human presence, compassion and connection." : "Human judgement and responsible AI can work together to open new pathways in learning, skills and work. Discover the OMNeXa approach to collaboration."}</p>
               <a className="button primary" href={`/videos/${featured.slug}`}>Watch the film →</a>
             </div>
             <a className={styles.filmLink} href={`/videos/${featured.slug}`} aria-label={`Watch ${featured.title}`}>

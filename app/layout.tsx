@@ -91,7 +91,7 @@ const entityGraph = {
       "@id": `${siteUrl}/#organization`,
       name: "OMNeXa Pte. Ltd.",
       legalName: "OMNeXa Pte. Ltd.",
-      alternateName: ["OMNeXa"],
+      alternateName: ["OMNeXa", "OMNeXa Pte Ltd"],
       disambiguatingDescription:
         "OMNeXa Pte. Ltd. is the Singapore-registered transformation and innovation company founded by Dhiraj Kumar and represented by omnexagoc.com.",
       url: siteUrl,

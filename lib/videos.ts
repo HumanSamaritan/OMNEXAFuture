@@ -1,4 +1,20 @@
+// Public, processed and embeddable on the official OMNeXa YouTube channel on 1 January 2027.
+export const newYearVideo = {
+  "slug": "new-year-2027-human-capability",
+  "youtubeId": "DfeoviKRDXM",
+  "title": "You Updated Your Phone. Did You Update Yourself? | OMNeXa New Year 2027",
+  "category": "OMNeXa Films",
+  "uploadDate": "2027-01-01T10:20:00Z",
+  "duration": "PT38S",
+  "description": "OMNeXa Pte. Ltd.’s New Year 2027 message: as AI evolves, build human capabilities with curiosity, patience and purpose; let humanity guide technology.",
+  "summary": "OMNeXa Pte. Ltd., Singapore, welcomes 2027 with a reminder that technological progress is most meaningful when people grow with it. The film invites us to strengthen curiosity, patience and conscious judgement while using AI as an enabler of human potential. People retain responsibility for purpose, decisions and accountability. Let technology evolve, and let humanity guide it.",
+  "productUrl": "https://www.omnexagoc.com/humans-defining-the-loop",
+  "instagramUrl": null,
+  "facebookUrl": "https://www.facebook.com/reel/1793316981732622"
+} as const;
+
 export const videos = [
+newYearVideo,
 {"slug":"christmas-2026-the-one-gift-ai-cannot-give","youtubeId":"PdQXmWO7eQA","title":"The One Gift AI Cannot Give | Merry Christmas 2026 from OMNeXa 🎄","category":"OMNeXa Films","uploadDate":"2026-12-25","duration":"PT42S","description":"The OMNeXa Christmas message celebrates human presence, love and compassion in an age of AI.","summary":"AI can support creativity and decision-making, but the Christmas message invites people to give the gift of their own presence and connection. OMNeXa wishes everyone a joyful Christmas.","productUrl":"https://www.omnexagoc.com/about","instagramUrl":null,"facebookUrl":null},
 {"slug":"ai-stops-listening-to-humans-short","youtubeId":"rFdwK8kjaH8","title":"What If AI Stops Listening to Humans? | The OMNeXa Perspective","category":"Responsible AI & Governance","uploadDate":"2026-12-21","duration":"PT37S","description":"What happens when AI becomes powerful but human oversight becomes weak?","summary":"A Short on accountable AI, human oversight and retaining the authority to guide or intervene in agentic AI systems. Explore OMNeXa’s responsible AI governance advisory.","productUrl":"https://www.omnexagoc.com/advisory/ai-governance","instagramUrl":null,"facebookUrl":null},
 {"slug":"ai-stops-listening-to-humans","youtubeId":"EXzlVAVuOeM","title":"What If AI Stops Listening to Humans? | The OMNeXa Perspective","category":"Responsible AI & Governance","uploadDate":"2026-12-20","duration":"PT37S","description":"An OMNeXa film on responsible AI and the importance of human oversight.","summary":"The film asks how people can ensure AI operates within human-defined boundaries with accountability and purpose.","productUrl":"https://www.omnexagoc.com/advisory/ai-governance","instagramUrl":null,"facebookUrl":null},
@@ -176,7 +192,7 @@ export const videos = [
 {"slug":"nexakriya-calendar-introduction","youtubeId":"FfdUY4fouQg","title":"NeXaKriya by OMNeXa","category":"Human + Machine Sadhana","uploadDate":"2026-09-04","duration":"PT2M","description":"An introduction to the user-controlled commitment and calendar synchronization application.","summary":"The video explains optional calendar integration, user-confirmed scheduling and commitment management.","productUrl":"https://nexakriya.omnexagoc.com","instagramUrl":null,"facebookUrl":null}
 ] as const;
 // Verified against the official YouTube Studio Shorts inventory, 26 December 2026.
-const shortIds = new Set<string>(["PdQXmWO7eQA","rFdwK8kjaH8","2V0UVcI562g","xLOWMII85Hc","myi3tsCG-f0","yJy-NlAm6k4","9Eet379Ohrg","ouXFWmA7JJk","CelkpUBwQCY","lbyMVt71Jl4","2KPyPItD6-Q","RMNwDBxpZWs","XvrikHlvSRg"]);
+const shortIds = new Set<string>(["DfeoviKRDXM","PdQXmWO7eQA","rFdwK8kjaH8","2V0UVcI562g","xLOWMII85Hc","myi3tsCG-f0","yJy-NlAm6k4","9Eet379Ohrg","ouXFWmA7JJk","CelkpUBwQCY","lbyMVt71Jl4","2KPyPItD6-Q","RMNwDBxpZWs","XvrikHlvSRg"]);
 export function isShort(youtubeId: string) { return shortIds.has(youtubeId); }
 export const videoCategories = ["Responsible AI & Governance", "Robotics & Physical AI", "OMNeXa Films", "Skills, Jobs & Career Opportunities", "Human + Machine Sadhana"] as const;
 

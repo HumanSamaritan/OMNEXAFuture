@@ -89,7 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map((page) => ({
       url: `${siteUrl}${page.path}`,
-      lastModified: [...additions,"/knowledge","/advisory"].includes(page.path) ? new Date("2026-12-15T00:00:00+08:00") : (["", "/dhiraj-kumar", "/consultancy", "/services", "/advisory"].includes(page.path) || page.path.startsWith("/advisory/")) ? new Date("2026-12-14T00:00:00Z") : (page.path === "/work") ? new Date("2026-12-10T00:00:00Z") : page.path === "/media" ? new Date("2026-12-26T00:00:00Z") : page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : page.path === "/knowledge" ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
+      lastModified: ["", "/media"].includes(page.path) ? new Date("2027-01-01T10:20:00Z") : [...additions,"/knowledge","/advisory"].includes(page.path) ? new Date("2026-12-15T00:00:00+08:00") : (["", "/dhiraj-kumar", "/consultancy", "/services", "/advisory"].includes(page.path) || page.path.startsWith("/advisory/")) ? new Date("2026-12-14T00:00:00Z") : (page.path === "/work") ? new Date("2026-12-10T00:00:00Z") : page.path === "/media" ? new Date("2026-12-26T00:00:00Z") : page.path === "/india" ? new Date("2026-11-14T00:00:00Z") : page.path === "/knowledge" ? new Date("2026-10-28T00:00:00Z") : siteLastModified,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       images: page.images

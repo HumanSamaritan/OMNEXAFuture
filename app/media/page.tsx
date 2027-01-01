@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { videos } from "@/lib/videos";
+import { newYearVideo, videos } from "@/lib/videos";
 import { canonicalIssues } from "@/lib/publications";
 
 const siteUrl = "https://www.omnexagoc.com";
@@ -8,7 +8,7 @@ const siteUrl = "https://www.omnexagoc.com";
 export const metadata: Metadata = {
   title: "Media Centre | News, Events & Insights",
   description:
-    "Official OMNeXa Pte. Ltd. logo, founder photograph, brand assets, publication visuals and media coverage, Singapore FinTech Festival 2026 coverage, All About Data’s AI in Enterprise feature and speaking engagements featuring founder Dhiraj Kumar.",
+    "Official OMNeXa Pte. Ltd. news, media coverage, New Year 2027 film, video hub, brand assets and speaking engagements featuring founder Dhiraj Kumar in Singapore.",
   alternates: { canonical: "/media" },
   openGraph: {
     title: "OMNeXa Media & Insights Centre",
@@ -128,9 +128,9 @@ const mediaSchema = {
   isPartOf: { "@id": `${siteUrl}/#website` },
   about: { "@id": `${siteUrl}/#organization` },
   primaryImageOfPage: { "@id": `${siteUrl}/#primary-image` },
-  hasPart: [...imageObjects, { "@type": "WebPage", "@id": allAboutDataFeature.url, url: allAboutDataFeature.url, name: allAboutDataFeature.title, description: allAboutDataFeature.description }, { "@type": "WebPage", "@id": mediumFeature.url, url: mediumFeature.url, name: mediumFeature.title, description: mediumFeature.description, about: { "@id": `${siteUrl}/#organization` } }, { "@type": "WebPage", "@id": speakingEvent.url, url: speakingEvent.url, name: speakingEvent.title, description: speakingEvent.description }],
+  hasPart: [...imageObjects, { "@type": "WebPage", "@id": `${siteUrl}/videos/${newYearVideo.slug}`, url: `${siteUrl}/videos/${newYearVideo.slug}`, name: newYearVideo.title, description: newYearVideo.description }, { "@type": "WebPage", "@id": allAboutDataFeature.url, url: allAboutDataFeature.url, name: allAboutDataFeature.title, description: allAboutDataFeature.description }, { "@type": "WebPage", "@id": mediumFeature.url, url: mediumFeature.url, name: mediumFeature.title, description: mediumFeature.description, about: { "@id": `${siteUrl}/#organization` } }, { "@type": "WebPage", "@id": speakingEvent.url, url: speakingEvent.url, name: speakingEvent.title, description: speakingEvent.description }],
   inLanguage: "en-SG",
-  dateModified: "2026-12-29"
+  dateModified: "2027-01-01"
 };
 
 export default function MediaPage() {
@@ -153,9 +153,20 @@ export default function MediaPage() {
         <div className="section-heading">
           <p className="eyebrow">Media coverage and speaking engagements</p>
           <h2>Latest news &amp; events</h2>
-          <p>External coverage and appearances featuring Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., Singapore.</p>
+          <p>Official announcements, external coverage and appearances featuring Dhiraj Kumar, Founder and CEO of OMNeXa Pte. Ltd., Singapore.</p>
         </div>
         <div className="video-media-grid">
+          <article className="video-media-card" id="new-year-2027">
+            <a href={`/videos/${newYearVideo.slug}`}>
+              <img src={`https://i.ytimg.com/vi/${newYearVideo.youtubeId}/hqdefault.jpg`} alt={newYearVideo.title} loading="lazy" style={{width:"100%",aspectRatio:"16/9",objectFit:"cover",display:"block"}}/>
+            </a>
+            <div className="video-media-copy">
+              <p className="publication-meta">Official message · <time dateTime="2027-01-01">1 January 2027</time></p>
+              <h3>You updated your phone. Did you update yourself?</h3>
+              <p>Let technology evolve. Let humanity guide it. Our New Year message celebrates the human capabilities, curiosity and conscious judgement that make intelligent technology meaningful.</p>
+              <a className="button primary" href={`/videos/${newYearVideo.slug}`}>Watch the New Year film →</a>
+            </div>
+          </article>
           <article className="video-media-card" id="all-about-data">
             <div style={{background:"#164638",color:"#fff",padding:"2rem",minHeight:140,display:"flex",flexDirection:"column",justifyContent:"center"}}><span style={{fontSize:13,letterSpacing:1}}>EXTERNAL FEATURE · 29 DECEMBER 2026</span><strong style={{fontSize:26}}>AI in Enterprise — Spotlight Stories</strong><span>All About Data</span></div>
             <div className="video-media-copy">
